@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="visual" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#FAF7F3">
+  <title>HHOLOVE AI Care — Warm Tech 官网 AI 化合体原型</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- 共享矢量图标与官方双色堆叠 Logo 符号定义（基准宽高比 38:28 = 114:84） -->
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- 官方 HHOLOVE Figma 精确导出双色堆叠矢量 Logo（38×28：上行高-短-高-短-高 5 竖柱 + 圆环 O = #2DCCD3；下行 LOVE = #FF7600） -->
+    <symbol id="brand-logo-hholove" viewBox="0 0 38 28">
+      <g class="logo-hho" fill="var(--logo-hho, #2DCCD3)">
+        <path d="M3.46596 11.9559H1.49714C1.2771 11.9559 1.0918 11.7706 1.0918 11.5506V1.40535C1.0918 1.1853 1.2771 1 1.49714 1H3.46596C3.68601 1 3.87131 1.1853 3.87131 1.40535V11.5506C3.87131 11.7706 3.68601 11.9559 3.46596 11.9559Z"/>
+        <path d="M8.44642 9.44247H6.47761C6.25757 9.44247 6.07227 9.25717 6.07227 9.03712V3.8487C6.07227 3.62866 6.25757 3.44336 6.47761 3.44336H8.44642C8.66647 3.44336 8.85177 3.62866 8.85177 3.8487V9.03712C8.85177 9.26875 8.67805 9.44247 8.44642 9.44247Z"/>
+        <path d="M13.1242 11.9559H11.1553C10.9353 11.9559 10.75 11.7706 10.75 11.5506V1.40535C10.75 1.1853 10.9353 1 11.1553 1H13.1242C13.3442 1 13.5295 1.1853 13.5295 1.40535V11.5506C13.5295 11.7706 13.3442 11.9559 13.1242 11.9559Z"/>
+        <path d="M18.4298 9.44247H16.461C16.241 9.44247 16.0557 9.25717 16.0557 9.03712V3.8487C16.0557 3.62866 16.241 3.44336 16.461 3.44336H18.4298C18.6499 3.44336 18.8352 3.62866 18.8352 3.8487V9.03712C18.8236 9.26875 18.6499 9.44247 18.4298 9.44247Z"/>
+        <path d="M23.4093 11.9559H21.4405C21.2205 11.9559 21.0352 11.7706 21.0352 11.5506V1.40535C21.0352 1.1853 21.2205 1 21.4405 1H23.4093C23.6294 1 23.8147 1.1853 23.8147 1.40535V11.5506C23.8147 11.7706 23.6294 11.9559 23.4093 11.9559Z"/>
+        <path d="M31.68 11.8745C28.7036 11.8745 26.2715 9.45405 26.2715 6.46608C26.2715 3.48969 28.692 1.05762 31.68 1.05762C34.6564 1.05762 37.0884 3.47811 37.0884 6.46608C37.0768 9.45405 34.6564 11.8745 31.68 11.8745ZM31.68 3.84871C30.2323 3.84871 29.051 5.03 29.051 6.47766C29.051 7.92532 30.2323 9.10662 31.68 9.10662C33.1276 9.10662 34.3089 7.92532 34.3089 6.47766C34.2973 5.03 33.1276 3.84871 31.68 3.84871Z"/>
+      </g>
+      <g class="logo-love" fill="var(--logo-love, #FF7600)">
+        <path d="M7.8098 25.1581H2.63296V17.1554C2.63296 16.5879 2.34343 16.2637 1.81069 16.2637C1.28953 16.2637 1 16.5764 1 17.1554V25.8646C1 26.4436 1.33586 26.7679 1.94967 26.7679H7.8098C8.60891 26.7679 8.72472 26.2699 8.72472 25.9804C8.72472 25.4476 8.40044 25.1581 7.8098 25.1581Z"/>
+        <path d="M13.5434 16.2754C11.9683 16.2754 10.7407 16.7965 9.90688 17.8389C9.13093 18.7885 8.72559 20.0856 8.72559 21.6723C8.72559 23.2357 9.13093 24.5097 9.91846 25.4478C10.7639 26.4785 11.9915 26.9881 13.5434 26.9881C15.0837 26.9881 16.2998 26.4785 17.1683 25.4594C17.9675 24.5213 18.3728 23.2473 18.3728 21.6839C18.3728 20.0856 17.9675 18.8001 17.1799 17.8504C16.3345 16.8081 15.1069 16.2754 13.5434 16.2754ZM16.6356 21.6954C16.6356 22.7493 16.3808 23.6295 15.8944 24.2896C15.3269 25.0308 14.5626 25.4014 13.555 25.4014C12.5358 25.4014 11.7715 25.0308 11.2156 24.2781C10.7176 23.6063 10.4744 22.7262 10.4744 21.6607C10.4744 20.5836 10.7176 19.6919 11.204 19.0086C11.7599 18.2442 12.5243 17.8736 13.5666 17.8736C14.5857 17.8736 15.3617 18.2558 15.9291 19.0317C16.3808 19.715 16.6356 20.6068 16.6356 21.6954Z"/>
+        <path d="M27.1266 16.2871C26.9065 16.2871 26.6054 16.3798 26.4085 16.8314L23.2237 24.1624L19.7609 16.8198C19.6103 16.4724 19.3903 16.2987 19.1239 16.2987C18.5796 16.2987 18.29 16.5766 18.29 17.0746C18.29 17.2368 18.3132 17.3642 18.3479 17.4452L22.4825 26.4555C22.6909 26.9072 23.0036 27.0114 23.2237 27.0114C23.4205 27.0114 23.6985 26.9187 23.8954 26.4902L27.9141 17.4452C27.9952 17.3063 28.0299 17.1904 28.0299 17.0862C28.0299 16.7735 27.9141 16.2871 27.1266 16.2871Z"/>
+        <path d="M35.0608 25.1585H30.3704V22.2747H34.4239C35.223 22.2747 35.3388 21.7652 35.3388 21.4641C35.3388 21.1629 35.223 20.6534 34.4239 20.6534H30.3704V18.0823H35.0608C35.8599 18.0823 35.9757 17.5727 35.9757 17.2716C35.9757 16.9705 35.8599 16.4609 35.0608 16.4609H29.745C29.0965 16.4609 28.749 16.7852 28.749 17.3643V25.8534C28.749 26.4324 29.108 26.7567 29.745 26.7567H35.0608C35.8599 26.7567 35.9757 26.2587 35.9757 25.9692C35.9757 25.448 35.6515 25.1585 35.0608 25.1585Z"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 5 3.4 8.3 7 9.5 3.6-1.2 7-4.5 7-9.5V6l-7-3Z"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10.6 10.6 0 0 1 12 5c5 0 9.3 3.1 10.8 7-.5 1.3-1.4 2.5-2.5 3.5M6.3 6.3C4.4 7.7 3 9.7 2.2 12c1.5 3.9 5.8 7 10.8 7 1.4 0 2.7-.2 3.9-.7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7.5" cy="9" r="1.8"/><circle cx="12" cy="7" r="1.8"/><circle cx="16.5" cy="9" r="1.8"/><path d="M12 11.5c-2.6 0-5 2-5 4.3 0 1.4 1.1 2.2 2.4 2.2 1 0 1.7-.4 2.6-.4s1.6.4 2.6.4c1.3 0 2.4-.8 2.4-2.2 0-2.3-2.4-4.3-5-4.3Z"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0Z"/><path d="M8 9c0-1.5 1-2 1-3.5M12 8c0-1.5 1-2 1-3.5M16 9c0-1.5 1-2 1-3.5"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M12 10l2-2"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3.2C12 3.2 6 10.1 6 14.3a6 6 0 0 0 12 0C18 10.1 12 3.2 12 3.2Z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5 15 12l-5 2.5v-5Z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><circle cx="15.8" cy="8.2" r="0.8" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳到主要内容</a>
+
+  <!-- ==================== 顶部原型评审控制栏（上线时移除） ==================== -->
+  <div class="proto-bar" role="region" aria-label="原型评审控制栏">
+    <div class="wrap proto-bar-inner">
+      <div class="proto-left">
+        <span class="proto-badge" data-i18n="proto_badge">Warm Tech 合体原型</span>
+        <span class="proto-desc" data-i18n="proto_desc">HHOLOVE 双色标 · 软硬件一体实景 · 场景×App联动 · 透明付费分层</span>
+      </div>
+      <div class="proto-actions">
+        <div class="seg" role="group" aria-label="视图模式">
+          <button type="button" class="seg-btn is-active" data-set-mode="visual" data-i18n="mode_visual">品牌视觉</button>
+          <button type="button" class="seg-btn" data-set-mode="wireframe" data-i18n="mode_wire">结构线稿</button>
+        </div>
+        <div class="seg" role="group" aria-label="语言">
+          <button type="button" class="seg-btn is-active" data-set-lang="zh">中文</button>
+          <button type="button" class="seg-btn" data-set-lang="en">EN</button>
+        </div>
+        <button type="button" class="proto-link-btn" data-drawer="blueprint" data-i18n="btn_blueprint">全站蓝图与排期 ↗</button>
+        <button type="button" class="proto-link-btn" data-drawer="compare-devices" data-i18n="btn_compare_top">设备对比表 ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 商业公告条（承接联购与套装权益，不干扰首屏品牌感） ==================== -->
+  <div class="promo-strip" role="region" aria-label="商业权益公告">
+    <div class="wrap promo-strip-inner">
+      <p data-i18n="promo_text">YUNO 联购 AI Care 享专属权益 · 猫咪全场景套装与多宠双机组合立享优惠 · 基础 App 控制永久免费</p>
+      <button type="button" class="promo-link" data-drawer="cart-flow">
+        <span data-i18n="promo_cta">查看联购与购物车切换方案</span>
+        <svg class="icon icon-xs"><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 全局吸顶导航（4 主入口 + 右侧工具区，选购第一顺位） ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#hero" aria-label="HHOLOVE 首页">
+        <svg class="brand-logo" aria-hidden="true" focusable="false"><use href="#brand-logo-hholove"/></svg>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-btn" type="button" data-mega="shop" aria-expanded="false" aria-controls="mega-panel">
+          <span data-i18n="nav_shop">选购</span>
+          <svg class="icon icon-xs"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="nav-btn" type="button" data-mega="care" aria-expanded="false" aria-controls="mega-panel">
+          <span data-i18n="nav_care">照护场景</span>
+          <svg class="icon icon-xs"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="nav-btn" type="button" data-mega="aicare" aria-expanded="false" aria-controls="mega-panel">
+          <span data-i18n="nav_aicare">AI Care &amp; App</span>
+          <svg class="icon icon-xs"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="nav-btn" type="button" data-mega="why" aria-expanded="false" aria-controls="mega-panel">
+          <span data-i18n="nav_why">为什么 HHOLOVE</span>
+          <svg class="icon icon-xs"><use href="#i-chevron"/></svg>
+        </button>
+      </nav>
+
+      <div class="header-tools">
+        <a class="nav-support-link" href="#faq" data-i18n="nav_support">支持</a>
+        <a class="header-shop-pill" href="#devices" data-i18n="header_cta">选购设备</a>
+        <button type="button" class="icon-circle" id="cart-btn" data-drawer="cart-flow" aria-label="购物车与 AI Care 换购说明">
+          <svg class="icon"><use href="#i-bag"/></svg>
+        </button>
+        <button type="button" class="icon-circle mobile-toggle" id="mobile-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mega-panel" id="mega-panel" hidden></div>
+  </header>
+
+  <!-- 移动端导航抽屉 -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="drawer-mask" data-close-mobile></div>
+    <div class="mobile-sheet" id="mobile-sheet" role="dialog" aria-modal="true" aria-label="移动端菜单">
+      <div class="sheet-head">
+        <span class="wordmark" aria-label="HHOLOVE">
+          <svg class="brand-logo" aria-hidden="true" focusable="false"><use href="#brand-logo-hholove"/></svg>
+        </span>
+        <button type="button" class="icon-circle" id="mobile-close-btn" data-close-mobile aria-label="关闭菜单"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="sheet-body" id="mobile-menu-body"></div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ==================== 第 1 屏：100% 全屏通栏满幅暖光客厅 Hero（无暗色蒙层 + 真机同框） ==================== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-editorial-frame">
+        <div class="hero-media-wrap">
+          <img class="hero-photo" src="./assets/hero-editorial.jpg" alt="午后暖光现代客厅中，HHOLOVE YUNO 智能喂食器自然落地，金毛犬与橘白猫温馨依偎在编织地毯上" loading="eager">
+          <div class="wire-slot" aria-hidden="true">
+            <span class="wire-pill" data-i18n="wire_hero_tag">100% 全屏通栏软硬件一体主视觉</span>
+            <strong data-i18n="wire_hero">暖光客厅 YUNO 真机 + 金毛犬与橘猫同框（全屏铺满、零暗色蒙层）</strong>
+            <small data-i18n="wire_hero_sub">左侧暖奶白光影留白直排深可可暖墨大字，右侧自然呈现真机与宠物互动</small>
+          </div>
+        </div>
+
+        <div class="wrap hero-content-grid">
+          <div class="hero-text-block">
+            <p class="hero-eyebrow" data-i18n="hero_eyebrow">ÄI CARE · O IN LOVE</p>
+            <h1 id="hero-title" data-i18n-html="hero_title">持续读懂每只宠物，<br>照顾好它的每一天。</h1>
+            <p class="hero-sub" data-i18n="hero_sub">硬件默默感知与执行，Asteria 认出每一只，HHOLOVE AI Care 在 App 里把零散日常变成看得懂的习惯与提醒。</p>
+            <div class="hero-btns">
+              <a class="btn btn-brand" href="#scenarios">
+                <span data-i18n="hero_cta_1">探索 AI Care</span>
+                <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+              </a>
+              <a class="btn btn-frost" href="#devices" data-i18n="hero_cta_2">选购适配设备</a>
+            </div>
+            <ul class="hero-trust-micro">
+              <li data-i18n="hero_micro_1">面向猫与狗</li>
+              <li data-i18n="hero_micro_2">单设备即可开启</li>
+              <li data-i18n="hero_micro_3">多设备自动汇入同一宠物档案</li>
+            </ul>
+          </div>
+
+          <!-- 轻磨砂暖白实时个体洞察浮卡（HHOLOVE Warm Tech 规范） -->
+          <div class="hero-whisper-card" aria-label="实时宠物状态胶囊">
+            <div class="whisper-top">
+              <span class="whisper-live"><i class="dot-live"></i><span data-i18n="whisper_label">AI Care · 个体洞察</span></span>
+              <div class="whisper-switch" role="tablist" aria-label="切换示例宠物">
+                <button type="button" role="tab" class="w-tab is-active" data-hero-pet="mochi" aria-selected="true">Mochi</button>
+                <button type="button" role="tab" class="w-tab" data-hero-pet="charlie" aria-selected="false">Charlie</button>
+              </div>
+            </div>
+            <div id="hero-whisper-body" class="whisper-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 2 屏：横向展宽场景滑块（单轻磨砂浮卡 + 联动手机样机）+ 横向贯穿能力带 ==================== -->
+    <section class="section scenarios" id="scenarios" aria-labelledby="sc-heading">
+      <div class="wrap">
+        <div class="section-header split">
+          <div>
+            <p class="kicker" data-i18n="sc_kicker">01 · AI CARE 三大核心场景</p>
+            <h2 id="sc-heading" data-i18n="sc_title">更了解它每天的如厕、喂食与喂水。</h2>
+            <p class="lead" data-i18n="sc_sub">围绕如厕、喂食、喂水三件每天真实发生的小事展开，点击「+」展开实景与 App 真实趋势图，一键直达适配设备或详细介绍。</p>
+          </div>
+          <button type="button" class="text-btn header-action-link" data-drawer="page-ai-care" data-i18n="sc_all_cta">了解 AI Care 完整介绍 →</button>
+        </div>
+      </div>
+
+      <!-- 横向 snap-x 轨道（对齐主内容左缘并向右出血） -->
+      <div class="scene-slider-shell" id="scene-slider-shell">
+        <ul class="scene-track" id="scene-track" aria-label="三大核心照护场景" tabindex="0"></ul>
+
+        <!-- 底部 1.5px 进度条 + 右下前后切换圆箭头 -->
+        <div class="wrap scene-controls-wrap">
+          <div class="scene-progress-track" role="presentation">
+            <div class="scene-progress-fill" id="scene-progress-fill"></div>
+          </div>
+          <div class="scene-nav-arrows">
+            <button type="button" class="slider-arrow-btn" id="scene-prev-btn" aria-label="上一个场景" disabled>
+              <svg class="icon icon-sm"><use href="#i-arrow-left"/></svg>
+            </button>
+            <button type="button" class="slider-arrow-btn" id="scene-next-btn" aria-label="下一个场景">
+              <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <!-- 轻质跨场景过渡条（去术语化，强调单机起步与多设备自动归档） -->
+        <div class="scene-bridge" id="scene-bridge" aria-label="单机起步与多设备自动合并说明">
+          <div class="bridge-copy">
+            <span class="bridge-icon" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-spark"/></svg></span>
+            <p data-i18n="bridge_text">单买 1 台即可开启 AI Care，未来再添置其他设备，所有场景记录自动汇入同一只宠物档案。</p>
+          </div>
+          <a class="bridge-link" href="#devices">
+            <span data-i18n="bridge_cta">按方案挑第一台</span>
+            <svg class="icon icon-xs"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 3 屏：竖屏手机 App 样机（#F5F9F4 + 多猫 CV 三色 + 严谨语义色）+ 透明分层 ==================== -->
+    <section class="section app-experience" id="app-experience" aria-labelledby="app-heading">
+      <div class="wrap">
+        <div class="section-header centered">
+          <p class="kicker" data-i18n="app_kicker">02 · HHOLOVE APP &amp; AI CARE</p>
+          <h2 id="app-heading" data-i18n-html="app_title">掏出手机，看清家里的每一只。</h2>
+          <p class="lead" data-i18n="app_sub">单设备即可开启，多设备自动汇总到同一宠物名下——覆盖 AI Recognition、AI Track、AI Guard、AI Moments、AI Diary 与 AI Feed 六大照护能力。</p>
+        </div>
+
+        <!-- 从场景浮卡联动跳转过来时的快捷返回提示条 -->
+        <div class="app-jump-banner" id="app-jump-banner" hidden>
+          <span class="app-jump-dot" aria-hidden="true"></span>
+          <span id="app-jump-text"></span>
+          <button type="button" class="app-jump-back" id="app-jump-back" data-i18n="app_jump_back">← 返回照护场景</button>
+        </div>
+
+        <div class="phone-stage">
+          <!-- 左侧跨设备感知汇入气泡（桌面端） -->
+          <div class="ambient-bubbles left-bubbles" id="bubbles-left" aria-hidden="true"></div>
+
+          <!-- 中央真实比例竖屏 iPhone 样机 -->
+          <div class="iphone-frame" id="iphone-frame" role="region" aria-label="HHOLOVE App 手机交互演示">
+            <div class="iphone-notch" aria-hidden="true"></div>
+            <div class="iphone-screen">
+              <div class="app-status-row">
+                <span>18:10</span>
+                <span>5G · 100%</span>
+              </div>
+              <div class="app-header-row">
+                <span class="app-header-brand">HHOLOVE <b>AI Care</b></span>
+                <span class="app-sync-chip" id="app-sync-chip"></span>
+              </div>
+
+              <!-- 顶部 3 宠物/家庭头像切换（官方多猫 CV 三色：#FF7600 / #2DCCD3 / #5B6BFF） -->
+              <div class="app-pet-avatars" id="app-pet-avatars" role="tablist" aria-label="切换宠物档案"></div>
+
+              <!-- 三层认知递进切换 -->
+              <div class="app-seg-tabs" role="tablist" aria-label="查看维度">
+                <button type="button" role="tab" class="app-seg is-active" data-depth="today" aria-selected="true" data-i18n="tab_today">看清今天</button>
+                <button type="button" role="tab" class="app-seg" data-depth="trends" aria-selected="false" data-i18n="tab_trends">14 天基线</button>
+                <button type="button" role="tab" class="app-seg" data-depth="alerts" aria-selected="false" data-i18n="tab_alerts">洞察与日记</button>
+              </div>
+
+              <!-- 手机屏幕动态内容 -->
+              <div class="app-feed" id="app-feed" role="tabpanel"></div>
+            </div>
+          </div>
+
+          <!-- 右侧个体归档与提醒气泡（桌面端） -->
+          <div class="ambient-bubbles right-bubbles" id="bubbles-right" aria-hidden="true"></div>
+        </div>
+
+        <!-- 透明免费 App vs AI Care 双栏对照（价格由 PRICING_CONFIG 集中注入） -->
+        <div class="tier-clarity-band" aria-label="免费 App 与 AI Care 服务边界对照">
+          <div class="tier-col tier-free">
+            <div class="tier-head">
+              <span class="tier-tag" data-i18n="tier_free_tag">随设备永久免费</span>
+              <h3 data-i18n="tier_free_title">HHOLOVE App 基础版</h3>
+            </div>
+            <ul class="tier-bullets">
+              <li data-i18n="tier_free_1">定时定量喂食、自动铲屎清洁与远程手动控制</li>
+              <li data-i18n="tier_free_2">高清实时看宠、双向语音安抚与基础操作记录</li>
+              <li data-i18n="tier_free_3">不订阅 AI Care 也可正常完整使用硬件所有物理功能</li>
+            </ul>
+          </div>
+
+          <div class="tier-col tier-paid">
+            <div class="tier-head">
+              <span class="tier-tag is-accent" id="tier-paid-tag" data-i18n="tier_paid_tag"></span>
+              <h3 data-i18n="tier_paid_title">HHOLOVE AI Care 持续照护服务</h3>
+            </div>
+            <ul class="tier-bullets">
+              <li data-i18n="tier_paid_1">Asteria 多宠个体识别归档，跨设备汇总为专属宠物时间线</li>
+              <li data-i18n="tier_paid_2">14/30 天吃喝、饮水、如厕与活跃习惯基线及异常偏离提醒</li>
+              <li data-i18n="tier_paid_3">Standard 含 7 天云端回看与摘要，Premium 解锁 30 天云端回看与完整 AI 日记；联购到期不自动扣费</li>
+            </ul>
+            <p class="tier-pricing-footnote" id="tier-pricing-footnote"></p>
+          </div>
+
+          <div class="tier-actions">
+            <button type="button" class="btn btn-brand" data-drawer="plans-matrix">
+              <span data-i18n="mb_cta">查看完整权益对比</span>
+              <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+            </button>
+            <button type="button" class="text-btn" data-drawer="page-app" data-i18n="mb_cta_app">了解 HHOLOVE App →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 4 屏：三层清晰电商货架（推荐起步方案 / 全部智能硬件 / 耗材与配件） ==================== -->
+    <section class="section hardware" id="devices" aria-labelledby="hw-heading">
+      <div class="wrap">
+        <div class="section-header split hw-header">
+          <div>
+            <p class="kicker" data-i18n="hw_kicker">03 · 选购智能硬件与套装</p>
+            <h2 id="hw-heading" data-i18n="hw_title">挑选适合你家的起步方案。</h2>
+            <p class="lead hw-guidance" id="shelf-guidance"></p>
+          </div>
+          <div class="filter-pills" role="tablist" aria-label="按选购分类筛选">
+            <button type="button" role="tab" class="f-pill is-active" data-shelf="starter" aria-selected="true" data-i18n="shelf_starter">推荐起步方案</button>
+            <button type="button" role="tab" class="f-pill" data-shelf="hardware" aria-selected="false" data-i18n="shelf_hardware">全部智能硬件</button>
+            <button type="button" role="tab" class="f-pill" data-shelf="supplies" aria-selected="false" data-i18n="shelf_supplies">耗材与配件</button>
+          </div>
+        </div>
+
+        <div class="hw-grid" id="hw-grid"></div>
+
+        <div class="hw-compare-bar">
+          <span data-i18n="hw_compare_hint">拿不准选哪台？按宠物数量与场景一眼对比全部硬件。</span>
+          <button type="button" class="text-btn" data-drawer="compare-devices" data-i18n="hw_compare">横向对比全系硬件参数 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 5 屏：2026 官方四联背书 + 临床兽医 + 家庭故事 + 暖夜黑巧隐私护盾 ==================== -->
+    <section class="section trust-chapter" id="trust" aria-labelledby="vet-heading">
+      <div class="wrap">
+        <!-- 2026 官方高转化四联信任数据条 + 合规认证标 -->
+        <div class="trust-proof-strip" aria-label="HHOLOVE 全球信任与合规认证">
+          <div class="proof-metrics">
+            <div class="proof-stat">
+              <strong>40+</strong>
+              <span data-i18n="proof_1">Countries &amp; Regions</span>
+            </div>
+            <div class="proof-stat">
+              <strong>150,000+</strong>
+              <span data-i18n="proof_2">Pet Families Served</span>
+            </div>
+            <div class="proof-stat">
+              <strong>1B+</strong>
+              <span data-i18n="proof_3">Pet Moments Captured</span>
+            </div>
+            <div class="proof-stat">
+              <strong>Red Dot</strong>
+              <span data-i18n="proof_4">International Design Award</span>
+            </div>
+          </div>
+          <div class="proof-certs">
+            <span class="cert-label" data-i18n="cert_label">国际隐私与信息安全合规</span>
+            <div class="cert-badges">
+              <span class="cert-pill"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-shield"/></svg>ISO27001</span>
+              <span class="cert-pill"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-shield"/></svg>ISO27018</span>
+              <span class="cert-pill"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-shield"/></svg>GDPR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 上半章：高留白杂志感兽医背书 + “发现前→信号→行动”真实家庭改变 -->
+        <div class="editorial-quote-block">
+          <p class="kicker" data-i18n="vet_kicker">04 · 临床兽医视角 · Kohoku Nippa Animal Hospital</p>
+          <blockquote id="vet-heading" data-i18n="vet_quote">“猫和狗天生会隐藏不适。在诊室里，最珍贵的线索从来不是生病当天的回忆，而是主人手机里那份连续几周的进食、如厕时长和体重曲线。”</blockquote>
+          <div class="quote-authors">
+            <span><strong>Dr. Fujii</strong> · <em data-i18n="v_r1">临床兽医师</em></span>
+            <span><strong data-i18n="v_n2">浅川 雅清</strong> · <em data-i18n="v_r2">动物医院院长</em></span>
+            <span><strong>Dr. Nishihara</strong> · <em data-i18n="v_r3">日常预防顾问</em></span>
+          </div>
+        </div>
+
+        <div class="stories-grid" id="stories-grid"></div>
+
+        <!-- 中章：官方 Asteria™ 冰晶蓝独立技术信任章节（与下方暖夜隐私护盾形成冰晶蓝 × 暖夜黑巧视觉双雄） -->
+        <div class="asteria-chapter" id="asteria-platform" aria-labelledby="asteria-heading">
+          <div class="asteria-head">
+            <div class="asteria-head-copy">
+              <p class="kicker kicker-asteria" data-i18n="ast_kicker">POWERED BY ASTERIA™ AI</p>
+              <h2 id="asteria-heading" data-i18n-html="ast_title">同住一个家，每只宠物都有<br>自己的清晰轨迹。</h2>
+              <p class="asteria-sub" data-i18n="ast_sub">不靠项圈也不靠猜——自研多模态视觉与传感融合引擎在真实居家光线下认清每只猫狗，把多设备零散记录自动归入各自档案。</p>
+            </div>
+            <div class="asteria-stats" aria-label="Asteria 训练与能力背书">
+              <div class="ast-stat">
+                <strong>1M+</strong>
+                <span data-i18n="ast_stat_1">爱宠行为瞬间样本</span>
+              </div>
+              <div class="ast-stat">
+                <strong>4,000h+</strong>
+                <span data-i18n="ast_stat_2">真实居家场景训练</span>
+              </div>
+              <div class="ast-stat">
+                <strong data-i18n="ast_stat_3_v">6 大能力</strong>
+                <span data-i18n="ast_stat_3">官方 AI 核心体系</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="asteria-steps">
+            <article class="ast-card">
+              <span class="ast-num">01</span>
+              <h3 data-i18n="ast_c1_t">无感硬件采集</h3>
+              <p data-i18n="ast_c1_d">YUNO、智能猫砂盆自动感知吃喝与如厕称重，或用 DonutAI Camera 贴装旧碗旧盆旁，全程无需佩戴项圈。</p>
+            </article>
+            <article class="ast-card">
+              <span class="ast-num">02</span>
+              <h3 data-i18n="ast_c2_t">Asteria 多宠 Re-ID</h3>
+              <p data-i18n="ast_c2_d">通过体态毛色与体重特征准确区分同屋猫狗，支持时间轴顺手纠偏，两只同框也各自归档互不混淆。</p>
+            </article>
+            <article class="ast-card">
+              <span class="ast-num">03</span>
+              <h3 data-i18n="ast_c3_t">14 天个人习惯基线</h3>
+              <p data-i18n="ast_c3_d">持续汇总 AI Recognition / Track / Feed / Moments / Diary，只和它自己平时的规律比，不拿半天数据误报。</p>
+            </article>
+            <article class="ast-card is-highlight">
+              <span class="ast-num">04</span>
+              <h3 data-i18n="ast_c4_t">细微异常早发现</h3>
+              <p data-i18n="ast_c4_d">饮水骤降、挑食或如厕变久时，AI Guard 主动提醒并附上对应原片，不用再翻看几小时监控回放。</p>
+            </article>
+          </div>
+
+          <div class="asteria-foot">
+            <div class="asteria-tech-pills">
+              <span>NVIDIA B300 Systems</span>
+              <span>Multi-Pet Re-ID</span>
+              <span data-i18n="ast_tech_3">端云协同低延迟推理</span>
+            </div>
+            <button type="button" class="asteria-link-btn" data-drawer="asteria-privacy">
+              <span data-i18n="ast_cta">深入了解 Asteria 技术架构</span>
+              <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 下半章：暖夜黑巧 #18100C 四重家庭隐私护盾（含端侧人像打码 + 仅宠物橙色四角框标志视觉） -->
+        <div class="privacy-vault">
+          <div class="vault-head">
+            <div>
+              <p class="kicker kicker-cyan" data-i18n="pr_kicker">Privacy by Design · Powered by Asteria™</p>
+              <h2 data-i18n-html="pr_title">只把温柔留给宠物，<br>绝不打扰家人的生活。</h2>
+            </div>
+            <button type="button" class="btn btn-brand" data-drawer="asteria-privacy">
+              <span data-i18n="pr_cta">了解隐私承诺与 Asteria 架构</span>
+              <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+
+          <!-- HHOLOVE 标志性隐私护盾实景示意：端侧人像像素打码 + 仅宠物套 #FF7600 橙色四角框 -->
+          <div class="privacy-visual-stage" id="privacy-visual-stage" aria-label="端侧人像打码与宠物橙色识别框隐私示意">
+            <img class="pv-bg-photo" src="./assets/scene-multipet.jpg" alt="暖光客厅中两只猫咪在 YUNO 旁的隐私识别示意" loading="eager">
+            <div class="pv-wire-note" aria-hidden="true" data-i18n="pv_wire_note">端侧隐私视觉示意：左侧人像像素马赛克打码 · 右侧仅宠物套橙色/青色四角识别框</div>
+
+            <!-- 顶部虹彩微光白胶囊（HHOLOVE 官方隐私视觉母题） -->
+            <div class="pv-aurora-capsule">
+              <i class="pv-cyan-dot" aria-hidden="true"></i>
+              <span data-i18n="pv_capsule">Asteria™ 端侧实时隐私保护 · 只识宠，不识人</span>
+            </div>
+
+            <!-- 左侧人物经过镜头：端侧实时像素马赛克打码区 -->
+            <div class="pv-human-mask" aria-hidden="true">
+              <div class="pv-mosaic-silhouette">
+                <span class="pv-head-blur"></span>
+                <span class="pv-body-blur"></span>
+              </div>
+              <span class="pv-mask-tag">
+                <svg class="icon icon-xs"><use href="#i-shield"/></svg>
+                <span data-i18n="pv_human_tag">家人经过 · 端侧像素打码</span>
+              </span>
+            </div>
+
+            <!-- 宠物 1：官方 #FF7600 活力橙四角识别框 -->
+            <div class="pv-pet-box is-orange" aria-hidden="true">
+              <i class="c-tl"></i><i class="c-tr"></i><i class="c-bl"></i><i class="c-br"></i>
+              <span class="pv-pet-label">Mochi · AI Recognition</span>
+            </div>
+
+            <!-- 宠物 2：官方 #2DCCD3 蒂芙尼青四角识别框 -->
+            <div class="pv-pet-box is-cyan" aria-hidden="true">
+              <i class="c-tl"></i><i class="c-tr"></i><i class="c-bl"></i><i class="c-br"></i>
+              <span class="pv-pet-label">Nori · AI Track</span>
+            </div>
+
+            <!-- 物理遮蔽镜头交互演示遮罩 -->
+            <div class="pv-shutter-cover" id="pv-shutter-cover" aria-hidden="true">
+              <svg class="icon"><use href="#i-eye-off"/></svg>
+              <strong data-i18n="pv_shutter_title">Lens Covered · 物理遮蔽已闭合</strong>
+              <small data-i18n="pv_shutter_sub">镜头已向下旋转收入机身，客厅画面与麦克风完全停止采集</small>
+            </div>
+
+            <button type="button" class="pv-shutter-toggle" id="pv-shutter-toggle" aria-pressed="false" data-i18n="pv_shutter_btn">预览一键物理遮镜</button>
+          </div>
+
+          <div class="vault-pillars">
+            <div class="v-pillar">
+              <span class="pillar-icon" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-paw"/></svg></span>
+              <strong data-i18n="p1_t">只识宠，不识人</strong>
+              <span data-i18n="p1_d">Asteria 仅围绕猫狗行为与个体建模，不对家人建立任何身份画像。</span>
+            </div>
+            <div class="v-pillar">
+              <span class="pillar-icon is-cyan" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-shield"/></svg></span>
+              <strong data-i18n="p2_t">人像实时打码</strong>
+              <span data-i18n="p2_d">家人走过镜头视野时，端侧自动像素马赛克模糊遮罩人体区域。</span>
+            </div>
+            <div class="v-pillar">
+              <span class="pillar-icon" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-eye-off"/></svg></span>
+              <strong data-i18n="p3_t">物理遮蔽镜头</strong>
+              <span data-i18n="p3_d">镜头可一键向下旋转收入机身，肉眼可见完全物理闭合。</span>
+            </div>
+            <div class="v-pillar">
+              <span class="pillar-icon is-cyan" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-clock"/></svg></span>
+              <strong data-i18n="p4_t">在家定时休眠</strong>
+              <span data-i18n="p4_d">上班离家自动开启看护，下班回家按计划自动进入隐私休眠。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 6 屏：先 FAQ 扫雷 → 再 Final CTA + 4 项安心保障 + 邮件留资收口 ==================== -->
+    <section class="section start-faq" id="faq" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <div class="faq-layout">
+          <div class="faq-intro">
+            <p class="kicker" data-i18n="faq_kicker">05 · 常见问题</p>
+            <h2 id="faq-heading" data-i18n="faq_title">购买前最关心的五个问题。</h2>
+            <p class="lead" data-i18n="faq_sub">把免费基础功能、猫狗支持范围、饮水识别口径、多宠区分和隐私控制一次说透明。</p>
+          </div>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+
+        <div class="final-cta-card" id="final-cta" aria-labelledby="final-cta-heading">
+          <div class="final-cta-top">
+            <p class="kicker" data-i18n="fcta_kicker">HHOLOVE AI CARE</p>
+            <h2 id="final-cta-heading" data-i18n="fcta_title">从今天起，读懂它没说出口的每一天。</h2>
+            <p class="final-cta-sub" data-i18n="fcta_sub">单台设备即可免费起步，随时按需升级 AI Care，让家里的每只猫狗都拥有自己的长期照护档案。</p>
+            <div class="final-cta-actions">
+              <a class="btn btn-brand" href="#devices">
+                <span data-i18n="fcta_btn_1">挑选第一台设备</span>
+                <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+              </a>
+              <button type="button" class="btn btn-outline" data-drawer="plans-matrix" data-i18n="fcta_btn_2">对比 AI Care 权益</button>
+            </div>
+          </div>
+
+          <ul class="trust-guarantees" aria-label="安心购服务保障">
+            <li>
+              <span class="tg-icon" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-check"/></svg></span>
+              <div>
+                <strong data-i18n="tg_1_t">基础 App 永久免费</strong>
+                <small data-i18n="tg_1_d">不订阅也能完整用硬件</small>
+              </div>
+            </li>
+            <li>
+              <span class="tg-icon" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-shield"/></svg></span>
+              <div>
+                <strong data-i18n="tg_2_t">联购到期不自动扣费</strong>
+                <small data-i18n="tg_2_d">固定期限透明可选</small>
+              </div>
+            </li>
+            <li>
+              <span class="tg-icon" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-clock"/></svg></span>
+              <div>
+                <strong data-i18n="tg_3_t">30 天居家无忧试</strong>
+                <small data-i18n="tg_3_d">真实居家环境放心体验</small>
+              </div>
+            </li>
+            <li>
+              <span class="tg-icon" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-paw"/></svg></span>
+              <div>
+                <strong data-i18n="tg_4_t">1 年官方质保</strong>
+                <small data-i18n="tg_4_d">全球多站点售后支持</small>
+              </div>
+            </li>
+          </ul>
+
+          <div class="newsletter-bar">
+            <div class="newsletter-copy">
+              <strong data-i18n="nl_title">订阅新品与专属礼遇</strong>
+              <span data-i18n="nl_sub">第一时间收到 DonutAI Camera 首发通知与老客套装优惠。</span>
+            </div>
+            <form class="newsletter-form" id="newsletter-form" novalidate>
+              <label class="sr-only" for="newsletter-email" data-i18n="nl_label">电子邮箱</label>
+              <input type="email" id="newsletter-email" name="email" autocomplete="email" maxlength="254" placeholder="输入你的常用邮箱" required>
+              <button type="submit" class="btn btn-dark" data-i18n="nl_btn">订阅通知</button>
+            </form>
+            <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 完整 4 组暖夜黑巧页脚（纯白反白版官方双层 Logo） ==================== -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="#hero" aria-label="HHOLOVE 首页">
+          <svg class="brand-logo is-inverse" aria-hidden="true" focusable="false"><use href="#brand-logo-hholove"/></svg>
+        </a>
+        <p data-i18n="ft_tagline">以每只宠物为中心，用端侧硬件、Asteria 识别与 AI Care，陪伴宠物家庭读懂每一天。</p>
+        <div class="footer-meta-note" id="footer-meta-note" data-i18n="ft_note">原型说明：本页用于 HHOLOVE 官网 AI 化信息结构与交互评审；正式上线时价格、促销与用户实拍将按各国家站实况替换。</div>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-i18n="ft_c1">照护场景与 AI Care</h3>
+        <ul>
+          <li><button type="button" data-drawer="scene-toileting" data-i18n="ft_c1_1">如厕（猫咪专属）</button></li>
+          <li><button type="button" data-drawer="scene-feeding" data-i18n="ft_c1_2">喂食（猫 &amp; 狗）</button></li>
+          <li><button type="button" data-drawer="scene-drinking" data-i18n="ft_c1_3">喂水（猫 &amp; 狗）</button></li>
+          <li><button type="button" data-drawer="plans-matrix" data-i18n="ft_c1_5">AI Care 方案与免费边界</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-i18n="ft_c2">选购与耗材复购</h3>
+        <ul>
+          <li><button type="button" data-drawer="pdp-yuno">YUNO AI Health Pet Feeder</button></li>
+          <li><button type="button" data-drawer="pdp-litter" data-i18n="ft_c2_2">智能猫砂盆系列</button></li>
+          <li><button type="button" data-drawer="pdp-ositter">HHOLOVE O Sitter</button></li>
+          <li><button type="button" data-drawer="pdp-donut" data-i18n="ft_c2_donut">DonutAI Camera（不换设备入口）</button></li>
+          <li><button type="button" data-drawer="pdp-bundles" data-i18n="ft_c2_4">全屋照护与多宠套装</button></li>
+          <li><button type="button" data-drawer="supplies" data-i18n="ft_c2_5">混合豆腐猫砂、滤芯与耗材</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-i18n="ft_c3">关于与支持</h3>
+        <ul>
+          <li><button type="button" data-drawer="asteria-privacy" data-i18n="ft_c3_1">Asteria 原理与家庭隐私</button></li>
+          <li><button type="button" data-drawer="page-app" data-i18n="ft_c3_2">下载 HHOLOVE App</button></li>
+          <li><button type="button" data-drawer="cart-flow" data-i18n="ft_c3_3">联购与购物车切换方案</button></li>
+          <li><button type="button" data-drawer="blueprint" data-i18n="ft_c3_4">服务体系与多站路线图</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <span>© 2026 HHOLOVE · Warm Tech Unified AI Care Prototype · ISO27001 / ISO27018 / GDPR</span>
+      <div class="footer-bottom-links">
+        <button type="button" data-drawer="asteria-privacy" data-i18n="ft_b1">隐私政策与数据控制</button>
+        <button type="button" data-drawer="plans-matrix" data-i18n="ft_b2">AI Care 服务条款</button>
+        <button type="button" data-drawer="blueprint" data-i18n="ft_b3">中/美/日多站适配说明</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 移动端场景全屏沉浸 Dialog（暖夜黑巧 + 单轻磨砂浮卡） ==================== -->
+  <div class="scene-dialog-backdrop" id="scene-mobile-dialog" role="dialog" aria-modal="true" aria-labelledby="scene-dialog-title" hidden>
+    <div class="scene-dialog-shell" id="scene-dialog-shell"></div>
+  </div>
+
+  <!-- ==================== 右侧通用蓝图与对比抽屉（承接所有二级落地页预览） ==================== -->
+  <div class="side-drawer" id="side-drawer" hidden>
+    <div class="drawer-mask" data-close-drawer></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <div>
+          <p class="drawer-kicker" id="drawer-kicker"></p>
+          <h2 id="drawer-title"></h2>
+        </div>
+        <button type="button" class="icon-circle" id="drawer-close" data-close-drawer aria-label="关闭抽屉">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+</body>
+</html>
