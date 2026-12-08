@@ -3593,6 +3593,11 @@ html[data-mode="wireframe"] .newsletter-status.is-error {
   word-break: break-word;
 }
 .drawer-callout strong { color: var(--brand-ink); }
+html[data-mode="wireframe"] .drawer-callout {
+  background: var(--bg-soft);
+  border-color: var(--line-dark);
+}
+html[data-mode="wireframe"] .drawer-callout strong { color: var(--ink); }
 
 .drawer-foot-cta {
   padding-top: 8px;

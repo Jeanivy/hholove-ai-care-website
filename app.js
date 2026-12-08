@@ -137,7 +137,10 @@
     const shipWindow = isPreorder
       ? (isEn ? DONUT_PREORDER_CONFIG.shipWindowEn : DONUT_PREORDER_CONFIG.shipWindowZh)
       : (isEn ? DONUT_PREORDER_CONFIG.inStockWindowEn : DONUT_PREORDER_CONFIG.inStockWindowZh);
-    const shortShip = shipWindow.split('·')[0].trim();
+    const shipParts = String(shipWindow || '').split('·').map((s) => s.trim()).filter(Boolean);
+    const shortShip = shipParts.length >= 2 && /^(in stock|现货|新品现货)$/i.test(shipParts[0])
+      ? `${shipParts[0]} · ${shipParts[1]}`
+      : (shipParts[0] || String(shipWindow || '').trim());
 
     return {
       isPreorder,
@@ -198,34 +201,16 @@
           ? `In-stock mode (${shipWindow}): ready to add directly to Shopify Cart Drawer with the 6-tier AI Care bundle switcher.`
           : `现货发售态（${shipWindow}）：可直接跳转加购并自动衔接已上线的 Shopify Cart Drawer AI Care 6 档联购换购。`),
       sceneNudge(sceneId) {
+        const sceneNameZh = sceneId === 'toileting' ? '如厕' : (sceneId === 'feeding' ? '喂食' : '喂水');
+        const sceneNameEn = sceneId === 'toileting' ? 'Litter' : (sceneId === 'feeding' ? 'Feeding' : 'Hydration');
         if (isPreorder) {
-          if (sceneId === 'toileting') {
-            return isEn
-              ? `Keeping your current litter box? Reserve DonutAI (${shortShip})`
-              : `不想换现有猫砂盆？DonutAI Camera ${shortShip}，早鸟预订`;
-          }
-          if (sceneId === 'feeding') {
-            return isEn
-              ? `Keeping your existing bowls? Reserve DonutAI (${shortShip})`
-              : `不想换现有食盆？DonutAI Camera ${shortShip}，早鸟预订`;
-          }
           return isEn
-            ? `Already own a fountain or bowl? Add DonutAI (${shortShip})`
-            : `已有水碗或饮水机？加一颗 DonutAI ${shortShip}，早鸟预订`;
-        }
-        if (sceneId === 'toileting') {
-          return isEn
-            ? `Keeping your current litter box? Add DonutAI Camera (${shortShip})`
-            : `不想换现有猫砂盆？加一颗 DonutAI Camera 即可监测（${shortShip}）`;
-        }
-        if (sceneId === 'feeding') {
-          return isEn
-            ? `Keeping your existing bowls? Add DonutAI Camera (${shortShip})`
-            : `不想换现有食盆？加一颗 DonutAI Camera 即可监测（${shortShip}）`;
+            ? `Keep existing gear? Reserve DonutAI to unlock ${sceneNameEn} AI (${shortShip})`
+            : `保留现有用品？早鸟预订 DonutAI 解锁「${sceneNameZh}」AI 能力（${shortShip}）`;
         }
         return isEn
-          ? `Already own a fountain or bowl? Pair DonutAI Camera (${shortShip})`
-          : `已有水碗或饮水机？配一颗 DonutAI Camera 即可追踪饮水（${shortShip}）`;
+          ? `Keep existing gear? Add DonutAI to unlock ${sceneNameEn} AI (${shortShip})`
+          : `保留现有用品？加一颗 DonutAI 解锁「${sceneNameZh}」AI 能力（${shortShip}）`;
       },
       wireLabel: isPreorder
         ? (isEn ? `DonutAI Camera (1/2/3-Pack Pre-Order · ${shortShip})` : `DonutAI Camera（1/2/3 只装预购 · ${shortShip}）`)
@@ -319,12 +304,12 @@
       hero_micro_2: '单设备即可开启',
       hero_micro_3: '多设备自动汇入同一宠物档案',
       whisper_label: 'AI Care · 个体洞察',
-      sc_kicker: '01 · AI CARE 三大核心场景',
-      sc_title: '更了解它每天的如厕、喂食与喂水。',
-      sc_sub: '围绕如厕、喂食、喂水三件每天真实发生的小事展开，点击「+」展开实景与 App 真实趋势图，一键直达适配设备或详细介绍。',
+      sc_kicker: '01 · 三大日常场景的 AI 能力',
+      sc_title: '在如厕、喂食与喂水里，看见 AI 读懂的每一天。',
+      sc_sub: '围绕如厕、喂食、喂水三大日常，HHOLOVE AI 把零散瞬间转化为清晰的个体基线与早期预警——点击「+」查看对应 AI 能力与 App 真实趋势。',
       sc_all_cta: '了解 AI Care 完整介绍 →',
-      bridge_text: '单买 1 台即可开启 AI Care，未来再添置其他设备，所有场景记录自动汇入同一只宠物档案。',
-      bridge_cta: '按方案挑第一台',
+      bridge_text: 'AI 能力不局限于单一硬件：单台设备即可开启，保留旧用品也能加装 DonutAI 解锁，多设备记录自动汇入同一宠物档案。',
+      bridge_cta: '查看支持设备与方案',
       app_kicker: '02 · HHOLOVE APP & AI CARE',
       app_title: '掏出手机，看清家里的每一只。',
       app_sub: '单设备即可开启，多设备自动汇总到同一宠物名下——覆盖 AI Recognition、AI Track、AI Guard、AI Moments、AI Diary 与 AI Feed 六大照护能力。',
@@ -466,12 +451,12 @@
       hero_micro_2: 'Start with a single device',
       hero_micro_3: 'Multi-device sync into one pet profile',
       whisper_label: 'AI Care · Live Insight',
-      sc_kicker: '01 · THREE CORE CARE SCENARIOS',
-      sc_title: 'Understand every litter visit, meal, and drink.',
-      sc_sub: 'Built around three essential daily moments—litter, feeding, and hydration. Tap “+” to expand the real App trend chart, shop matching hardware, or explore details.',
+      sc_kicker: '01 · AI CAPABILITIES ACROSS 3 DAILY SCENARIOS',
+      sc_title: 'See what AI understands across litter, feeding, and hydration.',
+      sc_sub: 'Built around three essential daily moments, HHOLOVE AI turns routine visits, meals, and drinks into individual baselines and early alerts—tap “+” to explore each AI capability and real App trend.',
       sc_all_cta: 'Explore Full AI Care Guide →',
-      bridge_text: 'Start with a single device—add more anytime and every daily log merges automatically into each pet’s profile.',
-      bridge_cta: 'Pick Your First Setup',
+      bridge_text: 'AI capabilities are never locked to a single machine—start with one device or keep your current gear with DonutAI, and every log merges into one pet profile.',
+      bridge_cta: 'Explore Compatible Devices',
       app_kicker: '02 · HHOLOVE APP & AI CARE',
       app_title: 'Open your phone. Know every pet at a glance.',
       app_sub: 'Start with one device or combine several—bringing AI Recognition, AI Track, AI Guard, AI Moments, AI Diary, and AI Feed into one pet profile.',
@@ -632,34 +617,32 @@
       },
     },
 
-    /* 3 大核心生活场景（如厕、喂食、喂水）：官方 Figma App 真实趋势图卡 + DonutAI 轻装预购蓄水 + 联动第 3 屏 App 样机 */
+    /* 3 大核心生活场景对应的 AI 能力（如厕、喂食、喂水）：聚焦 AI 能力与 App 真实趋势 + 联动第 3 屏 App 样机 */
     scenes: {
       zh: [
         {
           id: 'toileting',
           icon: 'i-scale',
           drawer: 'scene-toileting',
-          shopDrawer: 'pdp-litter',
           name: '如厕',
-          scope: 'AI Track · 体重曲线',
+          scope: 'AI Track · 频次与体重基线',
           img: './assets/scene-litter.jpg',
-          wireLabel: '智能如厕与体重真机实景（472px → 1140px）',
+          wireLabel: '如厕场景 AI 监测与体重基线实景（472px → 1140px）',
           claim: '把每一次如厕和体重，连成看得懂的健康曲线。',
-          subHint: '点击「+」展开实景与 App 趋势图',
-          desc: '智能猫砂盆在自动铲屎净味的同时，精准记录每次如厕频次、停留时长与体重，并与喂食、喂水记录自动汇入同一只宠物的长期档案。',
-          devices: ['AI Track', 'Sense Open-Top', 'Litter Box Pro'],
-          ctaShop: '立即购买',
-          ctaDetail: '了解详情',
-          donutNudge: '不想换现有猫砂盆？DonutAI Camera 1 月中旬美仓到货，早鸟预订',
+          subHint: '点击「+」查看该场景 AI 能力与趋势图',
+          desc: 'AI 持续追踪每次如厕频次、停留时长与个体体重波动，建立专属 14 天个人基线；一旦出现停留变久、频次骤变或体重悄然下滑，第一时间结合趋势曲线发出早期预警。',
+          capabilities: ['AI Track · 频次与时长', 'AI Recognition · 个体区分', 'AI Guard · 异常停留预警'],
+          ctaPrimary: '查看该场景 AI 能力',
+          ctaApp: '在 App 中体验',
           donutPack: '1',
           ctaAppLink: '在 App 中试看 →',
           appTarget: { pet: 'mochi', depth: 'today', openDiary: false },
-          jumpNotice: '已为你定位到 Mochi 的「如厕」跨设备今日时间线',
+          jumpNotice: '已为你定位到 Mochi 的「如厕」跨设备 AI 监测时间线',
           frostCard: {
             chartImg: './assets/app-charts/scene-02-litter-zh.png',
             chartAlt: 'HHOLOVE App 如厕趋势真实数据图（含橙色参考基线）',
             topChip: '4.35 kg · 体重平稳',
-            topNote: 'Litter Box Pro',
+            topNote: 'AI Track · 14 天基线',
             wireTitle: 'HHOLOVE App 数据图 · 如厕趋势',
             wireDesc: '官方 Figma 原稿：01/04–02/03 如厕折线趋势 + 体重平稳胶囊',
             footerLabel: '源自 HHOLOVE App 真实界面',
@@ -669,22 +652,20 @@
           id: 'feeding',
           icon: 'i-bowl',
           drawer: 'scene-feeding',
-          shopDrawer: 'pdp-yuno',
           name: '喂食',
-          scope: 'AI Feed · 个体识别',
+          scope: 'AI Recognition · 进食个体识别',
           img: './assets/scene-eating.jpg',
-          wireLabel: '智能喂食真机实景（472px → 1140px）',
+          wireLabel: '喂食场景 AI 个体识别与节律分析实景（472px → 1140px）',
           claim: '谁吃了、吃得够不够，比碗空了更重要。',
-          subHint: '点击「+」展开实景与 App 趋势图',
-          desc: 'YUNO 与 O Sitter 结合 Asteria 自动识别每只宠物的进食次数与吃粮节律，定时定量出粮的同时留存用餐片段，挑食或食欲下滑及时提醒。',
-          devices: ['AI Feed', 'AI Recognition', 'YUNO / O Sitter'],
-          ctaShop: '立即购买',
-          ctaDetail: '了解详情',
-          donutNudge: '不想换现有食盆？DonutAI Camera 1 月中旬美仓到货，早鸟预订',
+          subHint: '点击「+」查看该场景 AI 能力与趋势图',
+          desc: '无需佩戴项圈，Asteria 视觉识别即可精准区分同屋每只宠物的进食次数、吃粮节律与闻粮未食行为，自动沉淀用餐高光与 14 天食欲基线，挑食或食欲走低早一步被看见。',
+          capabilities: ['AI Recognition · 多宠识别', 'AI Track · 进食节律基线', 'AI Guard · 食欲下滑预警'],
+          ctaPrimary: '查看该场景 AI 能力',
+          ctaApp: '在 App 中体验',
           donutPack: '2',
           ctaAppLink: '在 App 中试看 →',
           appTarget: { pet: 'charlie', depth: 'today', openDiary: false },
-          jumpNotice: '已为你定位到 Charlie 的「喂食」单机今日进食记录',
+          jumpNotice: '已为你定位到 Charlie 的「喂食」AI 个体识别记录',
           frostCard: {
             chartImg: './assets/app-charts/scene-01-eating-zh.png',
             chartAlt: 'HHOLOVE App 进食趋势真实数据图（含橙色参考基线）',
@@ -697,18 +678,16 @@
           id: 'drinking',
           icon: 'i-droplet',
           drawer: 'scene-drinking',
-          shopDrawer: 'pdp-fountain',
           name: '喂水',
-          scope: 'AI Guard · 饮水预警',
+          scope: 'AI Guard · 视觉饮水预警',
           img: './assets/scene-drinking.jpg',
-          wireLabel: '循环活水与视觉饮水追踪实景（472px → 1140px）',
-          claim: '不止提供新鲜活水，更提前看见饮水变少。',
-          subHint: '点击「+」展开实景与 App 趋势图',
-          desc: '静音循环活水饮水机持续过滤保持水质清甜；将水盆置于 YUNO、O Sitter 或 DonutAI 视野内，AI Guard 自动追踪每只宠物的饮水频次并预警连续少饮。',
-          devices: ['AI Guard', '循环活水饮水机', '视觉识别饮水'],
-          ctaShop: '立即购买',
-          ctaDetail: '了解详情',
-          donutNudge: '已有水碗或饮水机？加一颗 DonutAI 1 月中旬到货，早鸟预订',
+          wireLabel: '喂水场景 AI 视觉饮水追踪与少饮预警实景（472px → 1140px）',
+          claim: '看不见的饮水变少，AI 替你提前留意。',
+          subHint: '点击「+」查看该场景 AI 能力与趋势图',
+          desc: '通过视觉行为识别自动记录每只宠物的每日饮水频次与停留规律，并与 14 天个人基线持续比对；连续多日饮水偏低时主动推送视频凭证与偏离提醒，不放过隐匿少饮信号。',
+          capabilities: ['AI Recognition · 视觉饮水识别', 'AI Track · 14 天饮水基线', 'AI Guard · 连续少饮预警'],
+          ctaPrimary: '查看该场景 AI 能力',
+          ctaApp: '在 App 中体验',
           donutPack: '2',
           ctaAppLink: '在 App 中试看 →',
           appTarget: { pet: 'mochi', depth: 'trends', openDiary: false },
@@ -727,27 +706,25 @@
           id: 'toileting',
           icon: 'i-scale',
           drawer: 'scene-toileting',
-          shopDrawer: 'pdp-litter',
           name: 'Litter',
-          scope: 'AI Track · Weight Curves',
+          scope: 'AI Track · Litter & Weight',
           img: './assets/scene-litter.jpg',
-          wireLabel: 'Smart Litter & Weight Real Hardware Scene (472px → 1140px)',
+          wireLabel: 'Litter Scenario AI Tracking & Weight Baseline Scene (472px → 1140px)',
           claim: 'Turn daily litter visits and weight into clear health trends.',
-          subHint: 'Tap “+” to expand App trend chart',
-          desc: 'While auto-cleaning keeps odor away, smart litter boxes log visit count, duration, and weight curves—merging seamlessly with feeding and hydration logs in one pet profile.',
-          devices: ['AI Track', 'Sense Open-Top', 'Litter Box Pro'],
-          ctaShop: 'Shop Now',
-          ctaDetail: 'Learn More',
-          donutNudge: 'Keeping your current litter box? Reserve DonutAI (Ships Mid-Jan US)',
+          subHint: 'Tap “+” to see AI capabilities & App trend',
+          desc: 'AI continuously tracks visit frequency, duration, and individual weight curves against a personal 14-day baseline—flagging longer stays, frequency shifts, or subtle weight drops early.',
+          capabilities: ['AI Track · Visits & Duration', 'AI Recognition · Individual ID', 'AI Guard · Stay Drift Alerts'],
+          ctaPrimary: 'Explore Litter AI',
+          ctaApp: 'Try in App',
           donutPack: '1',
           ctaAppLink: 'Preview in App →',
           appTarget: { pet: 'mochi', depth: 'today', openDiary: false },
-          jumpNotice: 'Jumped to Mochi’s cross-device Litter timeline inside the App',
+          jumpNotice: 'Jumped to Mochi’s cross-device Litter AI timeline inside the App',
           frostCard: {
             chartImg: './assets/app-charts/scene-02-litter-en.png',
             chartAlt: 'HHOLOVE App Toilet Usage Trends real chart with orange reference line',
             topChip: '4.35 kg · Weight Steady',
-            topNote: 'Litter Box Pro',
+            topNote: 'AI Track · 14-Day Baseline',
             wireTitle: 'HHOLOVE App Chart · Toilet Usage Trends',
             wireDesc: 'Official Figma UI: 01/04–02/03 litter trend + steady weight badge',
             footerLabel: 'HHOLOVE App · Real UI Preview',
@@ -757,22 +734,20 @@
           id: 'feeding',
           icon: 'i-bowl',
           drawer: 'scene-feeding',
-          shopDrawer: 'pdp-yuno',
           name: 'Feeding',
-          scope: 'AI Feed · Multi-Pet ID',
+          scope: 'AI Recognition · Meal Tracking',
           img: './assets/scene-eating.jpg',
-          wireLabel: 'Smart Feeding Real Hardware Scene (472px → 1140px)',
+          wireLabel: 'Feeding Scenario AI Multi-Pet ID & Rhythm Scene (472px → 1140px)',
           claim: 'Knowing who ate and how well matters more than an empty bowl.',
-          subHint: 'Tap “+” to expand App trend chart',
-          desc: 'YUNO and O Sitter powered by Asteria recognize every pet at the bowl, pairing scheduled portions with meal clips and early alerts when appetite shifts.',
-          devices: ['AI Feed', 'AI Recognition', 'YUNO / O Sitter'],
-          ctaShop: 'Shop Now',
-          ctaDetail: 'Learn More',
-          donutNudge: 'Keeping your existing bowls? Reserve DonutAI (Ships Mid-Jan US)',
+          subHint: 'Tap “+” to see AI capabilities & App trend',
+          desc: 'Without collars, Asteria vision separates every pet at the bowl—logging meal count, eating rhythm, and sniff-and-leave skips so appetite dips surface days before you would notice.',
+          capabilities: ['AI Recognition · Multi-Pet ID', 'AI Track · Meal Baselines', 'AI Guard · Appetite Dip Alerts'],
+          ctaPrimary: 'Explore Feeding AI',
+          ctaApp: 'Try in App',
           donutPack: '2',
           ctaAppLink: 'Preview in App →',
           appTarget: { pet: 'charlie', depth: 'today', openDiary: false },
-          jumpNotice: 'Jumped to Charlie’s single-device Feeding log inside the App',
+          jumpNotice: 'Jumped to Charlie’s Feeding AI recognition log inside the App',
           frostCard: {
             chartImg: './assets/app-charts/scene-01-eating-en.png',
             chartAlt: 'HHOLOVE App Eating Trends real chart with orange reference baseline',
@@ -785,22 +760,20 @@
           id: 'drinking',
           icon: 'i-droplet',
           drawer: 'scene-drinking',
-          shopDrawer: 'pdp-fountain',
           name: 'Hydration',
-          scope: 'AI Guard · Drift Alerts',
+          scope: 'AI Guard · Vision Drinking Alerts',
           img: './assets/scene-drinking.jpg',
-          wireLabel: 'Circulating Water Fountain & Vision Hydration Scene (472px → 1140px)',
-          claim: 'Fresh flowing water every day—plus early alerts when drinks drop.',
-          subHint: 'Tap “+” to expand App trend chart',
-          desc: 'Quiet circulating filtration keeps water fresh and inviting; when placed in view of YUNO, O Sitter, or DonutAI Camera, AI Guard tracks each pet’s drinking frequency and flags multi-day drops early.',
-          devices: ['AI Guard', 'Water Fountain', 'Vision Drinking ID'],
-          ctaShop: 'Shop Now',
-          ctaDetail: 'Learn More',
-          donutNudge: 'Already own a fountain or bowl? Add DonutAI (Ships Mid-Jan US)',
+          wireLabel: 'Hydration Scenario AI Vision Drinking Detection Scene (472px → 1140px)',
+          claim: 'Catch quiet hydration drops before they become a worry.',
+          subHint: 'Tap “+” to see AI capabilities & App trend',
+          desc: 'Vision-based behavior recognition automatically logs each pet’s daily drinking frequency against their 14-day personal baseline—sending video-backed AI Guard alerts when drinks drop for multiple days.',
+          capabilities: ['AI Recognition · Vision Drinks', 'AI Track · 14-Day Hydration', 'AI Guard · Multi-Day Drop Alerts'],
+          ctaPrimary: 'Explore Hydration AI',
+          ctaApp: 'Try in App',
           donutPack: '2',
           ctaAppLink: 'Preview in App →',
           appTarget: { pet: 'mochi', depth: 'trends', openDiary: false },
-          jumpNotice: 'Jumped to Mochi’s 14-day Hydration baseline & alert inside the App',
+          jumpNotice: 'Jumped to Mochi’s 14-day Hydration AI baseline & alert inside the App',
           frostCard: {
             chartImg: './assets/app-charts/scene-drinking-en.png',
             chartAlt: 'HHOLOVE App Drinking Trends real chart with orange reference baseline',
@@ -1537,16 +1510,16 @@
           ],
         },
         care: {
-          title: 'AI Care 三大核心场景',
-          desc: '聚焦如厕、喂食、喂水三大高频日常，由多宠识别与 14 天个人基线贯穿底层。',
+          title: '三大场景的 AI 能力',
+          desc: '在如厕、喂食、喂水三大日常里，用个体识别、14 天习惯基线与异常预警读懂每只宠物。',
           twoCols: true,
           cols: [
             {
-              heading: '三大核心照护场景',
+              heading: '三大日常场景 AI 能力',
               items: [
-                { label: '如厕', sub: '如厕次数、停留时长与体重曲线', drawer: 'scene-toileting' },
-                { label: '喂食', sub: '定时定量出粮、个体进食频次与趋势', drawer: 'scene-feeding' },
-                { label: '喂水', sub: '循环活水与视觉饮水频次偏离预警', drawer: 'scene-drinking' },
+                { label: '如厕 AI 能力', sub: '如厕频次、停留时长、体重基线与异常停留预警', drawer: 'scene-toileting' },
+                { label: '喂食 AI 能力', sub: '无项圈多宠进食识别、节律分析与挑食下滑预警', drawer: 'scene-feeding' },
+                { label: '喂水 AI 能力', sub: '视觉饮水频次追踪、14 天基线与连续少饮预警', drawer: 'scene-drinking' },
               ],
             },
             {
@@ -1642,16 +1615,16 @@
           ],
         },
         care: {
-          title: 'Three Core Care Scenarios',
-          desc: 'Focused on litter, feeding, and hydration—powered underneath by multi-pet ID and 14-day personal baselines.',
+          title: 'AI Capabilities Across 3 Scenarios',
+          desc: 'Individual pet ID, 14-day personal baselines, and early drift alerts across litter, feeding, and hydration.',
           twoCols: true,
           cols: [
             {
-              heading: 'Core Scenarios',
+              heading: 'Scenario AI Capabilities',
               items: [
-                { label: 'Litter', sub: 'Visits, duration & individual weight curves', drawer: 'scene-toileting' },
-                { label: 'Feeding', sub: 'Scheduled portions, meal tracking & trends', drawer: 'scene-feeding' },
-                { label: 'Hydration', sub: 'Fresh flowing water & vision drinking alerts', drawer: 'scene-drinking' },
+                { label: 'Litter AI', sub: 'Visit count, duration, weight baselines & stay drift alerts', drawer: 'scene-toileting' },
+                { label: 'Feeding AI', sub: 'Collar-free multi-pet meal ID, rhythm trends & skip alerts', drawer: 'scene-feeding' },
+                { label: 'Hydration AI', sub: 'Vision drinking detection, 14-day curves & multi-day drop alerts', drawer: 'scene-drinking' },
               ],
             },
             {
@@ -1727,7 +1700,7 @@
             <div class="drawer-section-title">5 Confirmed Business & Brand Pillars</div>
             <ul class="drawer-list">
               <li><strong>1. Shop stays #1 in Global Nav (PETKIT-Style Showcase)</strong>Dual-tone stacked SVG logo + left collection list (DonutAI Pre-Order first) + 3 configurable product showcase cards on the right.</li>
-              <li><strong>2. Three Core Care Scenarios (Litter / Feeding / Hydration)</strong>Official App trend charts inside every expanded card, direct hardware CTAs, and a gentle DonutAI no-swap pre-order nudge.</li>
+              <li><strong>2. Three Core Care Scenarios (Litter / Feeding / Hydration AI)</strong>Each scenario showcases dedicated AI capabilities and official App trend charts—linking straight to the App demo and flexible hardware/DonutAI unlock paths.</li>
               <li><strong>3. DonutAI Mid-Jan US Pre-Order → Zero-Rewrite Stock Switch</strong>Promo strip, Shelf #1 default slot, 1/2/3-pack switcher, and reservation drawer all read from <code>DONUT_PREORDER_CONFIG</code>—flip one switch when Mid-Jan US inventory lands.</li>
               <li><strong>4. Centralized Pricing Config (Single Source of Truth)</strong>Free App Core vs. AI Care Standard (${stdPrice}/mo) &amp; Premium (${prePrice}/mo). ${PRICING_CONFIG.noteEn}</li>
               <li><strong>5. Official 2026 Trust &amp; Compliance Proof</strong>40+ Countries &amp; Regions, 150,000+ Pet Families, 1B+ Pet Moments, Red Dot, ISO27001 / ISO27018 / GDPR, plus on-device human blur &amp; pet-only corner frames.</li>
@@ -1752,7 +1725,7 @@
             <div class="drawer-section-title">已内置落位的核心业务与品牌边界</div>
             <ul class="drawer-list">
               <li><strong>1. 官方双色标 + 选购第 1 顺位（PETKIT 风格大菜单）</strong>左侧 8 项清爽品类列表（DonutAI 1月预购置顶）+ 右侧 3 张可配置单品实景大卡，兼顾转化与美学。</li>
-              <li><strong>2. 三大核心生活场景（如厕 / 喂食 / 喂水）+ App 真实趋势图</strong>每个场景展开直出官方 App 真实趋势图卡、现货双 CTA、App 样机联动及 DonutAI 免换旧设备轻装蓄水条。</li>
+              <li><strong>2. 三大日常场景的 AI 能力（如厕 / 喂食 / 喂水）</strong>第 2 屏以「该场景对应的 AI 能力 + App 真实趋势图」为主角，直连第 3 屏 App 体验并清晰承接多设备与 DonutAI 解锁方式，避免硬卖单品。</li>
               <li><strong>3. DonutAI 1 月中旬美仓预购 → 零重构无缝切现货</strong>公告条、第 4 屏默认首屏卡（内置 1/2/3 只装切换）与预购锁权抽屉统一读取 <code>DONUT_PREORDER_CONFIG</code>，1 月中旬入仓切开关即转现货。</li>
               <li><strong>4. 定价集中配置对象（单一真源）</strong>所有位置统一读取 <code>PRICING_CONFIG</code>：Standard ${stdPrice}/月、Premium ${prePrice}/月。${PRICING_CONFIG.noteZh}</li>
               <li><strong>5. 官方 2026 四联背书 + ISO/GDPR + 端侧打码隐私视窗</strong>直观呈现 40+ 国家/150,000+ 家庭/1B+ 瞬间/Red Dot，暖夜黑巧隐私舱实景演示人像像素打码与仅宠物橙色四角框。</li>
@@ -2031,6 +2004,120 @@
         `,
       },
 
+      'scene-toileting': {
+        kicker: isEn ? 'SCENARIO AI CAPABILITY · LITTER' : '场景 AI 能力 · 如厕',
+        title: isEn ? 'Litter AI — Visits, Duration & Weight Baselines' : '如厕场景 AI 能力 — 频次、时长与体重基线',
+        html: isEn ? `
+          <p class="drawer-lead">Instead of tying this scenario to a single machine, HHOLOVE AI turns every daily litter visit into structured individual health signals you can actually act on.</p>
+          <div>
+            <div class="drawer-section-title">3 Core AI Capabilities in This Scenario</div>
+            <ul class="drawer-list">
+              <li><strong>AI Track · Visit Frequency &amp; Stay Duration</strong>Logs every visit count and dwell time automatically so gradual urinary or digestive changes show up as a clear curve.</li>
+              <li><strong>AI Recognition · Individual Pet Weight &amp; ID</strong>Separates multi-pet visits cleanly into each pet’s own profile—combining vision ID or weight signatures without collars.</li>
+              <li><strong>AI Guard · Early Drift Alerts</strong>Compares full days against each pet’s 14-day personal baseline and flags prolonged stays or frequency spikes early.</li>
+            </ul>
+          </div>
+          <div class="drawer-callout"><strong>Flexible ways to unlock Litter AI:</strong> Enable natively with HHOLOVE Smart Litter Boxes (Sense Open-Top / Open-Top L1 / Litter Box Pro), or keep your existing litter box and mount DonutAI Camera 35–70cm away.</div>
+          <div class="drawer-foot-cta">
+            <button type="button" class="btn btn-brand" data-drawer="pdp-donut">${escapeHtml(getDonutUi('en').shelfCta)} (DonutAI)</button>
+            <button type="button" class="btn btn-outline" data-drawer-jump-devices>Explore Compatible Devices</button>
+            <button type="button" class="btn btn-outline" data-drawer="plans-matrix">Compare AI Care Plans</button>
+          </div>
+        ` : `
+          <p class="drawer-lead">本场景展示的是 HHOLOVE 在「如厕」日常里的核心 AI 能力——把肉眼难以持续察觉的频次、停留时长与体重变化，沉淀为每只宠物自己的长期健康基线。</p>
+          <div>
+            <div class="drawer-section-title">如厕场景解锁的 3 项核心 AI 能力</div>
+            <ul class="drawer-list">
+              <li><strong>AI Track · 如厕频次与停留时长趋势</strong>持续记录每天进出次数与单次停留秒数，把隐匿变化拉成可回溯的连续曲线。</li>
+              <li><strong>AI Recognition · 多宠个体识别与体重归档</strong>结合视觉特征或精准称重自动区分同屋每只宠物，无需佩戴项圈，各自记入独立档案。</li>
+              <li><strong>AI Guard · 偏离 14 天基线早期预警</strong>只与它自己过去 14 天的正常规律对比，出现停留变久、频次骤增或体重下滑时及时提醒。</li>
+            </ul>
+          </div>
+          <div class="drawer-callout"><strong>多种方式开启该场景 AI 能力：</strong>既可通过智能猫砂盆系列（Sense Open-Top / Open-Top L1 / Litter Box Pro）原生开启并同步称重，也可保留现有猫砂盆、在 35–70cm 处加装 DonutAI Camera 开启视觉监测。</div>
+          <div class="drawer-foot-cta">
+            <button type="button" class="btn btn-brand" data-drawer="pdp-donut">${escapeHtml(getDonutUi('zh').shelfCta)}（DonutAI）</button>
+            <button type="button" class="btn btn-outline" data-drawer-jump-devices>查看全部支持设备</button>
+            <button type="button" class="btn btn-outline" data-drawer="plans-matrix">查看 AI Care 权益</button>
+          </div>
+        `,
+      },
+
+      'scene-feeding': {
+        kicker: isEn ? 'SCENARIO AI CAPABILITY · FEEDING' : '场景 AI 能力 · 喂食',
+        title: isEn ? 'Feeding AI — Who Ate, How Often & Appetite Shifts' : '喂食场景 AI 能力 — 个体识别、节律与食欲预警',
+        html: isEn ? `
+          <p class="drawer-lead">An empty bowl never tells you who actually ate. HHOLOVE Feeding AI identifies each pet at the bowl and catches quiet appetite dips days earlier.</p>
+          <div>
+            <div class="drawer-section-title">3 Core AI Capabilities in This Scenario</div>
+            <ul class="drawer-list">
+              <li><strong>AI Recognition · Collar-Free Multi-Pet Meal ID</strong>Distinguishes each pet by coat and posture—even when two pets share the same frame or bowl.</li>
+              <li><strong>AI Track &amp; AI Moments · Meal Rhythm &amp; Sniff-and-Leave Clips</strong>Records meal count, pace, and sniff-without-eating skips with short video clips saved directly to each pet’s timeline.</li>
+              <li><strong>AI Guard · Multi-Day Appetite Drift Alerts</strong>Flags when one pet eats noticeably less than their 14-day personal normal, preventing hungry siblings from masking picky eating.</li>
+            </ul>
+          </div>
+          <div class="drawer-callout"><strong>Flexible ways to unlock Feeding AI:</strong> Start with YUNO or O Sitter for integrated scheduled feeding + vision AI, or keep your current food bowls and add DonutAI Camera 35–70cm away.</div>
+          <div class="drawer-foot-cta">
+            <button type="button" class="btn btn-brand" data-drawer="pdp-donut">${escapeHtml(getDonutUi('en').shelfCta)} (DonutAI)</button>
+            <button type="button" class="btn btn-outline" data-drawer-jump-devices>Explore Compatible Devices</button>
+            <button type="button" class="btn btn-outline" data-drawer="plans-matrix">Compare AI Care Plans</button>
+          </div>
+        ` : `
+          <p class="drawer-lead">碗空了不代表每只都吃够了。喂食场景的核心 AI 能力是认清「到底是谁吃了、吃了几次、有没有闻粮不吃」，把挑食与食欲走低提前几天浮出水面。</p>
+          <div>
+            <div class="drawer-section-title">喂食场景解锁的 3 项核心 AI 能力</div>
+            <ul class="drawer-list">
+              <li><strong>AI Recognition · 无项圈多宠进食识别</strong>通过毛色与体态特征实时区分同屋每只宠物，两只同框也能各自准确归档。</li>
+              <li><strong>AI Track &amp; AI Moments · 进食节律与闻粮未食留证</strong>自动记录每日进食次数与用餐片段，靠近闻嗅却未进食也会独立标记，免去翻查监控。</li>
+              <li><strong>AI Guard · 连续食欲下滑预警</strong>对照每只宠物自己的 14 天进食基线，绝不因同伴吃得多而掩盖某一只悄悄少吃的异常。</li>
+            </ul>
+          </div>
+          <div class="drawer-callout"><strong>多种方式开启该场景 AI 能力：</strong>既可选 YUNO / O Sitter 一步实现定时喂养 + 视觉 AI 识别，也可保留家里原有食盆，加装一颗 DonutAI Camera 直接开启。</div>
+          <div class="drawer-foot-cta">
+            <button type="button" class="btn btn-brand" data-drawer="pdp-donut">${escapeHtml(getDonutUi('zh').shelfCta)}（DonutAI）</button>
+            <button type="button" class="btn btn-outline" data-drawer-jump-devices>查看全部支持设备</button>
+            <button type="button" class="btn btn-outline" data-drawer="plans-matrix">查看 AI Care 权益</button>
+          </div>
+        `,
+      },
+
+      'scene-drinking': {
+        kicker: isEn ? 'SCENARIO AI CAPABILITY · HYDRATION' : '场景 AI 能力 · 喂水',
+        title: isEn ? 'Hydration AI — Vision Drinking Detection & Early Drop Alerts' : '喂水场景 AI 能力 — 视觉饮水追踪与少饮预警',
+        html: isEn ? `
+          <p class="drawer-lead">Hydration drops are one of the earliest—and hardest to spot—daily changes. HHOLOVE Hydration AI tracks per-pet drinking purely through vision, without requiring a smart sensor bowl.</p>
+          <div>
+            <div class="drawer-section-title">3 Core AI Capabilities in This Scenario</div>
+            <ul class="drawer-list">
+              <li><strong>AI Recognition · Per-Pet Vision Drinking Detection</strong>Recognizes when each pet drinks from any water bowl or fountain inside camera view and files it to their own profile.</li>
+              <li><strong>AI Track · 14-Day Personal Hydration Baseline</strong>Plots full-day drinking curves against each pet’s own 14-day average rather than noisy partial-day snapshots.</li>
+              <li><strong>AI Guard · Multi-Day Low-Drinking Alerts</strong>Sends actionable alerts with short drinking clips whenever hydration drops consistently over multiple days—combining seamlessly with litter &amp; meal context.</li>
+            </ul>
+          </div>
+          <div class="drawer-callout"><strong>Flexible ways to unlock Hydration AI:</strong> Place your existing water bowl or HHOLOVE Water Fountain in view of DonutAI Camera, YUNO, or O Sitter—zero proprietary water-level sensor required.</div>
+          <div class="drawer-foot-cta">
+            <button type="button" class="btn btn-brand" data-drawer="pdp-donut">${escapeHtml(getDonutUi('en').shelfCta)} (DonutAI)</button>
+            <button type="button" class="btn btn-outline" data-drawer-jump-devices>Explore Compatible Devices</button>
+            <button type="button" class="btn btn-outline" data-drawer="plans-matrix">Compare AI Care Plans</button>
+          </div>
+        ` : `
+          <p class="drawer-lead">喝水变少往往是最早出现、却最难靠肉眼察觉的变化。喂水场景的核心 AI 能力是通过视觉行为识别自动记录每只宠物的饮水频次，无需依赖特定传感器水碗。</p>
+          <div>
+            <div class="drawer-section-title">喂水场景解锁的 3 项核心 AI 能力</div>
+            <ul class="drawer-list">
+              <li><strong>AI Recognition · 视觉饮水个体识别</strong>水碗或饮水机置于镜头视野内，AI 自动判断是哪只宠物在饮水并归属至对应个人档案。</li>
+              <li><strong>AI Track · 14 天个体饮水基线</strong>以完整自然日对比过去 14 天个人均值，绘制清晰饮水趋势线，避免半天统计误报。</li>
+              <li><strong>AI Guard · 连续少饮视频预警</strong>连续多日饮水低于基线时主动推送提醒与对应片段，并可与如厕、进食记录交叉佐证。</li>
+            </ul>
+          </div>
+          <div class="drawer-callout"><strong>多种方式开启该场景 AI 能力：</strong>将家里现有水碗或 HHOLOVE 循环活水饮水机摆放在 DonutAI Camera、YUNO 或 O Sitter 视野内即可自动开启视觉饮水监测。</div>
+          <div class="drawer-foot-cta">
+            <button type="button" class="btn btn-brand" data-drawer="pdp-donut">${escapeHtml(getDonutUi('zh').shelfCta)}（DonutAI）</button>
+            <button type="button" class="btn btn-outline" data-drawer-jump-devices>查看全部支持设备</button>
+            <button type="button" class="btn btn-outline" data-drawer="plans-matrix">查看 AI Care 权益</button>
+          </div>
+        `,
+      },
+
       'page-app': {
         kicker: isEn ? 'PHASE 1 ROUTE · /pages/app-features' : 'Phase 1 复用路由 · /pages/app-features',
         title: isEn ? 'HHOLOVE App Experience Page Blueprint' : 'HHOLOVE App 全景档案体验页蓝图',
@@ -2056,18 +2143,9 @@
       },
     };
 
-    /* 通用场景 / PDP / DonutAI / 耗材 / 故事蓝图动态兜底 */
+    /* 通用 PDP / 耗材 / 故事蓝图动态兜底 */
     if (!drawers[id]) {
       const map = {
-        'scene-toileting': isEn
-          ? ['PHASE 2 SCENARIO PAGE', 'Litter Scenario Blueprint', 'Structure: Hidden urinary/digestive worries → Visit count, duration & weight curves → Cross-device sync with feeding & hydration → Vet perspective & family story → Compare & Shop Sense Open-Top / Open-Top L1 / Litter Box Pro or reserve DonutAI Camera.']
-          : ['Phase 2 场景专题页蓝图', '如厕专题页蓝图', '标准高转化模板：隐匿泌尿信号痛点 → 如厕频次/停留时长/多宠体重曲线 → 与喂食、喂水记录跨设备汇入档案 → 兽医视角与真实家庭案例 → 对比选购 Sense Open-Top / Open-Top L1 / Litter Box Pro 或早鸟预订 DonutAI Camera。'],
-        'scene-feeding': isEn
-          ? ['PHASE 2 SCENARIO PAGE', 'Feeding Scenario Blueprint', 'Scheduled feeding & vision meal tracking. Structure: Daily worry (who actually ate?) → Asteria multi-pet ID & AI Feed portions → App Eating Trends & 14-day baseline → Multi-pet stories → Shop YUNO / O Sitter or reserve DonutAI Camera.']
-          : ['Phase 2 场景专题页蓝图', '喂食专题页蓝图', '标准高转化模板：宠主痛点（碗空了不知谁吃/挑食难察觉）→ Asteria 多宠个体识别与 AI Feed 科学定时出粮 → App 进食趋势实景 → 多宠真实案例 → 直购 YUNO / O Sitter 或早鸟预订 DonutAI Camera。'],
-        'scene-drinking': isEn
-          ? ['PHASE 2 SCENARIO PAGE', 'Hydration Scenario Blueprint', 'Fresh circulating water + vision drinking trends. Structure: Quiet dehydration risks → Circulating filtration + honest vision-based drinking detection via YUNO / O Sitter / DonutAI → App Drinking Trends & AI Guard drift alerts → Shop Water Fountain + DonutAI pairing.']
-          : ['Phase 2 场景专题页蓝图', '喂水专题页蓝图', '标准高转化模板：宠主痛点（喝水少难察觉、易引发泌尿隐患）→ 静音循环活水过滤 + 搭配 YUNO / O Sitter / DonutAI 视觉识别饮水频次 → App 饮水趋势与 AI Guard 连续少饮预警 → 选购循环活水饮水机与 DonutAI 监测组合。'],
         'pdp-yuno': isEn
           ? ['PHASE 1 FLAGSHIP PDP · /products/yuno', 'YUNO AI Health Pet Feeder PDP Blueprint', 'Screen 1 keeps high-converting Buy Box + AI Care selector; Screen 2 keeps live US Creator Reels filter; Screen 3 opens with “What YUNO helps you understand in App” before specs, dimensions & reviews.']
           : ['Phase 1 主力商详页 · /products/yuno', 'YUNO AI Health Pet Feeder 商详页承接蓝图', '首屏保留高转化 Buy Box 与 AI Care 套餐选择；第 2 屏保留已上线美区 33 位红人实时 Reels 筛选流；详情前半屏先讲“帮你读懂爱宠什么日常 + App 看到什么”，再展开结构参数与售后。'],
@@ -2404,14 +2482,16 @@
                   <div class="scene-expanded-copy">
                     <p class="scene-expanded-desc">${sc.desc}</p>
                     <div class="scene-expanded-devices">
-                      ${sc.devices.map((d) => `<span class="sc-dev-chip">${d}</span>`).join('')}
+                      ${sc.capabilities.map((c) => `<span class="sc-dev-chip">${c}</span>`).join('')}
                     </div>
                     <div class="scene-expanded-cta">
-                      <button type="button" class="btn btn-brand" data-drawer="${sc.shopDrawer}">
-                        <span>${sc.ctaShop}</span>
+                      <button type="button" class="btn btn-brand" data-drawer="${sc.drawer}">
+                        <span>${sc.ctaPrimary}</span>
                         <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
                       </button>
-                      <button type="button" class="btn btn-scene-ghost" data-drawer="${sc.drawer}">${sc.ctaDetail}</button>
+                      <button type="button" class="btn btn-scene-ghost"
+                              data-jump-app-scene="${sc.id}" data-jump-app-pet="${sc.appTarget.pet}"
+                              data-jump-app-depth="${sc.appTarget.depth}" data-jump-app-diary="${sc.appTarget.openDiary ? '1' : '0'}">${sc.ctaApp}</button>
                     </div>
                     <button type="button" class="scene-donut-nudge" data-open-donut-pack="${sc.donutPack}">
                       <span class="scene-donut-dot" aria-hidden="true"></span>
@@ -2575,7 +2655,7 @@
           <h2 id="scene-dialog-title">${sc.claim}</h2>
           <p class="scene-dialog-desc">${sc.desc}</p>
           <div class="scene-expanded-devices" style="margin-top:0;">
-            ${sc.devices.map((d) => `<span class="sc-dev-chip">${d}</span>`).join('')}
+            ${sc.capabilities.map((c) => `<span class="sc-dev-chip">${c}</span>`).join('')}
           </div>
           ${renderFrostedMetricHtml(sc, true)}
           <button type="button" class="scene-donut-nudge" data-dialog-donut-pack="${sc.donutPack}">
@@ -2585,15 +2665,17 @@
             </span>
             <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow"/></svg>
           </button>
-          <button type="button" class="btn btn-scene-ghost scene-dialog-secondary" data-dialog-drawer="${sc.drawer}">
-            ${sc.ctaDetail}
+          <button type="button" class="btn btn-scene-ghost scene-dialog-secondary"
+                  data-dialog-jump-scene="${sc.id}" data-dialog-jump-pet="${sc.appTarget.pet}"
+                  data-dialog-jump-depth="${sc.appTarget.depth}" data-dialog-jump-diary="${sc.appTarget.openDiary ? '1' : '0'}">
+            ${sc.ctaApp}
           </button>
         </div>
       </div>
 
       <div class="scene-dialog-footer">
-        <button type="button" class="btn btn-brand" data-dialog-drawer="${sc.shopDrawer}">
-          <span>${sc.ctaShop}</span>
+        <button type="button" class="btn btn-brand" data-dialog-drawer="${sc.drawer}">
+          <span>${sc.ctaPrimary}</span>
           <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
         </button>
         <div class="scene-dialog-arrows">
@@ -3252,9 +3334,25 @@
     state.activeDrawer = id;
     if (!isFromInsideDrawer && restoreTarget) {
       state.lastFocusEl = restoreTarget;
-      /* 若触发器位于会因切档重渲染的 #hw-grid 内，记录稳定选择器确保关抽屉时仍能精准回焦 */
+      /* 若触发器位于可能因切档或热刷新重渲染的容器（#hw-grid / #scene-track）内，记录稳定选择器确保关抽屉时仍能精准回焦 */
       if (els.hwGrid && els.hwGrid.contains(restoreTarget) && restoreTarget.dataset.drawer) {
         state.lastFocusSelector = `#hw-grid [data-drawer="${restoreTarget.dataset.drawer}"]`;
+      } else if (els.sceneTrack && els.sceneTrack.contains(restoreTarget)) {
+        const scCard = restoreTarget.closest('.scene-card[data-scene-id]');
+        const scId = scCard?.dataset.sceneId;
+        if (scId) {
+          if (restoreTarget.classList.contains('scene-donut-nudge')) {
+            state.lastFocusSelector = `.scene-card[data-scene-id="${scId}"] .scene-donut-nudge`;
+          } else if (restoreTarget.dataset.drawer) {
+            state.lastFocusSelector = `.scene-card[data-scene-id="${scId}"] [data-drawer="${restoreTarget.dataset.drawer}"]`;
+          } else if (restoreTarget.classList.contains('scene-toggle-btn')) {
+            state.lastFocusSelector = `.scene-card[data-scene-id="${scId}"] .scene-toggle-btn`;
+          } else {
+            state.lastFocusSelector = null;
+          }
+        } else {
+          state.lastFocusSelector = null;
+        }
       } else {
         state.lastFocusSelector = null;
       }
@@ -3308,8 +3406,13 @@
     if (!els.mobileDrawer.hidden) renderMobileMenu();
     else els.mobileBody.innerHTML = '';
 
-    if (state.mobileSceneIdx !== null && !els.sceneMobileDialog.hidden) renderMobileSceneDialog();
-    else els.sceneDialogShell.innerHTML = '';
+    if (state.mobileSceneIdx !== null && !els.sceneMobileDialog.hidden) {
+      const focusInDialog = els.sceneMobileDialog.contains(document.activeElement);
+      renderMobileSceneDialog();
+      if (focusInDialog || document.activeElement === document.body) {
+        document.getElementById('scene-dialog-close')?.focus();
+      }
+    } else els.sceneDialogShell.innerHTML = '';
 
     if (state.activeDrawer) {
       const content = getDrawerContent(state.activeDrawer, state.lang);
@@ -3346,6 +3449,14 @@
       const id = megaBtn.dataset.mega;
       if (state.activeMega === id) closeMega();
       else openMega(id);
+      return;
+    }
+
+    if (event.target.closest('[data-drawer-jump-devices]')) {
+      closeDrawer(false);
+      const devSec = document.getElementById('devices');
+      devSec?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.setTimeout(() => document.querySelector('#devices [data-shelf].is-active')?.focus({ preventScroll: true }), 420);
       return;
     }
 
