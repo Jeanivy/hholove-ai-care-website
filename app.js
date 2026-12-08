@@ -1260,34 +1260,39 @@
     mega: {
       zh: {
         shop: {
-          title: '选购设备与家庭套装',
-          desc: '单台设备即可免费起步；全场景套装一次拼齐跨设备宠物完整档案。',
-          twoCols: false,
-          cols: [
+          layout: 'petkit-showcase',
+          collectionHeading: '品类与套装',
+          collections: [
+            { label: 'DonutAI Camera', badge: '1月预购', badgeTone: 'new', drawer: 'pdp-donut' },
+            { label: '智能猫砂盆', drawer: 'pdp-litter' },
+            { label: '智能喂食器', drawer: 'pdp-yuno' },
+            { label: '循环活水饮水机', drawer: 'pdp-fountain' },
+            { label: '全屋与多宠套装', badge: '立省', badgeTone: 'sale', drawer: 'pdp-bundles' },
+            { label: '猫砂与日常耗材', drawer: 'supplies' },
+            { label: '设备能力对比', drawer: 'compare-devices' },
+            { label: '选购全部设备', href: '#devices' },
+          ],
+          featuredCards: [
             {
-              heading: '主力智能硬件',
-              items: [
-                { label: 'YUNO AI Health Pet Feeder', sub: '猫 & 狗 · 吃喝视觉识别与喂养旗舰', img: './assets/yuno.png', drawer: 'pdp-yuno' },
-                { label: '智能猫砂盆系列（Sense / L1 / Pro）', sub: '猫咪专属 · 自动清洁与如厕体重曲线', img: './assets/sense.webp', drawer: 'pdp-litter' },
-                { label: 'HHOLOVE O Sitter', sub: '猫 & 小型犬 · 360° 广角陪伴喂食', img: './assets/ositter.webp', drawer: 'pdp-ositter' },
-                { label: 'DonutAI Camera（新品预留）', sub: '不换现有设备也能开启 AI Care', img: './assets/donutai.png', drawer: 'pdp-donut' },
-              ],
+              title: '智能猫砂盆系列',
+              tag: '热销推荐',
+              img: './assets/scene-litter.jpg',
+              wireDesc: '单品配置位 01 · Sense Open-Top / L1 / Pro',
+              drawer: 'pdp-litter',
             },
             {
-              heading: '按家庭场景套装',
-              items: [
-                { label: 'Smart Care Pro Duo', sub: '猫咪全场景闭环 · 视觉喂食 + Pro 猫砂盆', img: './assets/bundles.png', drawer: 'pdp-bundles' },
-                { label: 'Everyday Care Duo', sub: '开放式猫咪闭环 · 视觉喂食 + 开放式砂盆', img: './assets/bundles.png', drawer: 'pdp-bundles' },
-                { label: 'YUNO Double 双机组合', sub: '养狗 / 猫狗多宠分餐与独立建档', img: './assets/yuno.png', drawer: 'pdp-bundles' },
-              ],
+              title: '循环活水饮水机',
+              tag: '静音活水',
+              img: './assets/scene-drinking.jpg',
+              wireDesc: '单品配置位 02 · Cat Water Fountain',
+              drawer: 'pdp-fountain',
             },
             {
-              heading: '选品对比与耗材复购',
-              items: [
-                { label: '按 AI Care 能力横向对比设备', sub: '含主力设备 + DonutAI Camera 能力对照', drawer: 'compare-devices' },
-                { label: 'Cat Water Fountain 饮水机', sub: '静音活水供水（饮水由视觉设备识别）', img: './assets/water.png', drawer: 'pdp-fountain' },
-                { label: '混合豆腐猫砂、滤芯与垃圾袋', sub: '老用户日常耗材快速复购', img: './assets/tofu-litter.png', drawer: 'supplies' },
-              ],
+              title: 'YUNO AI 喂食器',
+              tag: 'AI 旗舰',
+              img: './assets/scene-eating.jpg',
+              wireDesc: '单品配置位 03 · YUNO AI Health Pet Feeder',
+              drawer: 'pdp-yuno',
             },
           ],
         },
@@ -1360,34 +1365,39 @@
       },
       en: {
         shop: {
-          title: 'Shop Devices & Household Bundles',
-          desc: 'Start free with any single device, or bundle to unify cross-device pet profiles from day one.',
-          twoCols: false,
-          cols: [
+          layout: 'petkit-showcase',
+          collectionHeading: 'Collection',
+          collections: [
+            { label: 'DonutAI Camera', badge: 'Pre-Order', badgeTone: 'new', drawer: 'pdp-donut' },
+            { label: 'Litter Boxes', drawer: 'pdp-litter' },
+            { label: 'Feeders', drawer: 'pdp-yuno' },
+            { label: 'Fountains', drawer: 'pdp-fountain' },
+            { label: 'Bundles', badge: 'Save', badgeTone: 'sale', drawer: 'pdp-bundles' },
+            { label: 'Litter & Refills', drawer: 'supplies' },
+            { label: 'Compare Devices', drawer: 'compare-devices' },
+            { label: 'Shop All', href: '#devices' },
+          ],
+          featuredCards: [
             {
-              heading: 'Core Smart Hardware',
-              items: [
-                { label: 'YUNO AI Health Pet Feeder', sub: 'Cats & Dogs · Flagship vision feeding & tracking', img: './assets/yuno.png', drawer: 'pdp-yuno' },
-                { label: 'Smart Litter Boxes (Sense / L1 / Pro)', sub: 'Cats Only · Auto-clean & weight curves', img: './assets/sense.webp', drawer: 'pdp-litter' },
-                { label: 'HHOLOVE O Sitter', sub: 'Cats & Small Dogs · 360° companion feeder', img: './assets/ositter.webp', drawer: 'pdp-ositter' },
-                { label: 'DonutAI Camera (Reserved)', sub: 'Add AI Care without replacing existing bowls', img: './assets/donutai.png', drawer: 'pdp-donut' },
-              ],
+              title: 'Smart Litter Boxes',
+              tag: 'Best Sellers',
+              img: './assets/scene-litter.jpg',
+              wireDesc: 'Featured Product Slot 01 · Sense / L1 / Pro',
+              drawer: 'pdp-litter',
             },
             {
-              heading: 'Household Care Bundles',
-              items: [
-                { label: 'Smart Care Pro Duo', sub: 'Full cat loop · Vision Feeder + Litter Box Pro', img: './assets/bundles.png', drawer: 'pdp-bundles' },
-                { label: 'Everyday Care Duo', sub: 'Open-top cat loop · Vision Feeder + Open-Top Box', img: './assets/bundles.png', drawer: 'pdp-bundles' },
-                { label: 'YUNO Double Twin-Pack', sub: 'Dog & multi-pet separate feeding stations', img: './assets/yuno.png', drawer: 'pdp-bundles' },
-              ],
+              title: 'Cat Water Fountain',
+              tag: 'Fresh Hydration',
+              img: './assets/scene-drinking.jpg',
+              wireDesc: 'Featured Product Slot 02 · Circulating Fountain',
+              drawer: 'pdp-fountain',
             },
             {
-              heading: 'Compare & Refills',
-              items: [
-                { label: 'Compare Devices by AI Care', sub: 'Core lineup + DonutAI Camera entry matrix', drawer: 'compare-devices' },
-                { label: 'Cat Water Fountain', sub: 'Circulating filtered water (vision tracks drinks)', img: './assets/water.png', drawer: 'pdp-fountain' },
-                { label: 'Tofu Litter, Filters & Liners', sub: 'Fast restock for existing owners', img: './assets/tofu-litter.png', drawer: 'supplies' },
-              ],
+              title: 'YUNO AI Feeder',
+              tag: 'Flagship AI',
+              img: './assets/scene-eating.jpg',
+              wireDesc: 'Featured Product Slot 03 · YUNO AI Health Pet Feeder',
+              drawer: 'pdp-yuno',
             },
           ],
         },
@@ -2674,11 +2684,16 @@
   }
 
   /* ==================== Mega Menu & 移动端抽屉 ==================== */
-  function closeMega() {
+  function closeMega(restoreFocus = false) {
+    const closingId = state.activeMega;
+    const focusWasInside = Boolean(els.megaPanel && els.megaPanel.contains(document.activeElement));
     state.activeMega = null;
     els.megaPanel.hidden = true;
     els.megaPanel.innerHTML = '';
     document.querySelectorAll('[data-mega]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    if (restoreFocus && closingId && (focusWasInside || document.activeElement === document.body)) {
+      document.querySelector(`[data-mega="${closingId}"]`)?.focus({ preventScroll: true });
+    }
   }
 
   function openMega(id) {
@@ -2688,6 +2703,45 @@
     document.querySelectorAll('[data-mega]').forEach((b) => {
       b.setAttribute('aria-expanded', String(b.dataset.mega === id));
     });
+
+    if (menu.layout === 'petkit-showcase') {
+      const listHtml = menu.collections.map((it) => {
+        const badgeHtml = it.badge
+          ? `<span class="mega-item-badge is-${it.badgeTone || 'new'}">${it.badge}</span>`
+          : '';
+        if (it.href) {
+          return `<a class="mega-col-item" href="${it.href}"><span>${it.label}</span>${badgeHtml}</a>`;
+        }
+        return `<button type="button" class="mega-col-item" data-drawer="${it.drawer}"><span>${it.label}</span>${badgeHtml}</button>`;
+      }).join('');
+
+      const cardsHtml = menu.featuredCards.map((card) => `
+        <button type="button" class="mega-showcase-card" data-drawer="${card.drawer}" aria-label="${card.title}${card.tag ? ` · ${card.tag}` : ''}">
+          <img src="${card.img}" alt="" loading="eager">
+          <div class="mega-showcase-scrim" aria-hidden="true"></div>
+          <div class="mega-showcase-copy">
+            ${card.tag ? `<span class="mega-showcase-tag">${card.tag}</span>` : ''}
+            <strong class="mega-showcase-title">${card.title}</strong>
+          </div>
+          <div class="mega-showcase-wire" aria-hidden="true">
+            <strong>${card.title}</strong>
+            <span>${card.wireDesc}</span>
+          </div>
+        </button>
+      `).join('');
+
+      els.megaPanel.innerHTML = `
+        <div class="wrap mega-shop-layout">
+          <div class="mega-collection-col">
+            <div class="mega-collection-title">${menu.collectionHeading}</div>
+            <div class="mega-collection-list">${listHtml}</div>
+          </div>
+          <div class="mega-showcase-grid">${cardsHtml}</div>
+        </div>
+      `;
+      els.megaPanel.hidden = false;
+      return;
+    }
 
     const colsHtml = menu.cols.map((col) => `
       <div class="mega-col">
@@ -2743,15 +2797,21 @@
     `;
     els.mobileBody.innerHTML = sections.map((sec) => {
       const m = megaData[sec.key];
-      const allItems = m.cols.flatMap((c) => c.items);
+      const allItems = m.layout === 'petkit-showcase'
+        ? m.collections
+        : m.cols.flatMap((c) => c.items);
       return `
         <div class="mobile-group">
           <h4>${sec.label}</h4>
           <div class="mobile-group-links">
-            ${allItems.map((it) => it.href
-              ? `<a href="${it.href}" data-close-mobile>${it.label}</a>`
-              : `<button type="button" data-drawer="${it.drawer}">${it.label}</button>`
-            ).join('')}
+            ${allItems.map((it) => {
+              const badgeHtml = it.badge
+                ? ` <span class="mega-item-badge is-${it.badgeTone || 'new'}">${it.badge}</span>`
+                : '';
+              return it.href
+                ? `<a href="${it.href}" data-close-mobile>${it.label}${badgeHtml}</a>`
+                : `<button type="button" data-drawer="${it.drawer}">${it.label}${badgeHtml}</button>`;
+            }).join('')}
           </div>
         </div>
       `;
@@ -3105,7 +3165,7 @@
       if (!els.sideDrawer.hidden) closeDrawer();
       else if (!els.sceneMobileDialog.hidden) closeSceneMobileDialog(true);
       else if (!els.mobileDrawer.hidden) closeMobileDrawer(true);
-      else if (!els.megaPanel.hidden) closeMega();
+      else if (!els.megaPanel.hidden) closeMega(true);
       else if (state.expandedSceneId) {
         const closingId = state.expandedSceneId;
         const closingCard = els.sceneTrack?.querySelector(`.scene-card[data-scene-id="${closingId}"]`);

@@ -395,6 +395,9 @@ html[data-mode="wireframe"] .header-shop-pill { box-shadow: none; }
   border-bottom: 1px solid var(--line-dark);
   box-shadow: 0 26px 54px rgba(61, 49, 46, 0.12);
 }
+html[data-mode="wireframe"] .mega-panel {
+  box-shadow: 0 18px 40px rgba(24, 24, 27, 0.10);
+}
 
 .mega-layout {
   padding-block: 34px;
@@ -462,6 +465,196 @@ html[data-mode="wireframe"] .mega-donut-thumb { display: none; }
 
 .mega-link strong { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.35; }
 .mega-link span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+
+/* 选购 Mega Menu（参考 PETKIT：左品类清爽列表 + 右 3 张单品实景配置大卡） */
+.mega-shop-layout {
+  padding-block: 30px 34px;
+  display: grid;
+  grid-template-columns: 236px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.mega-collection-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+  padding-left: 8px;
+}
+
+.mega-collection-list {
+  display: grid;
+  gap: 2px;
+}
+
+.mega-col-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  line-height: 1.35;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.mega-col-item:hover {
+  background: var(--bg);
+  color: var(--brand-ink);
+}
+
+.mega-item-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--pill);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+.mega-item-badge.is-new {
+  background: var(--cyan-soft);
+  color: #0B7479;
+}
+.mega-item-badge.is-sale {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+.mega-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mega-showcase-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 292px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-warm);
+  border: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.mega-showcase-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(61, 49, 46, 0.14);
+}
+
+.mega-showcase-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mega-showcase-card:hover img {
+  transform: scale(1.045);
+}
+
+.mega-showcase-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 16, 12, 0.02) 40%, rgba(24, 16, 12, 0.72) 100%);
+  pointer-events: none;
+}
+
+.mega-showcase-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.mega-showcase-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--pill);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.25;
+  backdrop-filter: blur(8px);
+}
+
+.mega-showcase-title {
+  font-size: 20px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(24, 16, 12, 0.35);
+}
+
+.mega-showcase-wire {
+  display: none;
+}
+
+html[data-mode="wireframe"] .mega-showcase-card {
+  background: #F4F4F5;
+  border: 1.5px dashed #A1A1AA;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: none;
+}
+html[data-mode="wireframe"] .mega-showcase-card img,
+html[data-mode="wireframe"] .mega-showcase-scrim,
+html[data-mode="wireframe"] .mega-showcase-copy {
+  display: none;
+}
+html[data-mode="wireframe"] .mega-showcase-wire {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+}
+html[data-mode="wireframe"] .mega-showcase-wire strong {
+  font-size: 15px;
+  color: #18181B;
+}
+html[data-mode="wireframe"] .mega-showcase-wire span {
+  font-size: 12px;
+  color: #52525B;
+}
+html[data-mode="wireframe"] .mega-item-badge {
+  background: #E4E4E7;
+  color: #27272A;
+}
+
+@media (max-width: 1120px) {
+  .mega-shop-layout {
+    grid-template-columns: 206px 1fr;
+    gap: 22px;
+  }
+  .mega-showcase-card {
+    height: 248px;
+    padding: 16px 18px;
+  }
+  .mega-showcase-title {
+    font-size: 17px;
+  }
+}
 
 /* 移动端导航抽屉 */
 .mobile-drawer { position: fixed; inset: 0; z-index: 120; }
