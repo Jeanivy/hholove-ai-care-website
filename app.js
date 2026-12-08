@@ -200,18 +200,6 @@
         : (isEn
           ? `In-stock mode (${shipWindow}): ready to add directly to Shopify Cart Drawer with the 6-tier AI Care bundle switcher.`
           : `现货发售态（${shipWindow}）：可直接跳转加购并自动衔接已上线的 Shopify Cart Drawer AI Care 6 档联购换购。`),
-      sceneNudge(sceneId) {
-        const sceneNameZh = sceneId === 'toileting' ? '如厕' : (sceneId === 'feeding' ? '喂食' : '喂水');
-        const sceneNameEn = sceneId === 'toileting' ? 'Litter' : (sceneId === 'feeding' ? 'Feeding' : 'Hydration');
-        if (isPreorder) {
-          return isEn
-            ? `Keep existing gear? Reserve DonutAI to unlock ${sceneNameEn} AI (${shortShip})`
-            : `保留现有用品？早鸟预订 DonutAI 解锁「${sceneNameZh}」AI 能力（${shortShip}）`;
-        }
-        return isEn
-          ? `Keep existing gear? Add DonutAI to unlock ${sceneNameEn} AI (${shortShip})`
-          : `保留现有用品？加一颗 DonutAI 解锁「${sceneNameZh}」AI 能力（${shortShip}）`;
-      },
       wireLabel: isPreorder
         ? (isEn ? `DonutAI Camera (1/2/3-Pack Pre-Order · ${shortShip})` : `DonutAI Camera（1/2/3 只装预购 · ${shortShip}）`)
         : (isEn ? `DonutAI Camera (1/2/3-Pack In Stock · ${shortShip})` : `DonutAI Camera（1/2/3 只装现货 · ${shortShip}）`),
@@ -617,7 +605,7 @@
       },
     },
 
-    /* 3 大核心生活场景对应的 AI 能力（如厕、喂食、喂水）：聚焦 AI 能力与 App 真实趋势 + 联动第 3 屏 App 样机 */
+    /* 3 大核心生活场景对应的 AI 能力（如厕、喂食、喂水）：极简杂志感结构（场景名 + 主标题 + 展开正文 + 了解详情） */
     scenes: {
       zh: [
         {
@@ -625,16 +613,12 @@
           icon: 'i-scale',
           drawer: 'scene-toileting',
           name: '如厕',
-          scope: 'AI Track · 频次与体重基线',
           img: './assets/scene-litter.jpg',
           wireLabel: '如厕场景 AI 监测与体重基线实景（472px → 1140px）',
           claim: '把每一次如厕和体重，连成看得懂的健康曲线。',
-          subHint: '点击「+」查看该场景 AI 能力与趋势图',
+          subHint: '点击「+」展开',
           desc: 'AI 持续追踪每次如厕频次、停留时长与个体体重波动，建立专属 14 天个人基线；一旦出现停留变久、频次骤变或体重悄然下滑，第一时间结合趋势曲线发出早期预警。',
-          capabilities: ['AI Track · 频次与时长', 'AI Recognition · 个体区分', 'AI Guard · 异常停留预警'],
-          ctaPrimary: '查看该场景 AI 能力',
-          ctaApp: '在 App 中体验',
-          donutPack: '1',
+          ctaDetail: '了解详情',
           ctaAppLink: '在 App 中试看 →',
           appTarget: { pet: 'mochi', depth: 'today', openDiary: false },
           jumpNotice: '已为你定位到 Mochi 的「如厕」跨设备 AI 监测时间线',
@@ -653,16 +637,12 @@
           icon: 'i-bowl',
           drawer: 'scene-feeding',
           name: '喂食',
-          scope: 'AI Recognition · 进食个体识别',
           img: './assets/scene-eating.jpg',
           wireLabel: '喂食场景 AI 个体识别与节律分析实景（472px → 1140px）',
           claim: '谁吃了、吃得够不够，比碗空了更重要。',
-          subHint: '点击「+」查看该场景 AI 能力与趋势图',
+          subHint: '点击「+」展开',
           desc: '无需佩戴项圈，Asteria 视觉识别即可精准区分同屋每只宠物的进食次数、吃粮节律与闻粮未食行为，自动沉淀用餐高光与 14 天食欲基线，挑食或食欲走低早一步被看见。',
-          capabilities: ['AI Recognition · 多宠识别', 'AI Track · 进食节律基线', 'AI Guard · 食欲下滑预警'],
-          ctaPrimary: '查看该场景 AI 能力',
-          ctaApp: '在 App 中体验',
-          donutPack: '2',
+          ctaDetail: '了解详情',
           ctaAppLink: '在 App 中试看 →',
           appTarget: { pet: 'charlie', depth: 'today', openDiary: false },
           jumpNotice: '已为你定位到 Charlie 的「喂食」AI 个体识别记录',
@@ -679,16 +659,12 @@
           icon: 'i-droplet',
           drawer: 'scene-drinking',
           name: '喂水',
-          scope: 'AI Guard · 视觉饮水预警',
           img: './assets/scene-drinking.jpg',
           wireLabel: '喂水场景 AI 视觉饮水追踪与少饮预警实景（472px → 1140px）',
           claim: '看不见的饮水变少，AI 替你提前留意。',
-          subHint: '点击「+」查看该场景 AI 能力与趋势图',
+          subHint: '点击「+」展开',
           desc: '通过视觉行为识别自动记录每只宠物的每日饮水频次与停留规律，并与 14 天个人基线持续比对；连续多日饮水偏低时主动推送视频凭证与偏离提醒，不放过隐匿少饮信号。',
-          capabilities: ['AI Recognition · 视觉饮水识别', 'AI Track · 14 天饮水基线', 'AI Guard · 连续少饮预警'],
-          ctaPrimary: '查看该场景 AI 能力',
-          ctaApp: '在 App 中体验',
-          donutPack: '2',
+          ctaDetail: '了解详情',
           ctaAppLink: '在 App 中试看 →',
           appTarget: { pet: 'mochi', depth: 'trends', openDiary: false },
           jumpNotice: '已为你定位到 Mochi 的「喂水」14 天饮水基线与偏离预警',
@@ -707,16 +683,12 @@
           icon: 'i-scale',
           drawer: 'scene-toileting',
           name: 'Litter',
-          scope: 'AI Track · Litter & Weight',
           img: './assets/scene-litter.jpg',
           wireLabel: 'Litter Scenario AI Tracking & Weight Baseline Scene (472px → 1140px)',
           claim: 'Turn daily litter visits and weight into clear health trends.',
-          subHint: 'Tap “+” to see AI capabilities & App trend',
+          subHint: 'Tap “+” to expand',
           desc: 'AI continuously tracks visit frequency, duration, and individual weight curves against a personal 14-day baseline—flagging longer stays, frequency shifts, or subtle weight drops early.',
-          capabilities: ['AI Track · Visits & Duration', 'AI Recognition · Individual ID', 'AI Guard · Stay Drift Alerts'],
-          ctaPrimary: 'Explore Litter AI',
-          ctaApp: 'Try in App',
-          donutPack: '1',
+          ctaDetail: 'Learn More',
           ctaAppLink: 'Preview in App →',
           appTarget: { pet: 'mochi', depth: 'today', openDiary: false },
           jumpNotice: 'Jumped to Mochi’s cross-device Litter AI timeline inside the App',
@@ -735,16 +707,12 @@
           icon: 'i-bowl',
           drawer: 'scene-feeding',
           name: 'Feeding',
-          scope: 'AI Recognition · Meal Tracking',
           img: './assets/scene-eating.jpg',
           wireLabel: 'Feeding Scenario AI Multi-Pet ID & Rhythm Scene (472px → 1140px)',
           claim: 'Knowing who ate and how well matters more than an empty bowl.',
-          subHint: 'Tap “+” to see AI capabilities & App trend',
+          subHint: 'Tap “+” to expand',
           desc: 'Without collars, Asteria vision separates every pet at the bowl—logging meal count, eating rhythm, and sniff-and-leave skips so appetite dips surface days before you would notice.',
-          capabilities: ['AI Recognition · Multi-Pet ID', 'AI Track · Meal Baselines', 'AI Guard · Appetite Dip Alerts'],
-          ctaPrimary: 'Explore Feeding AI',
-          ctaApp: 'Try in App',
-          donutPack: '2',
+          ctaDetail: 'Learn More',
           ctaAppLink: 'Preview in App →',
           appTarget: { pet: 'charlie', depth: 'today', openDiary: false },
           jumpNotice: 'Jumped to Charlie’s Feeding AI recognition log inside the App',
@@ -761,16 +729,12 @@
           icon: 'i-droplet',
           drawer: 'scene-drinking',
           name: 'Hydration',
-          scope: 'AI Guard · Vision Drinking Alerts',
           img: './assets/scene-drinking.jpg',
           wireLabel: 'Hydration Scenario AI Vision Drinking Detection Scene (472px → 1140px)',
           claim: 'Catch quiet hydration drops before they become a worry.',
-          subHint: 'Tap “+” to see AI capabilities & App trend',
+          subHint: 'Tap “+” to expand',
           desc: 'Vision-based behavior recognition automatically logs each pet’s daily drinking frequency against their 14-day personal baseline—sending video-backed AI Guard alerts when drinks drop for multiple days.',
-          capabilities: ['AI Recognition · Vision Drinks', 'AI Track · 14-Day Hydration', 'AI Guard · Multi-Day Drop Alerts'],
-          ctaPrimary: 'Explore Hydration AI',
-          ctaApp: 'Try in App',
-          donutPack: '2',
+          ctaDetail: 'Learn More',
           ctaAppLink: 'Preview in App →',
           appTarget: { pet: 'mochi', depth: 'trends', openDiary: false },
           jumpNotice: 'Jumped to Mochi’s 14-day Hydration AI baseline & alert inside the App',
@@ -2442,7 +2406,6 @@
 
   function renderScenes() {
     const list = DATA.scenes[state.lang];
-    const donutUi = getDonutUi(state.lang);
     const isEn = state.lang === 'en';
     els.sceneTrack.innerHTML = list.map((sc, idx) => {
       const expanded = !isMobileSceneViewport() && state.expandedSceneId === sc.id;
@@ -2456,7 +2419,7 @@
             <div class="scene-scrim" aria-hidden="true"></div>
             <div class="scene-wire-bg" aria-hidden="true">
               <strong>${sc.wireLabel}</strong>
-              <span>${sc.scope}</span>
+              <span>${sc.name}</span>
             </div>
 
             <div class="scene-inner">
@@ -2466,7 +2429,6 @@
                     <svg class="icon icon-xs" aria-hidden="true"><use href="#${sc.icon}"/></svg>
                     <span>${sc.name}</span>
                   </span>
-                  <span class="sc-pill is-scope">${sc.scope}</span>
                 </div>
                 <button type="button" class="scene-toggle-btn" data-toggle-scene="${sc.id}" data-scene-idx="${idx}"
                         aria-expanded="${expanded}" aria-label="${ariaLabel}">
@@ -2481,23 +2443,12 @@
 
                   <div class="scene-expanded-copy">
                     <p class="scene-expanded-desc">${sc.desc}</p>
-                    <div class="scene-expanded-devices">
-                      ${sc.capabilities.map((c) => `<span class="sc-dev-chip">${c}</span>`).join('')}
-                    </div>
                     <div class="scene-expanded-cta">
                       <button type="button" class="btn btn-brand" data-drawer="${sc.drawer}">
-                        <span>${sc.ctaPrimary}</span>
+                        <span>${sc.ctaDetail}</span>
                         <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
                       </button>
-                      <button type="button" class="btn btn-scene-ghost"
-                              data-jump-app-scene="${sc.id}" data-jump-app-pet="${sc.appTarget.pet}"
-                              data-jump-app-depth="${sc.appTarget.depth}" data-jump-app-diary="${sc.appTarget.openDiary ? '1' : '0'}">${sc.ctaApp}</button>
                     </div>
-                    <button type="button" class="scene-donut-nudge" data-open-donut-pack="${sc.donutPack}">
-                      <span class="scene-donut-dot" aria-hidden="true"></span>
-                      <span>${escapeHtml(donutUi.sceneNudge(sc.id))}</span>
-                      <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    </button>
                   </div>
                 </div>
 
@@ -2628,7 +2579,6 @@
   function renderMobileSceneDialog() {
     if (state.mobileSceneIdx === null) return;
     const list = DATA.scenes[state.lang];
-    const donutUi = getDonutUi(state.lang);
     const idx = Math.max(0, Math.min(list.length - 1, state.mobileSceneIdx));
     const sc = list[idx];
     const isEn = state.lang === 'en';
@@ -2642,7 +2592,6 @@
                 <svg class="icon icon-xs" aria-hidden="true"><use href="#${sc.icon}"/></svg>
                 <span>${sc.name}</span>
               </span>
-              <span class="sc-pill is-scope">${sc.scope}</span>
             </div>
             <button type="button" class="scene-toggle-btn" id="scene-dialog-close" data-close-scene-dialog
                     aria-label="${isEn ? `Close ${sc.name}` : `收起${sc.name}`}">
@@ -2654,28 +2603,13 @@
         <div class="scene-dialog-content">
           <h2 id="scene-dialog-title">${sc.claim}</h2>
           <p class="scene-dialog-desc">${sc.desc}</p>
-          <div class="scene-expanded-devices" style="margin-top:0;">
-            ${sc.capabilities.map((c) => `<span class="sc-dev-chip">${c}</span>`).join('')}
-          </div>
           ${renderFrostedMetricHtml(sc, true)}
-          <button type="button" class="scene-donut-nudge" data-dialog-donut-pack="${sc.donutPack}">
-            <span>
-              <span class="scene-donut-dot" aria-hidden="true"></span>
-              <span>${escapeHtml(donutUi.sceneNudge(sc.id))}</span>
-            </span>
-            <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow"/></svg>
-          </button>
-          <button type="button" class="btn btn-scene-ghost scene-dialog-secondary"
-                  data-dialog-jump-scene="${sc.id}" data-dialog-jump-pet="${sc.appTarget.pet}"
-                  data-dialog-jump-depth="${sc.appTarget.depth}" data-dialog-jump-diary="${sc.appTarget.openDiary ? '1' : '0'}">
-            ${sc.ctaApp}
-          </button>
         </div>
       </div>
 
       <div class="scene-dialog-footer">
         <button type="button" class="btn btn-brand" data-dialog-drawer="${sc.drawer}">
-          <span>${sc.ctaPrimary}</span>
+          <span>${sc.ctaDetail}</span>
           <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
         </button>
         <div class="scene-dialog-arrows">
@@ -3341,9 +3275,7 @@
         const scCard = restoreTarget.closest('.scene-card[data-scene-id]');
         const scId = scCard?.dataset.sceneId;
         if (scId) {
-          if (restoreTarget.classList.contains('scene-donut-nudge')) {
-            state.lastFocusSelector = `.scene-card[data-scene-id="${scId}"] .scene-donut-nudge`;
-          } else if (restoreTarget.dataset.drawer) {
+          if (restoreTarget.dataset.drawer) {
             state.lastFocusSelector = `.scene-card[data-scene-id="${scId}"] [data-drawer="${restoreTarget.dataset.drawer}"]`;
           } else if (restoreTarget.classList.contains('scene-toggle-btn')) {
             state.lastFocusSelector = `.scene-card[data-scene-id="${scId}"] .scene-toggle-btn`;
@@ -3633,33 +3565,6 @@
     if (shelfBtn) {
       state.shelf = shelfBtn.dataset.shelf;
       renderHardware();
-      return;
-    }
-
-    const donutOpenBtn = event.target.closest('[data-open-donut-pack]');
-    if (donutOpenBtn) {
-      const targetPack = donutOpenBtn.dataset.openDonutPack;
-      if (targetPack && DONUT_PREORDER_CONFIG.packs[state.lang][targetPack]) {
-        state.donutPack = targetPack;
-        renderHardware();
-      }
-      openDrawer('pdp-donut', donutOpenBtn);
-      return;
-    }
-
-    const dialogDonutBtn = event.target.closest('[data-dialog-donut-pack]');
-    if (dialogDonutBtn) {
-      const targetPack = dialogDonutBtn.dataset.dialogDonutPack;
-      const curIdx = state.mobileSceneIdx;
-      const restoreBtn = curIdx !== null
-        ? els.sceneTrack.querySelector(`.scene-toggle-btn[data-scene-idx="${curIdx}"]`)
-        : null;
-      if (targetPack && DONUT_PREORDER_CONFIG.packs[state.lang][targetPack]) {
-        state.donutPack = targetPack;
-        renderHardware();
-      }
-      closeSceneMobileDialog(false);
-      openDrawer('pdp-donut', restoreBtn);
       return;
     }
 
