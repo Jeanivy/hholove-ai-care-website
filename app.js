@@ -27,6 +27,241 @@
     };
   })();
 
+  /* ==================== DonutAI 1 月中旬美仓预购蓄水配置（单一状态真源） ==================== */
+  /**
+   * 1 月中旬美仓到货转现货时，仅需将 mode 切为 'instock' 并按需更新发货窗文案，
+   * 全站公告条、导航徽标、3 场景轻装条、第 4 屏货架、设备对比表、预购抽屉与页脚即自动同步切换。
+   */
+  const DONUT_PREORDER_CONFIG = {
+    mode: 'preorder', // 'preorder' | 'instock'
+    shipWindowZh: '1 月中旬美国仓发货 · 发货前随时可退',
+    shipWindowEn: 'Ships Mid-Jan from US Warehouse · Free Cancellation Anytime',
+    inStockWindowZh: '美国本地仓现货直发 · 30 天居家无忧试',
+    inStockWindowEn: 'In Stock · Ships Fast from US Warehouse · 30-Day Home Trial',
+    packs: {
+      zh: {
+        '1': {
+          key: '1',
+          label: '1 只装',
+          chipLabel: '1 只装',
+          tag: '单场景起步',
+          sceneSummary: '覆盖如厕 / 喂食 / 喂水任选 1 处',
+          pitch: '无需更换现有食盆、水碗或猫砂盆，35–70cm 磁吸或立放即可开启单场景 AI Care 记录与每日日记。',
+          caps: ['免换旧设备', '单场景精准记录', '35–70cm 磁吸/立放'],
+          capsInstock: ['免换旧设备', '单场景精准记录', '35–70cm 磁吸/立放'],
+          pricePreorder: null, // 由 getDonutUi 动态跟随 shipWindow 生成
+          priceInstock: '单只装现货直发',
+          perk: '早鸟 VIP 优先发货 + 首发立减资格',
+          perkInstock: '现货直发 · 支持随单联购 AI Care',
+        },
+        '2': {
+          key: '2',
+          label: '2 只装',
+          chipLabel: '2 只装 · 热门',
+          tag: '热门双场景',
+          sceneSummary: '吃 + 喝 或 吃 + 厕 双角落联动',
+          pitch: '同时守住进食与饮水（或如厕）两大高频角落，多视角自动汇入同一宠物档案，性价比更高。',
+          caps: ['双场景交叉洞察', '多只装早鸟立省', '无缝并入老客档案'],
+          capsInstock: ['双场景交叉洞察', '双只装套装立省', '无缝并入老客档案'],
+          pricePreorder: '双只装早鸟立省',
+          priceInstock: '双只装套装立省',
+          perk: '双只装早鸟立减 + 优先发首批现货',
+          perkInstock: '双只装立减优惠 · 美仓现货速发',
+        },
+        '3': {
+          key: '3',
+          label: '3 只装',
+          chipLabel: '3 只装',
+          tag: '全场景覆盖',
+          sceneSummary: '如厕 + 喂食 + 喂水全覆盖',
+          pitch: '一次配齐三大核心生活角落，无需大换血现有用品即可拥有完整 14 天个人习惯基线与异常预警。',
+          caps: ['三大场景全覆盖', '最高早鸟礼遇', '老客新客直连'],
+          capsInstock: ['三大场景全覆盖', '3 只装最高立省', '老客新客直连'],
+          pricePreorder: '全场景早鸟专享',
+          priceInstock: '全场景 3 只装立省',
+          perk: '最高档早鸟立减 + 首发 AI Care 专属礼遇',
+          perkInstock: '全场景最高立省 · 支持联购 AI Care',
+        },
+      },
+      en: {
+        '1': {
+          key: '1',
+          label: '1-Pack',
+          chipLabel: '1-Pack',
+          tag: '1 Core Spot',
+          sceneSummary: 'Covers 1 spot: Litter, Feeding, or Hydration',
+          pitch: 'Keep your existing bowl, fountain, or litter box—mount magnetically or stand 35–70cm away to unlock AI Care trends and daily clips.',
+          caps: ['No Hardware Swap', '1 Core Spot', '35–70cm Flexible Mount'],
+          capsInstock: ['No Hardware Swap', '1 Core Spot', '35–70cm Flexible Mount'],
+          pricePreorder: null, // 由 getDonutUi 动态跟随 shipWindow 生成
+          priceInstock: '1-Pack · In Stock',
+          perk: 'Priority Mid-Jan US batch + early-bird savings',
+          perkInstock: 'In stock US warehouse · AI Care bundle ready',
+        },
+        '2': {
+          key: '2',
+          label: '2-Pack',
+          chipLabel: '2-Pack · Popular',
+          tag: 'Most Popular',
+          sceneSummary: 'Pair Feeding + Hydration or Feeding + Litter',
+          pitch: 'Cover two high-frequency corners at once so daily eating, drinking, or litter routines merge automatically into one unified pet profile.',
+          caps: ['2-Spot Sync', 'Multi-Pack Early Savings', 'Joins Existing Gear'],
+          capsInstock: ['2-Spot Sync', '2-Pack Bundle Save', 'Joins Existing Gear'],
+          pricePreorder: '2-Pack Early Savings',
+          priceInstock: '2-Pack Bundle Save',
+          perk: 'Early-bird 2-pack savings + first-wave US dispatch',
+          perkInstock: 'Save on 2-Pack · Fast US dispatch',
+        },
+        '3': {
+          key: '3',
+          label: '3-Pack',
+          chipLabel: '3-Pack',
+          tag: 'All 3 Spots',
+          sceneSummary: 'Full Litter + Feeding + Hydration coverage',
+          pitch: 'Unlock complete 14-day baselines across every daily corner without replacing the bowls or litter box your pet already loves.',
+          caps: ['All 3 Scenarios', 'Best Early Value', 'Unified Pet Timeline'],
+          capsInstock: ['All 3 Scenarios', 'Best 3-Pack Value', 'Unified Pet Timeline'],
+          pricePreorder: 'Full-Home Early Offer',
+          priceInstock: '3-Pack Best Value',
+          perk: 'Best early-bird bundle savings + launch AI Care perk',
+          perkInstock: 'Best 3-Pack savings · AI Care bundle ready',
+        },
+      },
+    },
+  };
+
+  /* 统一从 DONUT_PREORDER_CONFIG 动态派生全站预购/现货两态文案，确保单点切换零脱节 */
+  function getDonutUi(lang) {
+    const isEn = lang === 'en';
+    const isPreorder = DONUT_PREORDER_CONFIG.mode !== 'instock';
+    const shipWindow = isPreorder
+      ? (isEn ? DONUT_PREORDER_CONFIG.shipWindowEn : DONUT_PREORDER_CONFIG.shipWindowZh)
+      : (isEn ? DONUT_PREORDER_CONFIG.inStockWindowEn : DONUT_PREORDER_CONFIG.inStockWindowZh);
+    const shortShip = shipWindow.split('·')[0].trim();
+
+    return {
+      isPreorder,
+      shipWindow,
+      shortShip,
+      promoText: isPreorder
+        ? (isEn
+          ? `NEW · DonutAI Camera (${shortShip}) — Unlock AI Care Without Swapping Gear · 1/2/3-Pack Pre-Order Open`
+          : `NEW · DonutAI Camera（${shortShip}）— 不换旧碗旧盆开启 AI Care · 1/2/3 只装早鸟预购蓄水开启`)
+        : (isEn
+          ? `NEW · DonutAI Camera Now In Stock (${shortShip}) — Unlock AI Care Without Swapping Gear · Save on 2 & 3-Packs`
+          : `NEW · DonutAI Camera 美仓现货首发（${shortShip}）— 不换旧碗旧盆开启 AI Care · 2/3 只装立省`),
+      promoCta: isPreorder
+        ? (isEn ? 'Reserve Early-Bird Access' : '锁定早鸟预购权益')
+        : (isEn ? 'Shop 1/2/3-Packs' : '立即选购 1/2/3 只装'),
+      megaBadge: isPreorder
+        ? (isEn ? 'Pre-Order' : '1月预购')
+        : (isEn ? 'NEW' : '现货新品'),
+      shelfBadge: isPreorder
+        ? (isEn ? `Pre-Order · ${shortShip}` : `早鸟预购 · ${shortShip}`)
+        : (isEn ? 'NEW · In Stock US' : '新品现货 · 美仓直发'),
+      shelfCta: isPreorder
+        ? (isEn ? 'Reserve Pre-Order' : '锁定早鸟预购')
+        : (isEn ? 'Shop Now' : '立即选购'),
+      footerLabel: isPreorder
+        ? (isEn ? `DonutAI Camera (${shortShip})` : `DonutAI Camera（${shortShip}）`)
+        : (isEn ? 'DonutAI Camera (In Stock)' : 'DonutAI Camera（美仓现货）'),
+      compareName: isPreorder
+        ? (isEn ? `DonutAI Camera (Pre-Order · ${shortShip})` : `DonutAI Camera（预购 · ${shortShip}）`)
+        : (isEn ? 'DonutAI Camera (In Stock)' : 'DonutAI Camera（美仓现货）'),
+      nlTitle: isPreorder
+        ? (isEn ? 'Reserve DonutAI Early-Bird Pre-Order & Owner Offers' : '锁定 DonutAI 早鸟预购与专属礼遇')
+        : (isEn ? 'Get Product Drops & Owner Bundle Offers' : '订阅新品动态与老客专属礼遇'),
+      nlSub: isPreorder
+        ? (isEn
+          ? `Join the early-bird list (${shipWindow}) for 1/2/3-pack launch savings and owner perks.`
+          : `留下邮箱锁定优先通知（${shipWindow}）、1/2/3 只装早鸟立减与老客套装优惠。`)
+        : (isEn
+          ? `DonutAI Camera is now in stock (${shortShip}) — subscribe for 2/3-pack owner bundle savings.`
+          : `DonutAI Camera 现已现货开售（${shortShip}）— 订阅即可获取多只装与老客套装专属优惠。`),
+      nlBtn: isPreorder
+        ? (isEn ? 'Reserve Early Access' : '锁定早鸟通知')
+        : (isEn ? 'Get Owner Offer' : '领取专属礼遇'),
+      drawerKicker: isPreorder
+        ? (isEn ? 'US PRE-ORDER · /products/donutai' : '美仓预购蓄水 · /products/donutai')
+        : (isEn ? 'NEW IN STOCK · /products/donutai' : '新品现货开售 · /products/donutai'),
+      drawerSubmitBtn: isPreorder
+        ? (isEn ? 'Reserve Early Access' : '锁定早鸟预购')
+        : (isEn ? 'Unlock Pack Offer' : '获取套装下单链接'),
+      drawerPlaceholder: isPreorder
+        ? (isEn ? 'Enter your email for early-bird access' : '输入常用邮箱锁定早鸟预购权益')
+        : (isEn ? 'Enter your email for instant pack offer' : '输入常用邮箱获取现货套装优惠'),
+      drawerFormNote: isPreorder
+        ? (isEn
+          ? `Pre-order funnel (${shipWindow}): syncs selected 1/2/3-pack intent to Shopify Customer Tags / Klaviyo for US batch allocation.`
+          : `蓄水期说明（${shipWindow}）：支持 0 元 VIP 早鸟锁权并回收 1/2/3 只装意向配比同步至 Shopify / Klaviyo，入港后无缝转全款预购。`)
+        : (isEn
+          ? `In-stock mode (${shipWindow}): ready to add directly to Shopify Cart Drawer with the 6-tier AI Care bundle switcher.`
+          : `现货发售态（${shipWindow}）：可直接跳转加购并自动衔接已上线的 Shopify Cart Drawer AI Care 6 档联购换购。`),
+      sceneNudge(sceneId) {
+        if (isPreorder) {
+          if (sceneId === 'toileting') {
+            return isEn
+              ? `Keeping your current litter box? Reserve DonutAI (${shortShip})`
+              : `不想换现有猫砂盆？DonutAI Camera ${shortShip}，早鸟预订`;
+          }
+          if (sceneId === 'feeding') {
+            return isEn
+              ? `Keeping your existing bowls? Reserve DonutAI (${shortShip})`
+              : `不想换现有食盆？DonutAI Camera ${shortShip}，早鸟预订`;
+          }
+          return isEn
+            ? `Already own a fountain or bowl? Add DonutAI (${shortShip})`
+            : `已有水碗或饮水机？加一颗 DonutAI ${shortShip}，早鸟预订`;
+        }
+        if (sceneId === 'toileting') {
+          return isEn
+            ? `Keeping your current litter box? Add DonutAI Camera (${shortShip})`
+            : `不想换现有猫砂盆？加一颗 DonutAI Camera 即可监测（${shortShip}）`;
+        }
+        if (sceneId === 'feeding') {
+          return isEn
+            ? `Keeping your existing bowls? Add DonutAI Camera (${shortShip})`
+            : `不想换现有食盆？加一颗 DonutAI Camera 即可监测（${shortShip}）`;
+        }
+        return isEn
+          ? `Already own a fountain or bowl? Pair DonutAI Camera (${shortShip})`
+          : `已有水碗或饮水机？配一颗 DonutAI Camera 即可追踪饮水（${shortShip}）`;
+      },
+      wireLabel: isPreorder
+        ? (isEn ? `DonutAI Camera (1/2/3-Pack Pre-Order · ${shortShip})` : `DonutAI Camera（1/2/3 只装预购 · ${shortShip}）`)
+        : (isEn ? `DonutAI Camera (1/2/3-Pack In Stock · ${shortShip})` : `DonutAI Camera（1/2/3 只装现货 · ${shortShip}）`),
+      faqAnswer: isPreorder
+        ? (isEn
+          ? `Yes. DonutAI Camera mounts magnetically or stands 35–70cm from your current bowls, fountain, or litter box in 1/2/3-pack setups—and syncs seamlessly into existing YUNO or Smart Litter Box profiles. Early-bird pre-order is open now (${shipWindow}).`
+          : `完全可以。DonutAI Camera 专为保留现有用品的家庭设计，35–70cm 磁吸或立放即可守住如厕、喂食、喂水三大角落（支持 1/2/3 只装，老客已有 YUNO 或智能猫砂盆也能补一颗汇入同一档案）。当前已开放早鸟预购锁权（${shipWindow}）。`)
+        : (isEn
+          ? `Yes. DonutAI Camera mounts magnetically or stands 35–70cm from your current bowls, fountain, or litter box in 1/2/3-pack setups—and syncs seamlessly into existing YUNO or Smart Litter Box profiles. Now in stock (${shipWindow}).`
+          : `完全可以。DonutAI Camera 专为保留现有用品的家庭设计，35–70cm 磁吸或立放即可守住如厕、喂食、喂水三大角落（支持 1/2/3 只装，老客已有 YUNO 或智能猫砂盆也能补一颗汇入同一档案）。现已现货发售（${shipWindow}）。`),
+      packPrice(pack) {
+        if (isPreorder) {
+          return pack.pricePreorder || (isEn ? `Pre-Order · ${shortShip}` : `早鸟预购 · ${shortShip}`);
+        }
+        return pack.priceInstock;
+      },
+      packCaps(pack) {
+        return isPreorder ? pack.caps : (pack.capsInstock || pack.caps);
+      },
+      packPerk(pack) {
+        return isPreorder ? pack.perk : pack.perkInstock;
+      },
+    };
+  }
+
+  function escapeHtml(raw) {
+    return String(raw ?? '').replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[ch]));
+  }
+
   /* ==================== 全局交互状态 ==================== */
   const state = {
     lang: 'zh',            // 'zh' | 'en'
@@ -43,10 +278,15 @@
     privacyShuttered: false, // 暖夜隐私视窗：物理遮蔽镜头交互演示态
     shelf: 'starter',      // 'starter' | 'hardware' | 'supplies'
     litterModel: 'sense',  // 'sense' | 'l1' | 'pro'
-    newsletterState: null, // null | { type: 'ok' | 'err', email?: string }
+    donutPack: '2',        // '1' | '2' | '3'（第 4 屏与预购抽屉双向同步）
+    donutPreorderDraftEmail: '', // 预购抽屉邮箱草稿（跨切档/关开/切语言保留）
+    donutPreorderOwner: false,   // 预购抽屉内“已是 HHOLOVE 老客”勾选态
+    donutPreorderState: null,    // null | { type: 'ok' | 'err', email?: string, pack?: string, isOwner?: boolean }
+    newsletterState: null, // null | { type: 'ok' | 'err', email?: string, pack?: string }
     activeMega: null,
     activeDrawer: null,
     lastFocusEl: null,
+    lastFocusSelector: null, // 货架重渲染后的焦点兜底选择器
   };
 
   /* ==================== 静态中英双语文案字典 ==================== */
@@ -59,8 +299,8 @@
       mode_wire: '结构线稿',
       btn_blueprint: '全站蓝图与排期 ↗',
       btn_compare_top: '设备对比表 ↗',
-      promo_text: 'YUNO 联购 AI Care 享专属权益 · 猫咪全场景套装与多宠双机组合立享优惠 · 基础 App 控制永久免费',
-      promo_cta: '查看联购与购物车切换方案',
+      promo_text: 'NEW · DonutAI Camera 1 月中旬美仓发货 — 不换旧碗旧盆开启 AI Care · 1/2/3 只装早鸟预购蓄水开启',
+      promo_cta: '锁定早鸟预购权益',
       nav_shop: '选购',
       nav_care: '照护场景',
       nav_aicare: 'AI Care & App',
@@ -68,14 +308,14 @@
       nav_support: '支持',
       header_cta: '选购设备',
       wire_hero_tag: '100% 全屏通栏软硬件一体主视觉',
-      wire_hero: '暖光客厅 YUNO 真机 + 金毛犬与橘猫同框（全屏铺满、零暗色蒙层）',
+      wire_hero: '暖光客厅 YUNO 真机 + 爱宠居家同框（全屏铺满、零暗色蒙层）',
       wire_hero_sub: '左侧暖奶白光影留白直排深可可暖墨大字，右侧自然呈现真机与宠物互动',
       hero_eyebrow: 'ÄI CARE · O IN LOVE',
       hero_title: '持续读懂每只宠物，<br>照顾好它的每一天。',
       hero_sub: '硬件默默感知与执行，Asteria 认出每一只，HHOLOVE AI Care 在 App 里把零散日常变成看得懂的习惯与提醒。',
       hero_cta_1: '探索 AI Care',
       hero_cta_2: '选购适配设备',
-      hero_micro_1: '面向猫与狗',
+      hero_micro_1: '以每只宠物为中心',
       hero_micro_2: '单设备即可开启',
       hero_micro_3: '多设备自动汇入同一宠物档案',
       whisper_label: 'AI Care · 个体洞察',
@@ -106,7 +346,7 @@
       mb_cta_app: '了解 HHOLOVE App →',
       ast_kicker: 'POWERED BY ASTERIA™ AI',
       ast_title: '同住一个家，每只宠物都有<br>自己的清晰轨迹。',
-      ast_sub: '不靠项圈也不靠猜——自研多模态视觉与传感融合引擎在真实居家光线下认清每只猫狗，把多设备零散记录自动归入各自档案。',
+      ast_sub: '不靠项圈也不靠猜——自研多模态视觉与传感融合引擎在真实居家光线下认清每只宠物，把多设备零散记录自动归入各自档案。',
       ast_stat_1: '爱宠行为瞬间样本',
       ast_stat_2: '真实居家场景训练',
       ast_stat_3_v: '6 大能力',
@@ -114,7 +354,7 @@
       ast_c1_t: '无感硬件采集',
       ast_c1_d: 'YUNO、智能猫砂盆自动感知吃喝与如厕称重，或用 DonutAI Camera 贴装旧碗旧盆旁，全程无需佩戴项圈。',
       ast_c2_t: 'Asteria 多宠 Re-ID',
-      ast_c2_d: '通过体态毛色与体重特征准确区分同屋猫狗，支持时间轴顺手纠偏，两只同框也各自归档互不混淆。',
+      ast_c2_d: '通过体态毛色与体重特征准确区分同屋多宠，支持时间轴顺手纠偏，多只同框也各自归档互不混淆。',
       ast_c3_t: '14 天个人习惯基线',
       ast_c3_d: '持续汇总 AI Recognition / Track / Feed / Moments / Diary，只和它自己平时的规律比，不拿半天数据误报。',
       ast_c4_t: '细微异常早发现',
@@ -134,7 +374,7 @@
       proof_4: '德国红点等国际设计大奖',
       cert_label: '国际隐私与信息安全合规认证',
       vet_kicker: '04 · 临床兽医视角 · Kohoku Nippa Animal Hospital',
-      vet_quote: '“猫和狗天生会隐藏不适。在诊室里，最珍贵的线索从来不是生病当天的回忆，而是主人手机里那份连续几周的进食、如厕时长和体重曲线。”',
+      vet_quote: '“宠物天生会隐藏不适。在诊室里，最珍贵的线索从来不是生病当天的回忆，而是主人手机里那份连续几周的进食、如厕时长和体重曲线。”',
       v_r1: '临床兽医师',
       v_n2: '浅川 雅清',
       v_r2: '动物医院院长',
@@ -150,7 +390,7 @@
       pv_shutter_btn: '预览一键物理遮镜',
       pv_shutter_btn_open: '恢复实时看护示意',
       p1_t: '只识宠，不识人',
-      p1_d: 'Asteria 仅围绕猫狗行为与个体建模，不对家人建立任何身份画像。',
+      p1_d: 'Asteria 仅围绕宠物行为与个体建模，不对家人建立任何身份画像。',
       p2_t: '人像实时打码',
       p2_d: '家人走过镜头视野时，端侧自动像素马赛克模糊遮罩人体区域。',
       p3_t: '物理遮蔽镜头',
@@ -159,10 +399,10 @@
       p4_d: '上班离家自动开启看护，下班回家按计划自动进入隐私休眠。',
       faq_kicker: '05 · 常见问题',
       faq_title: '购买前最关心的五个问题。',
-      faq_sub: '把免费基础功能、猫狗支持范围、饮水识别口径、多宠区分和隐私控制一次说透明。',
+      faq_sub: '把免费基础功能、不换旧设备预购、饮水识别口径、多宠区分和隐私控制一次说透明。',
       fcta_kicker: 'HHOLOVE AI CARE',
       fcta_title: '从今天起，读懂它没说出口的每一天。',
-      fcta_sub: '单台设备即可免费起步，随时按需升级 AI Care，让家里的每只猫狗都拥有自己的长期照护档案。',
+      fcta_sub: '单台设备即可免费起步，随时按需升级 AI Care，让家里的每只宠物都拥有自己的长期照护档案。',
       fcta_btn_1: '挑选第一台设备',
       fcta_btn_2: '对比 AI Care 权益',
       tg_1_t: '基础 App 永久免费',
@@ -173,20 +413,20 @@
       tg_3_d: '真实居家环境放心体验',
       tg_4_t: '1 年官方质保',
       tg_4_d: '全球多站点售后支持',
-      nl_title: '订阅新品与专属礼遇',
-      nl_sub: '第一时间收到 DonutAI Camera 首发通知与老客套装优惠。',
+      nl_title: '锁定 DonutAI 1 月美仓早鸟预购与专属礼遇',
+      nl_sub: '留下邮箱锁定 1 月中旬美仓优先发货提醒、1/2/3 只装早鸟立减与老客套装优惠。',
       nl_label: '电子邮箱',
-      nl_btn: '订阅通知',
+      nl_btn: '锁定早鸟通知',
       ft_tagline: '以每只宠物为中心，用端侧硬件、Asteria 识别与 AI Care，陪伴宠物家庭读懂每一天。',
       ft_note: `原型说明：本页已按 HHOLOVE Warm Tech 品牌规范改版。${PRICING_CONFIG.noteZh}`,
       ft_c1: '照护场景与 AI Care',
-      ft_c1_1: '如厕（猫咪专属）',
-      ft_c1_2: '喂食（猫 & 狗）',
-      ft_c1_3: '喂水（猫 & 狗）',
+      ft_c1_1: '如厕',
+      ft_c1_2: '喂食',
+      ft_c1_3: '喂水',
       ft_c1_5: 'AI Care 方案与免费边界',
       ft_c2: '选购与耗材复购',
       ft_c2_2: '智能猫砂盆系列',
-      ft_c2_donut: 'DonutAI Camera（不换设备入口）',
+      ft_c2_donut: 'DonutAI Camera（1 月美仓预购）',
       ft_c2_4: '全屋照护与多宠套装',
       ft_c2_5: '混合豆腐猫砂、滤芯与耗材',
       ft_c3: '关于与支持',
@@ -206,8 +446,8 @@
       mode_wire: 'Wireframe',
       btn_blueprint: 'Site Blueprint & Phases ↗',
       btn_compare_top: 'Compare Devices ↗',
-      promo_text: 'Bundle YUNO with AI Care for exclusive savings · Complete Cat & Multi-Pet Duo offers · Free core App control included',
-      promo_cta: 'See bundle & cart switching flow',
+      promo_text: 'NEW · DonutAI Camera Ships Mid-Jan (US) — Unlock AI Care Without Swapping Gear · 1/2/3-Pack Pre-Order Open',
+      promo_cta: 'Reserve Early-Bird Access',
       nav_shop: 'Shop',
       nav_care: 'Pet Care',
       nav_aicare: 'AI Care & App',
@@ -215,14 +455,14 @@
       nav_support: 'Support',
       header_cta: 'Shop Devices',
       wire_hero_tag: '100% Full-Bleed Hardware + Pet Hero',
-      wire_hero: 'Sunlit living room with real YUNO feeder, golden retriever & cat (zero dark overlay)',
+      wire_hero: 'Sunlit living room with real YUNO feeder & pets at home (zero dark overlay)',
       wire_hero_sub: 'Clean warm-ivory negative space on the left for deep cocoa typography; real hardware & pets on the right',
       hero_eyebrow: 'ÄI CARE · O IN LOVE',
       hero_title: 'Understand every pet,<br>care for every day.',
       hero_sub: 'Smart devices sense and act quietly, Asteria recognizes each individual pet, and HHOLOVE AI Care turns daily moments into clear routines and early alerts.',
       hero_cta_1: 'Explore AI Care',
       hero_cta_2: 'Shop Devices',
-      hero_micro_1: 'Built for cats & dogs',
+      hero_micro_1: 'Built for every pet',
       hero_micro_2: 'Start with a single device',
       hero_micro_3: 'Multi-device sync into one pet profile',
       whisper_label: 'AI Care · Live Insight',
@@ -253,7 +493,7 @@
       mb_cta_app: 'Explore HHOLOVE App →',
       ast_kicker: 'POWERED BY ASTERIA™ AI',
       ast_title: 'One home, one clear profile<br>for every pet.',
-      ast_sub: 'No collars and no guesswork—our multi-modal vision and sensor engine recognizes each cat and dog in real home lighting, merging cross-device logs automatically.',
+      ast_sub: 'No collars and no guesswork—our multi-modal vision and sensor engine recognizes each individual pet in real home lighting, merging cross-device logs automatically.',
       ast_stat_1: 'Pet Moments Trained',
       ast_stat_2: 'Home Training Hours',
       ast_stat_3_v: '6 Core AI',
@@ -273,7 +513,7 @@
       shelf_starter: 'Recommended Setups',
       shelf_hardware: 'All Smart Devices',
       shelf_supplies: 'Refills & Accessories',
-      hw_compare_hint: 'Not sure which setup fits best? Compare every device by pet type and daily care.',
+      hw_compare_hint: 'Not sure which setup fits best? Compare every device by home setup and daily care.',
       hw_compare: 'Compare All Devices Side-by-Side →',
       proof_1: 'Countries & Regions',
       proof_2: 'Pet Families Served',
@@ -281,7 +521,7 @@
       proof_4: 'International Design Award',
       cert_label: 'Verified Security & Privacy Standards',
       vet_kicker: '04 · VETERINARY PERSPECTIVE · Kohoku Nippa Animal Hospital',
-      vet_quote: '“Cats and dogs instinctively hide discomfort. In the clinic, the most valuable clue is never a single day’s memory—it is weeks of continuous eating, litter duration, and weight curves.”',
+      vet_quote: '“Pets instinctively hide discomfort. In the clinic, the most valuable clue is never a single day’s memory—it is weeks of continuous eating, litter duration, and weight curves.”',
       v_r1: 'Clinical Veterinarian',
       v_n2: 'Dr. Masakiyo Asakawa',
       v_r2: 'Hospital Director',
@@ -306,10 +546,10 @@
       p4_d: 'Care automatically when you leave for work, and sleep the moment you return home.',
       faq_kicker: '05 · FAQ',
       faq_title: 'Five questions pet parents ask first.',
-      faq_sub: 'Transparent answers on free core features, cat vs. dog support, vision-based drinking detection, multi-pet ID, and privacy.',
+      faq_sub: 'Transparent answers on free core features, DonutAI no-swap pre-order, vision-based drinking detection, multi-pet ID, and privacy.',
       fcta_kicker: 'HHOLOVE AI CARE',
       fcta_title: 'Start understanding the quiet moments they never put into words.',
-      fcta_sub: 'Begin free with any single device and add AI Care anytime so every cat and dog builds their own long-term care profile.',
+      fcta_sub: 'Begin free with any single device and add AI Care anytime so every pet at home builds their own long-term care profile.',
       fcta_btn_1: 'Choose Your First Device',
       fcta_btn_2: 'Compare AI Care Plans',
       tg_1_t: 'Free Core App Forever',
@@ -320,20 +560,20 @@
       tg_3_d: 'Test comfortably in your own home',
       tg_4_t: '1-Year Official Warranty',
       tg_4_d: 'Dedicated global support team',
-      nl_title: 'Get product drops & owner offers',
-      nl_sub: 'Be first to hear when DonutAI Camera launches and unlock bundle savings.',
+      nl_title: 'Reserve DonutAI Mid-Jan US Pre-Order & Owner Offers',
+      nl_sub: 'Join the early-bird list for Mid-Jan US warehouse dispatch, 1/2/3-pack launch savings, and owner bundle perks.',
       nl_label: 'Email address',
-      nl_btn: 'Notify Me',
+      nl_btn: 'Reserve Early Access',
       ft_tagline: 'Pet-centered AI care uniting smart hardware, Asteria recognition, and HHOLOVE AI Care for every day.',
       ft_note: `Prototype note: Aligned with HHOLOVE Warm Tech brand guidelines. ${PRICING_CONFIG.noteEn}`,
       ft_c1: 'Pet Care & AI Care',
-      ft_c1_1: 'Litter (Cats Only)',
-      ft_c1_2: 'Feeding (Cats & Dogs)',
-      ft_c1_3: 'Hydration (Cats & Dogs)',
+      ft_c1_1: 'Litter',
+      ft_c1_2: 'Feeding',
+      ft_c1_3: 'Hydration',
       ft_c1_5: 'AI Care Plans & Free Core',
       ft_c2: 'Shop & Refills',
       ft_c2_2: 'Smart Litter Box Lineup',
-      ft_c2_donut: 'DonutAI Camera (Add-On Entry)',
+      ft_c2_donut: 'DonutAI Camera (Mid-Jan Pre-Order)',
       ft_c2_4: 'Complete & Multi-Pet Bundles',
       ft_c2_5: 'Tofu Litter, Filters & Liners',
       ft_c3: 'About & Support',
@@ -352,7 +592,7 @@
     heroWhisper: {
       zh: {
         mochi: {
-          title: '🐱 Mochi · AI Guard 发现饮水偏低',
+          title: '🐾 Mochi · AI Guard 发现饮水偏低',
           desc: '昨日完整进食 4 次稳定，但连续 3 天视觉识别饮水偏低（均值 2.0 次/天 vs 14 天基线 3.5 次，降 43%），建议留意水源。',
           chips: [
             { text: 'YUNO + Litter Box Pro', tone: 'neutral' },
@@ -361,7 +601,7 @@
           ],
         },
         charlie: {
-          title: '🐶 Charlie · 今日节律平稳',
+          title: '🐾 Charlie · 今日节律平稳',
           desc: '单台 YUNO 已完整记录早晚两餐与 5 次视觉饮水；上午独处安静安稳，AI Diary 已自动生成今日 4 段精选片段（01:19）。',
           chips: [
             { text: 'YUNO 单机开启', tone: 'neutral' },
@@ -372,7 +612,7 @@
       },
       en: {
         mochi: {
-          title: '🐱 Mochi · AI Guard Drinking Drift',
+          title: '🐾 Mochi · AI Guard Drinking Drift',
           desc: 'Yesterday’s 4 meals stayed steady, while vision-logged drinking averaged 2.0/day over 3 full days vs. 3.5 baseline (-43%).',
           chips: [
             { text: 'YUNO + Litter Box Pro', tone: 'neutral' },
@@ -381,7 +621,7 @@
           ],
         },
         charlie: {
-          title: '🐶 Charlie · Routine On Track',
+          title: '🐾 Charlie · Routine On Track',
           desc: 'A single YUNO logged both meals and 5 vision-detected drinks; calm daytime rest is saved into 4 AI Diary highlight clips (01:19).',
           chips: [
             { text: 'Single YUNO Ready', tone: 'neutral' },
@@ -392,7 +632,7 @@
       },
     },
 
-    /* 3 大核心生活场景（如厕、喂食、喂水）：官方 Figma App 真实趋势图卡 + 联动第 3 屏 App 样机 */
+    /* 3 大核心生活场景（如厕、喂食、喂水）：官方 Figma App 真实趋势图卡 + DonutAI 轻装预购蓄水 + 联动第 3 屏 App 样机 */
     scenes: {
       zh: [
         {
@@ -401,16 +641,17 @@
           drawer: 'scene-toileting',
           shopDrawer: 'pdp-litter',
           name: '如厕',
-          scope: '猫咪专属',
-          catOnly: true,
+          scope: 'AI Track · 体重曲线',
           img: './assets/scene-litter.jpg',
-          wireLabel: '猫咪如厕与体重真机实景（472px → 1140px）',
+          wireLabel: '智能如厕与体重真机实景（472px → 1140px）',
           claim: '把每一次如厕和体重，连成看得懂的健康曲线。',
-          subHint: '猫咪专属 · 点击「+」展开',
-          desc: '智能猫砂盆在自动铲屎净味的同时，精准记录每次如厕频次、停留时长与体重，并与喂食、喂水记录自动汇入同一只猫的长期档案。',
+          subHint: '点击「+」展开实景与 App 趋势图',
+          desc: '智能猫砂盆在自动铲屎净味的同时，精准记录每次如厕频次、停留时长与体重，并与喂食、喂水记录自动汇入同一只宠物的长期档案。',
           devices: ['AI Track', 'Sense Open-Top', 'Litter Box Pro'],
           ctaShop: '立即购买',
           ctaDetail: '了解详情',
+          donutNudge: '不想换现有猫砂盆？DonutAI Camera 1 月中旬美仓到货，早鸟预订',
+          donutPack: '1',
           ctaAppLink: '在 App 中试看 →',
           appTarget: { pet: 'mochi', depth: 'today', openDiary: false },
           jumpNotice: '已为你定位到 Mochi 的「如厕」跨设备今日时间线',
@@ -430,16 +671,17 @@
           drawer: 'scene-feeding',
           shopDrawer: 'pdp-yuno',
           name: '喂食',
-          scope: '猫 & 狗',
-          catOnly: false,
+          scope: 'AI Feed · 个体识别',
           img: './assets/scene-eating.jpg',
-          wireLabel: '猫狗智能喂食真机实景（472px → 1140px）',
+          wireLabel: '智能喂食真机实景（472px → 1140px）',
           claim: '谁吃了、吃得够不够，比碗空了更重要。',
           subHint: '点击「+」展开实景与 App 趋势图',
-          desc: 'YUNO 与 O Sitter 结合 Asteria 自动识别每只猫狗的进食次数与吃粮节律，定时定量出粮的同时留存用餐片段，挑食或食欲下滑及时提醒。',
+          desc: 'YUNO 与 O Sitter 结合 Asteria 自动识别每只宠物的进食次数与吃粮节律，定时定量出粮的同时留存用餐片段，挑食或食欲下滑及时提醒。',
           devices: ['AI Feed', 'AI Recognition', 'YUNO / O Sitter'],
           ctaShop: '立即购买',
           ctaDetail: '了解详情',
+          donutNudge: '不想换现有食盆？DonutAI Camera 1 月中旬美仓到货，早鸟预订',
+          donutPack: '2',
           ctaAppLink: '在 App 中试看 →',
           appTarget: { pet: 'charlie', depth: 'today', openDiary: false },
           jumpNotice: '已为你定位到 Charlie 的「喂食」单机今日进食记录',
@@ -457,16 +699,17 @@
           drawer: 'scene-drinking',
           shopDrawer: 'pdp-fountain',
           name: '喂水',
-          scope: '猫 & 狗',
-          catOnly: false,
+          scope: 'AI Guard · 饮水预警',
           img: './assets/scene-drinking.jpg',
-          wireLabel: '宠物循环活水与视觉饮水追踪实景（472px → 1140px）',
+          wireLabel: '循环活水与视觉饮水追踪实景（472px → 1140px）',
           claim: '不止提供新鲜活水，更提前看见饮水变少。',
           subHint: '点击「+」展开实景与 App 趋势图',
           desc: '静音循环活水饮水机持续过滤保持水质清甜；将水盆置于 YUNO、O Sitter 或 DonutAI 视野内，AI Guard 自动追踪每只宠物的饮水频次并预警连续少饮。',
-          devices: ['AI Guard', 'Cat Water Fountain', '视觉识别饮水'],
+          devices: ['AI Guard', '循环活水饮水机', '视觉识别饮水'],
           ctaShop: '立即购买',
           ctaDetail: '了解详情',
+          donutNudge: '已有水碗或饮水机？加一颗 DonutAI 1 月中旬到货，早鸟预订',
+          donutPack: '2',
           ctaAppLink: '在 App 中试看 →',
           appTarget: { pet: 'mochi', depth: 'trends', openDiary: false },
           jumpNotice: '已为你定位到 Mochi 的「喂水」14 天饮水基线与偏离预警',
@@ -486,16 +729,17 @@
           drawer: 'scene-toileting',
           shopDrawer: 'pdp-litter',
           name: 'Litter',
-          scope: 'Cats Only',
-          catOnly: true,
+          scope: 'AI Track · Weight Curves',
           img: './assets/scene-litter.jpg',
-          wireLabel: 'Cat Litter & Weight Real Hardware Scene (472px → 1140px)',
+          wireLabel: 'Smart Litter & Weight Real Hardware Scene (472px → 1140px)',
           claim: 'Turn daily litter visits and weight into clear health trends.',
-          subHint: 'Cats Only · Tap “+” to expand',
-          desc: 'While auto-cleaning keeps odor away, smart litter boxes log visit count, duration, and weight curves—merging seamlessly with feeding and hydration logs in one cat profile.',
+          subHint: 'Tap “+” to expand App trend chart',
+          desc: 'While auto-cleaning keeps odor away, smart litter boxes log visit count, duration, and weight curves—merging seamlessly with feeding and hydration logs in one pet profile.',
           devices: ['AI Track', 'Sense Open-Top', 'Litter Box Pro'],
           ctaShop: 'Shop Now',
           ctaDetail: 'Learn More',
+          donutNudge: 'Keeping your current litter box? Reserve DonutAI (Ships Mid-Jan US)',
+          donutPack: '1',
           ctaAppLink: 'Preview in App →',
           appTarget: { pet: 'mochi', depth: 'today', openDiary: false },
           jumpNotice: 'Jumped to Mochi’s cross-device Litter timeline inside the App',
@@ -515,16 +759,17 @@
           drawer: 'scene-feeding',
           shopDrawer: 'pdp-yuno',
           name: 'Feeding',
-          scope: 'Cats & Dogs',
-          catOnly: false,
+          scope: 'AI Feed · Multi-Pet ID',
           img: './assets/scene-eating.jpg',
-          wireLabel: 'Cat & Dog Smart Feeding Real Hardware Scene (472px → 1140px)',
+          wireLabel: 'Smart Feeding Real Hardware Scene (472px → 1140px)',
           claim: 'Knowing who ate and how well matters more than an empty bowl.',
           subHint: 'Tap “+” to expand App trend chart',
-          desc: 'YUNO and O Sitter powered by Asteria recognize every cat or dog at the bowl, pairing scheduled portions with meal clips and early alerts when appetite shifts.',
+          desc: 'YUNO and O Sitter powered by Asteria recognize every pet at the bowl, pairing scheduled portions with meal clips and early alerts when appetite shifts.',
           devices: ['AI Feed', 'AI Recognition', 'YUNO / O Sitter'],
           ctaShop: 'Shop Now',
           ctaDetail: 'Learn More',
+          donutNudge: 'Keeping your existing bowls? Reserve DonutAI (Ships Mid-Jan US)',
+          donutPack: '2',
           ctaAppLink: 'Preview in App →',
           appTarget: { pet: 'charlie', depth: 'today', openDiary: false },
           jumpNotice: 'Jumped to Charlie’s single-device Feeding log inside the App',
@@ -542,16 +787,17 @@
           drawer: 'scene-drinking',
           shopDrawer: 'pdp-fountain',
           name: 'Hydration',
-          scope: 'Cats & Dogs',
-          catOnly: false,
+          scope: 'AI Guard · Drift Alerts',
           img: './assets/scene-drinking.jpg',
           wireLabel: 'Circulating Water Fountain & Vision Hydration Scene (472px → 1140px)',
           claim: 'Fresh flowing water every day—plus early alerts when drinks drop.',
           subHint: 'Tap “+” to expand App trend chart',
           desc: 'Quiet circulating filtration keeps water fresh and inviting; when placed in view of YUNO, O Sitter, or DonutAI Camera, AI Guard tracks each pet’s drinking frequency and flags multi-day drops early.',
-          devices: ['AI Guard', 'Cat Water Fountain', 'Vision Drinking ID'],
+          devices: ['AI Guard', 'Water Fountain', 'Vision Drinking ID'],
           ctaShop: 'Shop Now',
           ctaDetail: 'Learn More',
+          donutNudge: 'Already own a fountain or bowl? Add DonutAI (Ships Mid-Jan US)',
+          donutPack: '2',
           ctaAppLink: 'Preview in App →',
           appTarget: { pet: 'mochi', depth: 'trends', openDiary: false },
           jumpNotice: 'Jumped to Mochi’s 14-day Hydration baseline & alert inside the App',
@@ -571,9 +817,9 @@
       zh: {
         pets: [
           {
-            id: 'mochi', slot: 1, emoji: '🐱', name: 'Mochi', role: '双机汇总',
+            id: 'mochi', slot: 1, emoji: '🐾', name: 'Mochi', role: '双机汇总',
             syncChip: 'YUNO + Pro 双机同步',
-            summaryTitle: 'Mochi · 跨设备猫咪档案',
+            summaryTitle: 'Mochi · 跨设备宠物档案',
             badge: '饮水 -43% 预警', badgeTone: 'danger',
             metrics: [
               { label: '截至18时进食', val: '4 次', tone: 'normal' },
@@ -584,7 +830,7 @@
               { time: '08:15', dot: 'ok', title: '进食 18g · 时长 3分10秒', method: 'AI Recognition · 个体识别', src: 'AI Feed', isAi: false },
               { time: '09:42', dot: 'ok', title: '如厕 1 次 · 1分45秒 · 4.35 kg', method: '称重与红外传感归档', src: 'AI Track', isAi: true },
               { time: '13:20', dot: 'danger', title: '视觉识别饮水偏少 · 近 3 日均值 2.0 次', method: 'AI Guard · 低于 3.5 次基线', src: 'AI Guard', isAi: false },
-              { time: '17:50', dot: 'ok', title: '进食 20g · 自动排除同屋 Nori', method: 'Asteria 多猫区分', src: 'YUNO', isAi: true },
+              { time: '17:50', dot: 'ok', title: '进食 20g · 自动排除同屋 Nori', method: 'Asteria 多宠区分', src: 'YUNO', isAi: true },
             ],
             chartTitle: 'Mochi 近 7 个完整日饮水频次',
             chartBadge: '-43% 偏离基线',
@@ -615,7 +861,7 @@
               { time: '17:50', label: '晚餐与同屋 Nori 礼貌错峰进食', dur: '0:22' },
             ],
             leftBubbles: [
-              { src: 'AI Recognition', ai: 'YUNO 视觉', title: '08:15 识别 Mochi 进食', desc: 'Asteria 从两只猫中准确归属为 Mochi，同步记入档案。', tone: 'cyan' },
+              { src: 'AI Recognition', ai: 'YUNO 视觉', title: '08:15 识别 Mochi 进食', desc: 'Asteria 从同屋多宠中准确归属为 Mochi，同步记入档案。', tone: 'cyan' },
               { src: 'AI Track', ai: 'Litter Box Pro', title: '09:42 同步如厕与体重', desc: '停留 1 分 45 秒 · 体重 4.35 kg，跨设备无缝并入同一时间线。', tone: 'brand' },
             ],
             rightBubbles: [
@@ -624,9 +870,9 @@
             ],
           },
           {
-            id: 'charlie', slot: 2, emoji: '🐶', name: 'Charlie', role: '单机开启',
+            id: 'charlie', slot: 2, emoji: '🐾', name: 'Charlie', role: '单机开启',
             syncChip: 'YUNO 单机即可运行',
-            summaryTitle: 'Charlie · 狗狗单设备档案',
+            summaryTitle: 'Charlie · 单设备宠物档案',
             badge: '节律稳定', badgeTone: 'ok',
             metrics: [
               { label: '早晚进食', val: '2 / 2', tone: 'normal' },
@@ -653,22 +899,22 @@
               { day: '周六', val: 70, pct: 70, warn: false },
               { day: '今天', val: 63, pct: 63, warn: false },
             ],
-            trendNote: '养狗家庭无需猫砂盆，仅用单台 YUNO 即可稳定记录 Charlie 的进食节奏、视觉饮水、独处活跃度与每日 AI 日记。',
+            trendNote: '单设备起步同样完整——仅用一台 YUNO 即可稳定记录 Charlie 的进食节奏、视觉饮水、独处活跃度与每日 AI 日记。',
             alertTag: 'AI Guard · 今日健康稳定',
             alertTone: 'ok',
             alertTitle: '今日吃喝与独处活跃度均在 Charlie 个人正常区间',
             alertDesc: '截至 18:00 共记录 2 次规律进食与 5 次视觉饮水，无反常焦躁踱步或长时间异常静卧。',
-            alertAdvice: '照护建议：状态良好！点击下方 AI Diary 即可回看它下午听到你语音后摇尾巴的瞬间。',
+            alertAdvice: '照护建议：状态良好！点击下方 AI Diary 即可回看它下午听到你语音后热情回应的瞬间。',
             diaryTitle: 'Charlie 今日 AI 日记 · 4 段高光（01:19）',
-            diaryDesc: '“听到手机里的呼唤立刻跑到镜头前歪头回应，今天也是乖乖等主人回家的好狗狗。”',
+            diaryDesc: '“听到手机里的呼唤立刻跑到镜头前歪头回应，今天也是乖乖等主人回家的好伙伴。”',
             diaryClips: [
-              { time: '07:50', label: '早餐开饭摇尾小跑', dur: '0:15' },
+              { time: '07:50', label: '早餐开饭开心小跑', dur: '0:15' },
               { time: '10:15', label: '水碗旁畅快饮水打卡', dur: '0:18' },
               { time: '14:30', label: '客厅巡视后回窝午睡', dur: '0:22' },
               { time: '18:00', label: '听到远程语音歪头回应', dur: '0:24' },
             ],
             leftBubbles: [
-              { src: 'AI Feed', ai: '单机起步', title: '无需买全套也能开启 AI Care', desc: '养狗家庭一台 YUNO 即可打通吃喝识别、独处观察与成长日记。', tone: 'brand' },
+              { src: 'AI Feed', ai: '单机起步', title: '无需买全套也能开启 AI Care', desc: '一台 YUNO 即可打通吃喝识别、独处观察与成长日记。', tone: 'brand' },
               { src: 'AI Track', ai: '视觉饮水', title: '10:15 记录饮水 40 秒', desc: '水碗置于镜头视野内，由视觉算法自动记录每次喝水。', tone: 'cyan' },
             ],
             rightBubbles: [
@@ -677,7 +923,7 @@
             ],
           },
           {
-            id: 'multipet', slot: 3, emoji: '🐾', name: '双猫同屋', role: '多宠分账',
+            id: 'multipet', slot: 3, emoji: '🐾', name: '多宠同屋', role: '个体分账',
             syncChip: 'Asteria 多宠自动分档',
             summaryTitle: 'Mochi & Nori · 同屋分账视图',
             badge: 'Nori 食欲偏低', badgeTone: 'danger',
@@ -687,10 +933,10 @@
               { label: '个体准确归属', val: '100%', tone: 'normal' },
             ],
             events: [
-              { time: '08:15', dot: 'ok', title: 'Mochi 进食 18g（橘白特征匹配）', method: 'AI Recognition · 猫 1', src: 'AI Recognition', isAi: true },
+              { time: '08:15', dot: 'ok', title: 'Mochi 进食 18g（外观特征匹配）', method: 'AI Recognition · 宠物 1', src: 'AI Recognition', isAi: true },
               { time: '08:28', dot: 'warn', title: 'Nori 靠近闻嗅后离开，未进食', method: 'AI Guard · 闻粮未食记录', src: 'AI Guard', isAi: false },
-              { time: '12:40', dot: 'danger', title: 'Nori 进食 12g（偏少，独立入档）', method: 'AI Recognition · 猫 2', src: 'YUNO', isAi: true },
-              { time: '17:55', dot: 'ok', title: '两猫同框：Mochi 先吃，Nori 后饮水', method: '多宠同框实时拆解', src: 'AI Track', isAi: true },
+              { time: '12:40', dot: 'danger', title: 'Nori 进食 12g（偏少，独立入档）', method: 'AI Recognition · 宠物 2', src: 'YUNO', isAi: true },
+              { time: '17:55', dot: 'ok', title: '两只同框：Mochi 先吃，Nori 后饮水', method: '多宠同框实时拆解', src: 'AI Track', isAi: true },
             ],
             chartTitle: 'Nori 近 7 个完整日独立进食趋势',
             chartBadge: '连续 3 日偏低',
@@ -712,20 +958,20 @@
             alertTitle: '发现 Nori 近期食欲下降（已排除 Mochi 抢食干扰）',
             alertDesc: '同一台 YUNO 下，Mochi 维持 4 次/天，Nori 由平日 3.5 次降至昨日 2.0 次并多次闻粮离开。',
             alertAdvice: '照护建议：尝试分开点位投喂或检查 Nori 口腔与换粮适应情况，已截取闻粮片段供查看。',
-            diaryTitle: '双猫同框日记 · 各自独立相册',
-            diaryDesc: '“同一段 15 秒视频里两只猫同时入镜，App 已自动分别归入 Mochi 和 Nori 的个人成长册。”',
+            diaryTitle: '多宠同框日记 · 各自独立相册',
+            diaryDesc: '“同一段 15 秒视频里两只宠物同时入镜，App 已自动分别归入 Mochi 和 Nori 的个人成长册。”',
             diaryClips: [
               { time: '08:28', label: 'Nori 靠近食盆闻嗅后离开', dur: '0:14' },
               { time: '12:40', label: 'Nori 少量进食 12g 归档', dur: '0:19' },
-              { time: '17:55', label: '双猫同框：Mochi 进食 · Nori 饮水', dur: '0:15' },
+              { time: '17:55', label: '多宠同框：Mochi 进食 · Nori 饮水', dur: '0:15' },
             ],
             leftBubbles: [
-              { src: 'AI Recognition', ai: '多猫三色分框', title: '碗空了，到底是谁吃的？', desc: 'Asteria 视觉认脸 + 猫砂盆体重归档，彻底消除多宠盲区。', tone: 'cyan' },
-              { src: 'AI Track', ai: '同框拆解', title: '17:55 同时记录两只行为', desc: '单台设备即可区分同屋多只猫狗，各写各的时间线。', tone: 'brand' },
+              { src: 'AI Recognition', ai: '多宠三色分框', title: '碗空了，到底是谁吃的？', desc: 'Asteria 视觉识别 + 称重归档，彻底消除多宠盲区。', tone: 'cyan' },
+              { src: 'AI Track', ai: '同框拆解', title: '17:55 同时记录两只行为', desc: '单台设备即可区分同屋多只宠物，各写各的时间线。', tone: 'brand' },
             ],
             rightBubbles: [
-              { src: 'AI Guard 精准预警', ai: '拒绝掩盖', title: '只给真正变化的那只告警', desc: '不会因为另一只猫吃得多，就掩盖了挑食猫的真实下降。', tone: 'warn' },
-              { src: 'AI Diary 独立相册', ai: '专属成长册', title: '点头像一键切换各自视图', desc: '每一只猫狗都有自己的习惯曲线、提醒与每日 AI 日记。', tone: 'cyan' },
+              { src: 'AI Guard 精准预警', ai: '拒绝掩盖', title: '只给真正变化的那只告警', desc: '不会因为另一只吃得多，就掩盖了挑食伙伴的真实下降。', tone: 'warn' },
+              { src: 'AI Diary 独立相册', ai: '专属成长册', title: '点头像一键切换各自视图', desc: '每一只宠物都有自己的习惯曲线、提醒与每日 AI 日记。', tone: 'cyan' },
             ],
           },
         ],
@@ -733,9 +979,9 @@
       en: {
         pets: [
           {
-            id: 'mochi', slot: 1, emoji: '🐱', name: 'Mochi', role: '2-Device',
+            id: 'mochi', slot: 1, emoji: '🐾', name: 'Mochi', role: '2-Device',
             syncChip: 'YUNO + Pro Synced',
-            summaryTitle: 'Mochi · Cross-Device Cat Profile',
+            summaryTitle: 'Mochi · Cross-Device Pet Profile',
             badge: 'Drinks -43%', badgeTone: 'danger',
             metrics: [
               { label: 'Meals by 6PM', val: '4', tone: 'normal' },
@@ -746,7 +992,7 @@
               { time: '08:15', dot: 'ok', title: 'Ate 18g · 3m 10s meal', method: 'AI Recognition · Pet ID', src: 'AI Feed', isAi: false },
               { time: '09:42', dot: 'ok', title: 'Litter visit · 1m 45s · 4.35 kg', method: 'Weight & IR sensors', src: 'AI Track', isAi: true },
               { time: '13:20', dot: 'danger', title: 'Low drinking logged · 2.0/day 3d avg', method: 'AI Guard · Below 3.5 baseline', src: 'AI Guard', isAi: false },
-              { time: '17:50', dot: 'ok', title: 'Ate 20g · Separated from Nori', method: 'Asteria Multi-Cat ID', src: 'YUNO', isAi: true },
+              { time: '17:50', dot: 'ok', title: 'Ate 20g · Separated from Nori', method: 'Asteria Multi-Pet ID', src: 'YUNO', isAi: true },
             ],
             chartTitle: 'Mochi’s Last 7 Full Days · Drinking',
             chartBadge: '-43% Drift Alert',
@@ -786,9 +1032,9 @@
             ],
           },
           {
-            id: 'charlie', slot: 2, emoji: '🐶', name: 'Charlie', role: 'Single Unit',
+            id: 'charlie', slot: 2, emoji: '🐾', name: 'Charlie', role: 'Single Unit',
             syncChip: 'Single YUNO Ready',
-            summaryTitle: 'Charlie · Single-Device Dog Profile',
+            summaryTitle: 'Charlie · Single-Device Pet Profile',
             badge: 'On Track', badgeTone: 'ok',
             metrics: [
               { label: 'Meals', val: '2 / 2', tone: 'normal' },
@@ -815,7 +1061,7 @@
               { day: 'Sat', val: 70, pct: 70, warn: false },
               { day: 'Today', val: 63, pct: 63, warn: false },
             ],
-            trendNote: 'Dog homes never need a litter box—one YUNO unlocks meal tracking, vision drinking detection, solo activity trends, and daily AI diaries.',
+            trendNote: 'Start with just one device—a single YUNO unlocks meal tracking, vision drinking detection, solo activity trends, and daily AI diaries.',
             alertTag: 'AI Guard · Healthy Routine',
             alertTone: 'ok',
             alertTitle: 'Eating, drinking & daytime activity all match Charlie’s normal',
@@ -830,7 +1076,7 @@
               { time: '18:00', label: 'Tail-wagging reply to your voice call', dur: '0:24' },
             ],
             leftBubbles: [
-              { src: 'AI Feed', ai: 'Single Start', title: 'No Full Bundle Required', desc: 'One YUNO delivers complete AI Care routines for dog households.', tone: 'brand' },
+              { src: 'AI Feed', ai: 'Single Start', title: 'No Full Bundle Required', desc: 'One YUNO delivers complete AI Care routines right out of the box.', tone: 'brand' },
               { src: 'AI Track', ai: 'Vision Drinks', title: '10:15 Logged 40s Drink', desc: 'Place the water bowl in view and vision AI tracks every drink automatically.', tone: 'cyan' },
             ],
             rightBubbles: [
@@ -839,7 +1085,7 @@
             ],
           },
           {
-            id: 'multipet', slot: 3, emoji: '🐾', name: 'Multi-Pet', role: '2 Cats Split',
+            id: 'multipet', slot: 3, emoji: '🐾', name: 'Multi-Pet', role: 'Split ID',
             syncChip: 'Asteria Auto Split',
             summaryTitle: 'Mochi & Nori · Individual Split View',
             badge: 'Nori Dip Alert', badgeTone: 'danger',
@@ -849,9 +1095,9 @@
               { label: 'ID Split', val: 'Auto', tone: 'normal' },
             ],
             events: [
-              { time: '08:15', dot: 'ok', title: 'Mochi ate 18g (Ginger-white ID)', method: 'AI Recognition · Cat 1', src: 'AI Recognition', isAi: true },
+              { time: '08:15', dot: 'ok', title: 'Mochi ate 18g (Coat profile match)', method: 'AI Recognition · Pet 1', src: 'AI Recognition', isAi: true },
               { time: '08:28', dot: 'warn', title: 'Nori sniffed bowl and walked away', method: 'AI Guard · Skipped meal', src: 'AI Guard', isAi: false },
-              { time: '12:40', dot: 'danger', title: 'Nori ate 12g (Lighter meal logged)', method: 'AI Recognition · Cat 2', src: 'YUNO', isAi: true },
+              { time: '12:40', dot: 'danger', title: 'Nori ate 12g (Lighter meal logged)', method: 'AI Recognition · Pet 2', src: 'YUNO', isAi: true },
               { time: '17:55', dot: 'ok', title: 'Both in frame: Mochi ate, Nori drank', method: 'Simultaneous multi-pet split', src: 'AI Track', isAi: true },
             ],
             chartTitle: 'Nori’s Last 7 Full Days · Separate Meals',
@@ -868,21 +1114,21 @@
               { day: 'Sat', val: 2.2, pct: 44, warn: true },
               { day: 'Yest', val: 2.0, pct: 40, warn: true },
             ],
-            trendNote: 'Even when the bowl looks empty every night, Asteria separates each cat—revealing Mochi’s steady appetite while Nori skipped meals.',
+            trendNote: 'Even when the bowl looks empty every night, Asteria separates each pet—revealing Mochi’s steady appetite while Nori skipped meals.',
             alertTag: 'AI Guard · Multi-Pet Alert',
             alertTone: 'danger',
             alertTitle: 'Nori’s appetite dipped while Mochi stayed steady',
             alertDesc: 'From one shared YUNO: Mochi stayed at 4 meals/day, whereas Nori dropped from 3.5 to 2.0/day and walked away twice.',
             alertAdvice: 'Suggested action: Review Nori’s sniff-and-leave clips, try separated feeding spots, or check dental comfort.',
             diaryTitle: 'Dual-Pet Diary · Separate Albums',
-            diaryDesc: '“Both cats appeared in the same 15-second clip—the App automatically filed moments into Mochi’s and Nori’s own albums.”',
+            diaryDesc: '“Both pets appeared in the same 15-second clip—the App automatically filed moments into Mochi’s and Nori’s own albums.”',
             diaryClips: [
               { time: '08:28', label: 'Nori sniffed bowl and walked away', dur: '0:14' },
               { time: '12:40', label: 'Nori ate lighter 12g meal', dur: '0:19' },
               { time: '17:55', label: 'Both in frame: Mochi ate, Nori drank', dur: '0:15' },
             ],
             leftBubbles: [
-              { src: 'AI Recognition', ai: '3-Color CV ID', title: 'The Bowl Is Empty—Who Ate?', desc: 'Asteria face/coat ID removes guesswork in multi-cat & cat+dog homes.', tone: 'cyan' },
+              { src: 'AI Recognition', ai: '3-Color CV ID', title: 'The Bowl Is Empty—Who Ate?', desc: 'Asteria visual ID removes guesswork in multi-pet homes.', tone: 'cyan' },
               { src: 'AI Track', ai: 'Shared Frame', title: '17:55 Both Pets Logged Separately', desc: 'One device tracks multiple pets into independent timelines.', tone: 'brand' },
             ],
             rightBubbles: [
@@ -894,21 +1140,21 @@
       },
     },
 
-    /* 猫砂盆卡片内三型号切换数据 */
+    /* 智能猫砂盆卡片内三型号切换数据 */
     litterModels: {
       zh: {
         sense: {
           label: 'Sense Open-Top',
           img: './assets/sense.webp',
-          pitch: '全开放宽敞视野设计，消除大体型与敏感猫咪的入厕压迫感，自动铲屎同时精准记录如厕与体重。',
-          caps: ['开放式大空间', '多猫体重区分', '如厕频次与时长'],
+          pitch: '全开放宽敞视野设计，消除大体型与敏感宠物的入厕压迫感，自动铲屎同时精准记录如厕与体重。',
+          caps: ['开放式大空间', '多宠体重区分', '如厕频次与时长'],
           price: '$349 起',
           priceNote: '支持联购 AI Care 或套装立减',
         },
         l1: {
           label: 'Open-Top L1',
           img: './assets/l1.png',
-          pitch: '新一代开放式防卡安全结构，拆洗更轻便，适合首次升级智能猫砂盆的家庭建立猫咪如厕健康档案。',
+          pitch: '新一代开放式防卡安全结构，拆洗更轻便，适合首次升级智能猫砂盆的家庭建立长期如厕健康档案。',
           caps: ['防夹开放舱', '易拆洗结构', '每日如厕趋势'],
           price: '$299 起',
           priceNote: '支持单购或搭配猫砂耗材',
@@ -916,8 +1162,8 @@
         pro: {
           label: 'Litter Box Pro',
           img: './assets/typro.png',
-          pitch: '旗舰封闭净味舱，兼顾高效锁味、大容量集便与多猫精准称重，省心耐用。',
-          caps: ['旗舰净味封闭舱', '多猫精准称重', '如厕异常提醒'],
+          pitch: '旗舰封闭净味舱，兼顾高效锁味、大容量集便与多宠精准称重，省心耐用。',
+          caps: ['旗舰净味封闭舱', '多宠精准称重', '如厕异常提醒'],
           price: '$459 起',
           priceNote: 'Smart Care Pro Duo 核心成员',
         },
@@ -926,15 +1172,15 @@
         sense: {
           label: 'Sense Open-Top',
           img: './assets/sense.webp',
-          pitch: 'Wide open-top comfort for large or cautious cats—hands-free cleaning paired with accurate litter visit and weight tracking.',
-          caps: ['Open-Top Space', 'Multi-Cat Weight ID', 'Visit & Duration Logs'],
+          pitch: 'Wide open-top comfort for larger or cautious pets—hands-free cleaning paired with accurate litter visit and weight tracking.',
+          caps: ['Open-Top Space', 'Multi-Pet Weight ID', 'Visit & Duration Logs'],
           price: 'From $349',
           priceNote: 'Eligible for AI Care & Duo bundle savings',
         },
         l1: {
           label: 'Open-Top L1',
           img: './assets/l1.png',
-          pitch: 'Effortless open-top anti-pinch design with quick disassembly—an approachable start to automated cat litter insights.',
+          pitch: 'Effortless open-top anti-pinch design with quick disassembly—an approachable start to automated litter insights.',
           caps: ['Anti-Pinch Open Design', 'Easy-Wash Drum', 'Daily Litter Trends'],
           price: 'From $299',
           priceNote: 'Available solo or with tofu litter refills',
@@ -942,55 +1188,54 @@
         pro: {
           label: 'Litter Box Pro',
           img: './assets/typro.png',
-          pitch: 'Flagship enclosed odor-lock cabin built for multi-cat homes, combining high capacity with precision weight curves.',
-          caps: ['Odor-Lock Cabin', 'Multi-Cat Weighing', 'Litter Drift Alerts'],
+          pitch: 'Flagship enclosed odor-lock cabin built for multi-pet homes, combining high capacity with precision weight curves.',
+          caps: ['Odor-Lock Cabin', 'Multi-Pet Weighing', 'Litter Drift Alerts'],
           price: 'From $459',
           priceNote: 'Featured in Smart Care Pro Duo',
         },
       },
     },
 
-    /* 三层清晰电商货架（推荐起步方案 3 卡零撞图 / 全部智能硬件 4 卡 / 耗材与配件 2 卡） */
+    /* 三层清晰电商货架（推荐起步方案 3 卡：DonutAI 1月预购 + YUNO + Pro Duo / 全部智能硬件 4 卡 / 耗材与配件 2 卡） */
     shelves: {
       zh: {
         starter: {
-          guidance: '按最常见的三类家庭精选起步方案：单机尝鲜、多宠防抢食或养猫全屋闭环，一屏选清不绕路。',
+          guidance: '按家庭现状三档分流：不想换旧碗旧盆选 DonutAI 预购，要自动喂养选 YUNO 现货，全屋省心闭环选 Pro Duo。',
           cards: [
             {
-              type: 'standard', featured: true, drawer: 'pdp-yuno',
-              badge: '单机入门 · 首选', scope: '猫 & 狗通用', catOnly: false,
-              img: './assets/yuno.png', wire: 'YUNO AI Health Pet Feeder 单机图',
-              name: 'YUNO AI Health Pet Feeder',
-              pitch: '一台即可覆盖定时喂养、吃喝视觉识别、多宠建档与独处陪伴，基础控制永久免费。',
-              caps: ['单机完整 AI Care', '吃喝与活动识别', '四重家庭隐私保障'],
-              price: '$69.99 起', priceNote: '支持单购或随单联购 AI Care', cta: '立即选购',
+              type: 'donut-preorder', featured: false, drawer: 'pdp-donut',
+              badge: '1月预购 · 美仓中旬发货', badgeTone: 'cyan', scope: '免换旧设备入门',
+              wire: 'DonutAI Camera（1/2/3 只装早鸟预购）',
+              donutCaption: '35–70cm 磁吸/立放 · 不换现有旧碗旧盆',
+              name: 'HHOLOVE DonutAI Camera',
+              cta: '锁定早鸟预购',
             },
             {
-              type: 'standard', featured: false, dualVisual: true, drawer: 'pdp-bundles',
-              badge: '多宠防抢食组合', scope: '双猫 / 猫狗同养', catOnly: false,
-              img: './assets/yuno.png', wire: 'YUNO Double 双机并排组合图',
-              name: 'HHOLOVE YUNO Double',
-              pitch: '双点位分餐避免抢食与视角遮挡，Asteria 自动为每只猫狗建立各自独立的习惯基线。',
-              caps: ['分点防抢食', '双机独立建档', '异常偏离精准定位'],
-              price: '$129.99 起', priceNote: '多宠双机立省优惠组合', cta: '立即选购',
+              type: 'standard', featured: true, drawer: 'pdp-yuno',
+              badge: '自动喂养 · 现货旗舰', scope: '单机起步',
+              img: './assets/yuno.png', wire: 'YUNO AI Health Pet Feeder 单机图',
+              name: 'YUNO AI Health Pet Feeder',
+              pitch: '一台即可覆盖定时喂养、吃喝视觉识别、多宠建档与独处陪伴，基础控制永久免费，美国仓现货直发。',
+              caps: ['单机完整 AI Care', '吃喝与活动识别', '四重家庭隐私保障'],
+              price: '$69.99 起', priceNote: '现货直发 · 支持随单联购 AI Care', cta: '立即选购',
             },
             {
               type: 'standard', featured: false, drawer: 'pdp-bundles',
-              badge: '养猫全屋闭环套装', scope: '猫咪专属', catOnly: true,
+              badge: '全屋省心闭环套装', scope: '跨设备档案',
               img: './assets/bundles.png', wire: 'Smart Care Pro Duo 全屋照护套装图',
               name: 'Smart Care Pro Duo',
-              pitch: '视觉喂食器 + 智能猫砂盆一次配齐，让吃喝记录与如厕体重曲线自动汇入同一猫咪档案。',
+              pitch: '视觉喂食器 + 智能猫砂盆一次配齐，让吃喝记录与如厕体重曲线自动汇入同一宠物档案。',
               caps: ['跨设备完整档案', '进食与视觉饮水', '如厕与体重追踪'],
               price: '套装立省方案', priceNote: '可选封闭 Pro 或开放式砂盆组合', cta: '立即选购',
             },
           ],
         },
         hardware: {
-          guidance: '全系主力智能硬件一览：支持自由单买起步，未来添置其他设备自动并入同一宠物档案。',
+          guidance: '全系主力智能硬件一览：现货主机与 DonutAI 1 月预购同屏对比，单机起步未来随时扩展并入同一档案。',
           cards: [
             {
               type: 'standard', featured: false, drawer: 'pdp-yuno',
-              badge: 'AI 喂食旗舰', scope: '猫 & 狗', catOnly: false,
+              badge: 'AI 喂食旗舰 · 现货', scope: '定时喂食 + 看护',
               img: './assets/yuno.png', wire: 'YUNO 主图',
               name: 'YUNO AI Health Pet Feeder',
               pitch: '定时喂养、吃喝视觉识别、多宠独立档案与独处陪伴的核心入口设备。',
@@ -999,12 +1244,12 @@
             },
             {
               type: 'litter-switcher', featured: false, drawer: 'pdp-litter',
-              badge: '智能猫砂盆 · 可切型号', scope: '猫咪专属', catOnly: true,
+              badge: '智能猫砂盆 · 可切型号', scope: '自动净味与称重',
               name: '智能猫砂盆系列', cta: '了解并选购',
             },
             {
               type: 'standard', featured: false, drawer: 'pdp-ositter',
-              badge: '2K 广角陪伴', scope: '猫 & 小型犬', catOnly: false,
+              badge: '2K 广角陪伴 · 现货', scope: '360° 全屋视角',
               img: './assets/ositter.webp', wire: 'HHOLOVE O Sitter 主图',
               name: 'HHOLOVE O Sitter',
               pitch: '360° 广角高清视觉陪伴与自动出粮，随时看清独处日常并自动剪辑每日高光。',
@@ -1012,23 +1257,21 @@
               price: '$149 起', priceNote: '基础喂养与实时画面永久免费', cta: '了解并选购',
             },
             {
-              type: 'donut-reserved', featured: false, drawer: 'pdp-donut',
-              badge: '免换旧设备 · 即将发售', badgeTone: 'cyan', scope: '猫 & 狗通用', catOnly: false,
-              wire: 'DonutAI Camera（磁吸/立放看护摄像头）',
-              donutCaption: '35–70cm 自由固定 · 不换现有设备',
+              type: 'donut-preorder', featured: false, drawer: 'pdp-donut',
+              badge: '1月预购 · 美仓中旬发货', badgeTone: 'cyan', scope: '免换旧设备',
+              wire: 'DonutAI Camera（1/2/3 只装早鸟预购）',
+              donutCaption: '35–70cm 磁吸/立放 · 不换现有旧碗旧盆',
               name: 'HHOLOVE DonutAI Camera',
-              pitch: '无需更换家里现有的食盆、水碗或猫砂盆，轻巧磁吸/立放在日常角落即可开启 AI Care 识别与日记。',
-              caps: ['不换现有设备', '3 大角落自由放', '支持 1/2/3 只装'],
-              price: '即将发售', priceNote: '支持接入统一 HHOLOVE 宠物档案', cta: '预约新品通知',
+              cta: '锁定早鸟预购',
             },
           ],
         },
         supplies: {
-          guidance: '老用户高频复购耗材与日常配件专区：按期配送省心省力，与主力主机专区清晰分离。',
+          guidance: '老用户高频复购耗材与日常配件专区：按期配送省心省力，循环活水饮水机推荐搭 DonutAI 组成喂水监测闭环。',
           cards: [
             {
               type: 'standard', featured: false, drawer: 'supplies',
-              badge: '老客高频复购', scope: '砂盆耗材', catOnly: false,
+              badge: '老客高频复购', scope: '砂盆耗材',
               img: './assets/tofu-litter.png', wire: '混合豆腐猫砂与耗材主图',
               name: '混合豆腐猫砂 & 官方耗材',
               pitch: '专为 HHOLOVE 智能猫砂盆调配的低尘快团混合豆腐砂、专用集便袋与除味配件。',
@@ -1037,12 +1280,12 @@
             },
             {
               type: 'standard', featured: false, drawer: 'pdp-fountain',
-              badge: '循环活水配件', scope: '猫 & 小型宠', catOnly: false,
-              img: './assets/water.png', wire: 'Cat Water Fountain 主图',
-              name: 'HHOLOVE Cat Water Fountain',
-              pitch: '静音循环活水与多重滤芯净水，让爱宠每天喝上洁净流动水，并提供官方替换滤芯。',
-              honestNote: '透明口径：饮水机负责基础循环供水；个体饮水频次由 YUNO / O Sitter / DonutAI 等视觉设备协同判断记录。',
-              caps: ['静音流动活水', '多重滤芯净水', '视觉协同记录饮水'],
+              badge: '循环活水配件', scope: '推荐搭 DonutAI',
+              img: './assets/water.png', wire: 'HHOLOVE 循环活水饮水机主图',
+              name: 'HHOLOVE 循环活水饮水机',
+              pitch: '静音循环活水与多重滤芯净水，让爱宠每天喝上洁净流动水；搭配 DonutAI 或 YUNO 即可连成完整喂水监测闭环。',
+              honestNote: '透明口径：饮水机负责静音循环净水；个体饮水频次由 YUNO / O Sitter / DonutAI 等视觉设备协同判断记录。',
+              caps: ['静音流动活水', '多重滤芯净水', '搭 DonutAI 建饮水曲线'],
               price: '$49 起', priceNote: '含官方滤芯定期复购入口', cta: '了解并选购',
             },
           ],
@@ -1050,29 +1293,28 @@
       },
       en: {
         starter: {
-          guidance: 'Three clean starting paths for real homes: single-device entry, multi-pet twin pack, or the complete cat loop—no clutter.',
+          guidance: 'Three zero-overlap starting paths: keep existing gear with DonutAI Pre-Order, upgrade auto-feeding with YUNO, or get the full-home loop.',
           cards: [
             {
+              type: 'donut-preorder', featured: false, drawer: 'pdp-donut',
+              badge: 'Pre-Order · Mid-Jan US', badgeTone: 'cyan', scope: 'Keep Existing Gear',
+              wire: 'DonutAI Camera (1/2/3-Pack Mid-Jan Pre-Order)',
+              donutCaption: '35–70cm flexible mount · Keep existing bowls & boxes',
+              name: 'HHOLOVE DonutAI Camera',
+              cta: 'Reserve Pre-Order',
+            },
+            {
               type: 'standard', featured: true, drawer: 'pdp-yuno',
-              badge: 'Single-Device Start · Top Pick', scope: 'Cats & Dogs', catOnly: false,
+              badge: 'Auto Feeding · In Stock', scope: 'Single-Device Start',
               img: './assets/yuno.png', wire: 'YUNO AI Health Pet Feeder Visual',
               name: 'YUNO AI Health Pet Feeder',
               pitch: 'One device unlocks scheduled feeding, vision meal & drink tracking, multi-pet ID, and calming voice check-ins—core App free forever.',
               caps: ['Single-Device AI Care', 'Vision Eating & Drinking', '4-Layer Home Privacy'],
-              price: 'From $69.99', priceNote: 'Hardware solo or bundled with AI Care', cta: 'Shop Now',
-            },
-            {
-              type: 'standard', featured: false, dualVisual: true, drawer: 'pdp-bundles',
-              badge: 'Multi-Pet Anti-Guarding', scope: '2+ Cats or Cat+Dog', catOnly: false,
-              img: './assets/yuno.png', wire: 'YUNO Double Twin-Unit Visual',
-              name: 'HHOLOVE YUNO Double',
-              pitch: 'Separate feeding stations prevent food guarding while Asteria maintains independent baselines for every pet at home.',
-              caps: ['Anti-Guarding Setup', 'Independent Profiles', 'Per-Pet Drift Alerts'],
-              price: 'From $129.99', priceNote: 'Twin-pack savings for multi-pet homes', cta: 'Shop Now',
+              price: 'From $69.99', priceNote: 'In stock · Solo or bundled with AI Care', cta: 'Shop Now',
             },
             {
               type: 'standard', featured: false, drawer: 'pdp-bundles',
-              badge: 'Complete Cat Home Bundle', scope: 'Cats Only', catOnly: true,
+              badge: 'Complete Home Loop', scope: 'Cross-Device Profile',
               img: './assets/bundles.png', wire: 'Smart Care Pro Duo Visual',
               name: 'Smart Care Pro Duo',
               pitch: 'Pair our AI vision feeder with a smart litter box so meals, vision-logged drinks, litter habits, and weight converge in one profile.',
@@ -1082,11 +1324,11 @@
           ],
         },
         hardware: {
-          guidance: 'Explore every core smart device side-by-side—start with one and expand anytime into the same pet profile.',
+          guidance: 'Compare every core smart device side-by-side—start with one and expand anytime into the same pet profile.',
           cards: [
             {
               type: 'standard', featured: false, drawer: 'pdp-yuno',
-              badge: 'Flagship AI Feeder', scope: 'Cats & Dogs', catOnly: false,
+              badge: 'Flagship AI Feeder · In Stock', scope: 'Feeding + Vision',
               img: './assets/yuno.png', wire: 'YUNO Visual',
               name: 'YUNO AI Health Pet Feeder',
               pitch: 'All-in-one feeder, vision meal/drink tracker, multi-pet ID hub, and solo-time companion.',
@@ -1095,12 +1337,12 @@
             },
             {
               type: 'litter-switcher', featured: false, drawer: 'pdp-litter',
-              badge: 'Smart Litter · Switch Models', scope: 'Cats Only', catOnly: true,
+              badge: 'Smart Litter · Switch Models', scope: 'Auto-Clean & Weight',
               name: 'Smart Litter Boxes', cta: 'Explore & Shop',
             },
             {
               type: 'standard', featured: false, drawer: 'pdp-ositter',
-              badge: '2K Companion Feeder', scope: 'Cats & Small Dogs', catOnly: false,
+              badge: '2K Companion · In Stock', scope: '360° Wide View',
               img: './assets/ositter.webp', wire: 'HHOLOVE O Sitter Visual',
               name: 'HHOLOVE O Sitter',
               pitch: '360° wide-angle live view and scheduled portions paired with automatic daily highlight clips.',
@@ -1108,23 +1350,21 @@
               price: 'From $149', priceNote: 'Core feeding & live view free forever', cta: 'Explore & Shop',
             },
             {
-              type: 'donut-reserved', featured: false, drawer: 'pdp-donut',
-              badge: 'Keep Your Gear · Coming Soon', badgeTone: 'cyan', scope: 'Cats & Dogs', catOnly: false,
-              wire: 'DonutAI Camera (Add AI Care to Existing Setup)',
-              donutCaption: '35–70cm flexible mount · Keep existing bowls',
+              type: 'donut-preorder', featured: false, drawer: 'pdp-donut',
+              badge: 'Pre-Order · Mid-Jan US', badgeTone: 'cyan', scope: 'Keep Existing Gear',
+              wire: 'DonutAI Camera (1/2/3-Pack Mid-Jan Pre-Order)',
+              donutCaption: '35–70cm flexible mount · Keep existing bowls & boxes',
               name: 'HHOLOVE DonutAI Camera',
-              pitch: 'Mount or stand beside your current bowls, fountain, or litter box to unlock Asteria pet ID, trends, and AI Diaries with zero swap.',
-              caps: ['No Hardware Swap', '3 Core Spots', '1/2/3-Pack Options'],
-              price: 'Coming Soon', priceNote: 'Joins the unified HHOLOVE pet profile', cta: 'Notify Me',
+              cta: 'Reserve Pre-Order',
             },
           ],
         },
         supplies: {
-          guidance: 'Everyday refills and hydration accessories for existing HHOLOVE owners—separated cleanly from core hardware.',
+          guidance: 'Everyday refills and hydration accessories for HHOLOVE homes—pair Water Fountain with DonutAI for a full hydration loop.',
           cards: [
             {
               type: 'standard', featured: false, drawer: 'supplies',
-              badge: 'Owner Refills', scope: 'Litter Supplies', catOnly: false,
+              badge: 'Owner Refills', scope: 'Litter Supplies',
               img: './assets/tofu-litter.png', wire: 'Tofu Blend Litter & Supplies Visual',
               name: 'Tofu Blend Litter & Refills',
               pitch: 'Low-dust, fast-clumping tofu blend litter tuned for HHOLOVE litter boxes, plus tailored waste liners and odor refills.',
@@ -1133,12 +1373,12 @@
             },
             {
               type: 'standard', featured: false, drawer: 'pdp-fountain',
-              badge: 'Hydration Accessory', scope: 'Cats & Small Pets', catOnly: false,
-              img: './assets/water.png', wire: 'Cat Water Fountain Visual',
-              name: 'HHOLOVE Cat Water Fountain',
-              pitch: 'Whisper-quiet circulating water with multi-stage filtration and official replacement filter packs.',
+              badge: 'Hydration Accessory', scope: 'Pairs with DonutAI',
+              img: './assets/water.png', wire: 'HHOLOVE Water Fountain Visual',
+              name: 'HHOLOVE Water Fountain',
+              pitch: 'Whisper-quiet circulating water with multi-stage filtration; pair with DonutAI Camera or YUNO to unlock automatic drinking trends.',
               honestNote: 'Transparent scope: Delivers filtered circulating water; per-pet drinking logs are captured via vision devices (YUNO / O Sitter / DonutAI).',
-              caps: ['Circulating Fresh Water', 'Multi-Stage Filter', 'Pairs with Vision ID'],
+              caps: ['Circulating Fresh Water', 'Multi-Stage Filter', 'Pairs with DonutAI'],
               price: 'From $49', priceNote: 'Official replacement filters available', cta: 'Explore & Shop',
             },
           ],
@@ -1150,56 +1390,56 @@
     stories: {
       zh: [
         {
-          tag: '猫咪双设备闭环', gear: 'YUNO + Litter Box Pro',
-          title: '比肉眼早四天，留意到猫咪饮水减少与如厕变久',
-          before: ['发现前', '平时上班早出晚归，只知道猫粮碗空了、砂盆也干净，很难发现细微变化。'],
+          tag: '跨设备闭环', gear: 'YUNO + Litter Box Pro',
+          title: '比肉眼早四天，留意到爱宠饮水减少与如厕变久',
+          before: ['发现前', '平时上班早出晚归，只知道粮碗空了、砂盆也干净，很难发现细微变化。'],
           signal: ['AI Guard 看到的信号', 'App 连续 3 天提示饮水频次低于 14 天基线，同时单次如厕停留从 50 秒升至 2 分 10 秒。'],
           action: ['主人的照护行动', '带着手机里的 2 周趋势截图提前去医院检查，在轻度泌尿结晶阶段就通过换湿粮顺利调理好。'],
-          author: '小林 · 橘猫 Mochi（3 岁）',
+          author: '小林 · Mochi（3 岁）',
           drawer: 'story-detail',
         },
         {
-          tag: '狗狗单机照护', gear: 'YUNO 单机',
+          tag: '单机照护', gear: 'YUNO 单机',
           title: '加班不敢出门，现在一台喂食器让我安心看懂它的白天',
           before: ['发现前', '以前装普通监控总要逐段拖动进度条，工作一忙根本来不及回看。'],
           signal: ['AI Track 看到的信号', 'YUNO 自动归类早晚进食、视觉饮水与独处活跃时段，发现午后偏安静时推送了 20 秒片段。'],
           action: ['主人的照护行动', '午休远程语音安抚并定时投喂小份加餐，晚上下班还能 1 分钟出头看完专属 AI Diary。'],
-          author: 'Jason · 柯基 Charlie（2 岁）',
+          author: 'Jason · Charlie（2 岁）',
           drawer: 'story-detail',
         },
         {
-          tag: '多猫家庭精准区分', gear: 'YUNO Double',
-          title: '两只猫共用食盆，终于发现其实是妹妹悄悄挑食',
-          before: ['发现前', '家里两只猫每天猫粮都会吃完，一直以为两只胃口都很好。'],
-          signal: ['AI Recognition 看到的信号', 'Asteria 拆开个体档案后提示：哥哥一天吃 4 餐，妹妹连续 3 天闻完就走、只吃 1–2 餐。'],
-          action: ['主人的照护行动', '立刻检查发现妹妹轻微牙龈发炎，分点喂食并配合涂药后，一周内体重和食量恢复平稳。'],
-          author: 'Hannah · 双猫家庭（Mochi & Nori）',
+          tag: '多宠精准区分', gear: 'YUNO Double',
+          title: '两只共用食盆，终于发现其实是 Nori 悄悄挑食',
+          before: ['发现前', '家里两只宠物每天口粮都会吃完，一直以为两只胃口都很好。'],
+          signal: ['AI Recognition 看到的信号', 'Asteria 拆开个体档案后提示：Mochi 一天吃 4 餐，Nori 连续 3 天闻完就走、只吃 1–2 餐。'],
+          action: ['主人的照护行动', '立刻检查发现 Nori 轻微牙龈发炎，分点喂食并配合涂药后，一周内体重和食量恢复平稳。'],
+          author: 'Hannah · 多宠家庭（Mochi & Nori）',
           drawer: 'story-detail',
         },
       ],
       en: [
         {
-          tag: '2-Device Cat Home', gear: 'YUNO + Litter Box Pro',
+          tag: '2-Device Loop', gear: 'YUNO + Litter Box Pro',
           title: 'Spotted a hydration drop and longer litter visits four days earlier',
           before: ['Before', 'Working long hours, the bowl looked empty and the box stayed clean—subtle changes went unnoticed.'],
           signal: ['AI Guard Signal', '3 straight days below Mochi’s 14-day drinking baseline while litter visit duration crept from 50s to 2m 10s.'],
           action: ['Owner Action', 'Brought two weeks of App curves to the vet early and resolved mild urinary crystals smoothly with wet food.'],
-          author: 'Lin · Mochi (3yo Cat)',
+          author: 'Lin · Mochi (3 yrs)',
           drawer: 'story-detail',
         },
         {
-          tag: 'Single-Device Dog Home', gear: 'Single YUNO',
+          tag: 'Single-Device Care', gear: 'Single YUNO',
           title: 'Stopped scrubbing hours of camera footage during busy workdays',
           before: ['Before', 'Standard pet cameras dumped endless motion clips that nobody had time to review at work.'],
           signal: ['AI Track Signal', 'One YUNO logged meals, vision-detected drinks, and daytime activity, surfacing a 20s clip when Charlie seemed extra quiet.'],
           action: ['Owner Action', 'Checked in with two-way voice at lunch, dispensed a small snack, and watched Charlie’s AI Diary on the train home.'],
-          author: 'Jason · Charlie (2yo Corgi)',
+          author: 'Jason · Charlie (2 yrs)',
           drawer: 'story-detail',
         },
         {
-          tag: 'Multi-Cat Clarity', gear: 'YUNO Double',
+          tag: 'Multi-Pet Clarity', gear: 'YUNO Double',
           title: 'The bowl emptied every day—Asteria revealed who stopped eating',
-          before: ['Before', 'With two cats sharing meals, total kibble consumed looked totally fine from the outside.'],
+          before: ['Before', 'With two pets sharing meals, total kibble consumed looked totally fine from the outside.'],
           signal: ['AI Recognition Signal', 'Asteria split individual profiles showing Mochi eating 4x/day while Nori sniffed and walked away for 3 days.'],
           action: ['Owner Action', 'Checked Nori’s gums, spotted mild irritation early, separated feeding stations, and saw appetite rebound in a week.'],
           author: 'Hannah · Mochi & Nori',
@@ -1216,16 +1456,16 @@
           a: `完全可以。随设备永久免费的 HHOLOVE App 基础版包含定时定量喂食、自动铲屎清洁、高清实时看宠、双向语音安抚和基础操作记录，绝不强制订阅。AI Care 是可选进阶服务：Standard（${PRICING_CONFIG.standardMonthly}/月起）包含 Asteria 多宠识别、14 天基线、核心异常提醒及 7 天云端回看与每日摘要；Premium（${PRICING_CONFIG.premiumMonthly}/月起）进一步解锁 30 天深度基线、跨设备联合洞察、30 天云端回看与完整 AI 日记。均支持随设备固定期限联购，到期不自动扣费。`,
         },
         {
-          q: '猫和狗都支持吗？养狗家庭是不是要买很多设备？',
-          a: '猫和狗均支持。三大核心场景中，「喂食」「喂水」面向猫狗通用，「如厕」明确为猫咪专属。养狗或猫狗同养家庭无需猫砂盆，仅需一台 YUNO（或多宠选择 YUNO Double，也可等 DonutAI Camera 不换旧碗起步）即可完整开启 AI Care 个体档案。',
+          q: '家里已经有食盆、水碗或猫砂盆，不想换整机也能开启 AI Care 吗？',
+          a: '完全可以。DonutAI Camera 专为保留现有用品的家庭设计，35–70cm 磁吸或立放即可守住如厕、喂食、喂水三大角落（支持 1/2/3 只装，老客已有 YUNO 或智能猫砂盆也能补一颗汇入同一档案）。首批美区库存预计 1 月中旬美仓发货，现已开放早鸟预购锁权，发货前随时可退。',
         },
         {
           q: '饮水记录是靠饮水机上报，还是视觉设备判断的？',
-          a: '我们如实透明说明：目前个体饮水行为是由具备视觉能力的设备（如 YUNO、O Sitter 及预留的 DonutAI Camera）在镜头视野内通过视觉算法识别并归属到单只宠物档案；HHOLOVE 饮水机负责提供静音循环过滤活水，与视觉设备搭配摆放在视野内即可自动连成饮水频次趋势。',
+          a: '我们如实透明说明：目前个体饮水行为是由具备视觉能力的设备（如 YUNO、O Sitter 及 DonutAI Camera）在镜头视野内通过视觉算法识别并归属到单只宠物档案；HHOLOVE 循环活水饮水机负责提供静音过滤活水，与视觉设备搭配摆放在视野内即可自动连成饮水频次趋势。',
         },
         {
-          q: '家里养了两三只猫或猫狗同养，怎么区分到底是谁吃的？',
-          a: '由自研 Asteria™ 个体与行为识别引擎解决。喂食与陪伴类视觉设备通过毛色与外观特征区分不同猫狗，智能猫砂盆通过重量区间与识别归档，系统会自动把来自不同设备的记录汇总到各自独立的宠物名下。',
+          q: '家里养了多只宠物，怎么区分到底是谁吃的？',
+          a: '由自研 Asteria™ 个体与行为识别引擎解决。喂食与陪伴类视觉设备通过毛色与外观特征区分同屋每只宠物，智能猫砂盆通过重量区间与识别归档，系统会自动把来自不同设备的记录汇总到各自独立的宠物名下。',
         },
         {
           q: '带摄像头的设备放在客厅，家人的日常隐私安全吗？',
@@ -1238,16 +1478,16 @@
           a: `Never required. HHOLOVE App Core is free forever with every device—covering scheduled feeding, automatic litter cleaning, HD live view, two-way audio, and essential logs. Optional AI Care scales cleanly by tier: Standard (from ${PRICING_CONFIG.standardMonthly}/mo) includes Asteria multi-pet ID, 14-day baselines, core alerts, and 7-day clips with daily summaries; Premium (from ${PRICING_CONFIG.premiumMonthly}/mo) unlocks 30-day baselines, cross-device alerts, 30-day cloud clips, and full AI Diaries—with fixed-term bundles that never auto-renew.`,
         },
         {
-          q: 'Does it work for both cats and dogs? Do dog homes need multiple devices?',
-          a: 'Yes—across our three core scenarios, Feeding and Hydration support both cats and dogs, while Litter is clearly labeled Cats Only. Dog households do not need a litter box; a single YUNO (YUNO Double for multi-pet homes, or the upcoming DonutAI Camera add-on) unlocks the full AI Care routine.',
+          q: 'Already have bowls, a fountain, or a litter box? Can I unlock AI Care without replacing them?',
+          a: 'Yes. DonutAI Camera mounts magnetically or stands 35–70cm from your current bowls, fountain, or litter box in 1/2/3-pack setups—and syncs seamlessly into existing YUNO or Smart Litter Box profiles. First US warehouse shipments dispatch Mid-Jan, with early-bird pre-order reservations open now and free cancellation anytime before dispatch.',
         },
         {
           q: 'How is pet drinking tracked—by the water fountain or by vision devices?',
-          a: 'To be 100% transparent: individual pet drinking events are detected via vision-enabled devices (YUNO / O Sitter / upcoming DonutAI Camera) when the water bowl or fountain is placed in camera view. The HHOLOVE Cat Water Fountain focuses on quiet, filtered circulating water and pairs smoothly with vision tracking.',
+          a: 'To be 100% transparent: individual pet drinking events are detected via vision-enabled devices (YUNO / O Sitter / DonutAI Camera) when the water bowl or fountain is placed in camera view. The HHOLOVE Water Fountain focuses on quiet, filtered circulating water and pairs smoothly with vision tracking.',
         },
         {
-          q: 'How does HHOLOVE tell pets apart in a multi-cat or cat+dog home?',
-          a: 'Our Asteria™ engine identifies individual cats and dogs by visual traits on camera devices, while smart litter boxes separate cats by weight signatures. Events from every connected device flow automatically into each pet’s own profile.',
+          q: 'How does HHOLOVE tell pets apart in a multi-pet home?',
+          a: 'Our Asteria™ engine identifies individual pets by visual traits on camera devices, while smart litter boxes separate pets by weight signatures. Events from every connected device flow automatically into each pet’s own profile.',
         },
         {
           q: 'Is my family’s privacy protected with an indoor pet camera?',
@@ -1256,7 +1496,7 @@
       ],
     },
 
-    /* 顶部 4 主入口 Mega Menu（选购第一顺位，含 DonutAI Camera 预留位） */
+    /* 顶部 4 主入口 Mega Menu（选购第一顺位，参考 PETKIT 左品类列表 + 右 3 单品配置大卡） */
     mega: {
       zh: {
         shop: {
@@ -1284,7 +1524,7 @@
               title: '循环活水饮水机',
               tag: '静音活水',
               img: './assets/scene-drinking.jpg',
-              wireDesc: '单品配置位 02 · Cat Water Fountain',
+              wireDesc: '单品配置位 02 · HHOLOVE Water Fountain',
               drawer: 'pdp-fountain',
             },
             {
@@ -1304,15 +1544,15 @@
             {
               heading: '三大核心照护场景',
               items: [
-                { label: '如厕（猫咪专属）', sub: '如厕次数、停留时长与体重曲线', drawer: 'scene-toileting' },
-                { label: '喂食（猫 & 狗）', sub: '定时定量出粮、个体进食频次与趋势', drawer: 'scene-feeding' },
-                { label: '喂水（猫 & 狗）', sub: '循环活水与视觉饮水频次偏离预警', drawer: 'scene-drinking' },
+                { label: '如厕', sub: '如厕次数、停留时长与体重曲线', drawer: 'scene-toileting' },
+                { label: '喂食', sub: '定时定量出粮、个体进食频次与趋势', drawer: 'scene-feeding' },
+                { label: '喂水', sub: '循环活水与视觉饮水频次偏离预警', drawer: 'scene-drinking' },
               ],
             },
             {
               heading: '贯穿全部场景的通用能力',
               items: [
-                { label: 'AI Recognition · 多宠个体识别', sub: 'Asteria 区分同屋每只猫狗并独立建档', href: '#app-experience' },
+                { label: 'AI Recognition · 多宠个体识别', sub: 'Asteria 区分同屋每只宠物并独立建档', href: '#app-experience' },
                 { label: 'AI Track & Guard · 基线与提醒', sub: '在竖屏手机样机中实时体验三层视图', href: '#app-experience' },
                 { label: '查看二期场景专题页蓝图', sub: 'SEO 与广告投放落地页统一模板', drawer: 'blueprint' },
               ],
@@ -1334,7 +1574,7 @@
             {
               heading: 'App 个体档案体验',
               items: [
-                { label: '在首页试玩竖屏 App 样机', sub: '切换猫咪双机 / 狗狗单机 / 双猫同屋视图', href: '#app-experience' },
+                { label: '在首页试玩竖屏 App 样机', sub: '切换跨设备档案 / 单机起步 / 多宠同屋视图', href: '#app-experience' },
                 { label: 'App 体验页蓝图（/pages/app-features）', sub: 'Phase 1 优先重构：以每只宠物为入口', drawer: 'page-app' },
               ],
             },
@@ -1386,7 +1626,7 @@
               drawer: 'pdp-litter',
             },
             {
-              title: 'Cat Water Fountain',
+              title: 'Water Fountain',
               tag: 'Fresh Hydration',
               img: './assets/scene-drinking.jpg',
               wireDesc: 'Featured Product Slot 02 · Circulating Fountain',
@@ -1409,15 +1649,15 @@
             {
               heading: 'Core Scenarios',
               items: [
-                { label: 'Litter (Cats Only)', sub: 'Visits, duration & individual weight curves', drawer: 'scene-toileting' },
-                { label: 'Feeding (Cats & Dogs)', sub: 'Scheduled portions, meal tracking & trends', drawer: 'scene-feeding' },
-                { label: 'Hydration (Cats & Dogs)', sub: 'Fresh flowing water & vision drinking alerts', drawer: 'scene-drinking' },
+                { label: 'Litter', sub: 'Visits, duration & individual weight curves', drawer: 'scene-toileting' },
+                { label: 'Feeding', sub: 'Scheduled portions, meal tracking & trends', drawer: 'scene-feeding' },
+                { label: 'Hydration', sub: 'Fresh flowing water & vision drinking alerts', drawer: 'scene-drinking' },
               ],
             },
             {
               heading: 'Cross-Scenario Capabilities',
               items: [
-                { label: 'AI Recognition · Multi-Pet ID', sub: 'Asteria separates every cat and dog automatically', href: '#app-experience' },
+                { label: 'AI Recognition · Multi-Pet ID', sub: 'Asteria separates every pet at home automatically', href: '#app-experience' },
                 { label: 'AI Track & Guard · Baselines', sub: 'Try the portrait App demo on this page', href: '#app-experience' },
                 { label: 'Phase 2 Scenario Landing Blueprint', sub: 'Unified SEO & ad landing template', drawer: 'blueprint' },
               ],
@@ -1439,7 +1679,7 @@
             {
               heading: 'App Pet Profile Experience',
               items: [
-                { label: 'Try Portrait App Mockup', sub: 'Switch Cat 2-Device / Dog 1-Device / Multi-Pet', href: '#app-experience' },
+                { label: 'Try Portrait App Mockup', sub: 'Switch 2-Device / Single-Unit / Multi-Pet views', href: '#app-experience' },
                 { label: 'App Experience Blueprint (/pages/app-features)', sub: 'Phase 1 revamp: pet-first architecture', drawer: 'page-app' },
               ],
             },
@@ -1482,51 +1722,51 @@
         kicker: isEn ? 'UNIFIED ARCHITECTURE · PHASE 1–3' : '合体定稿说明 · 全站蓝图与排期',
         title: isEn ? 'Warm Tech AI Care Website Blueprint' : 'HHOLOVE Warm Tech 官网 AI 化蓝图与三阶段排期',
         html: isEn ? `
-          <p class="drawer-lead">Aligned with HHOLOVE’s official Warm Tech visual system (<code>#FAF7F3</code> warm ivory, <code>#FF7600</code> vibrant orange, <code>#2DCCD3</code> tech cyan, Asteria blue, and <code>#18100C</code> warm espresso night) while keeping the full 6-section conversion architecture.</p>
+          <p class="drawer-lead">Aligned with HHOLOVE’s official Warm Tech visual system (<code>#FAF7F3</code> warm ivory, <code>#FF7600</code> vibrant orange, <code>#2DCCD3</code> tech cyan, Asteria blue, and <code>#18100C</code> warm espresso night) while uniting the 6-section conversion funnel and DonutAI Mid-Jan US pre-order pipeline.</p>
           <div>
-            <div class="drawer-section-title">6 Confirmed Business & Brand Pillars</div>
+            <div class="drawer-section-title">5 Confirmed Business & Brand Pillars</div>
             <ul class="drawer-list">
-              <li><strong>1. Shop stays #1 in Global Nav</strong>Dual-tone stacked SVG logo + 4 core entries (Shop / Pet Care / AI Care &amp; App / Why HHOLOVE) + Support &amp; Cart.</li>
-              <li><strong>2. Three Core Care Scenarios (Litter / Feeding / Hydration)</strong>Real official App trend charts inside each expanded card—tap to jump directly into that pet’s App record.</li>
-              <li><strong>3. Centralized Pricing Config (Single Source of Truth)</strong>Free App Core vs. AI Care Standard (${stdPrice}/mo) &amp; Premium (${prePrice}/mo). ${PRICING_CONFIG.noteEn}</li>
-              <li><strong>4. Honest Cat vs. Dog Split + DonutAI Camera Entry</strong>Cat homes see Duo Bundles + switchable Litter Box models; Dog &amp; All views reserve a clear entry for DonutAI Camera (“unlock AI Care without replacing existing bowls”).</li>
-              <li><strong>5. Official 2026 Trust &amp; Compliance Proof</strong>40+ Countries &amp; Regions, 150,000+ Pet Families, 1B+ Pet Moments, Red Dot, ISO27001 / ISO27018 / GDPR, plus on-device human blur &amp; pet-only corner frame showcase.</li>
+              <li><strong>1. Shop stays #1 in Global Nav (PETKIT-Style Showcase)</strong>Dual-tone stacked SVG logo + left collection list (DonutAI Pre-Order first) + 3 configurable product showcase cards on the right.</li>
+              <li><strong>2. Three Core Care Scenarios (Litter / Feeding / Hydration)</strong>Official App trend charts inside every expanded card, direct hardware CTAs, and a gentle DonutAI no-swap pre-order nudge.</li>
+              <li><strong>3. DonutAI Mid-Jan US Pre-Order → Zero-Rewrite Stock Switch</strong>Promo strip, Shelf #1 default slot, 1/2/3-pack switcher, and reservation drawer all read from <code>DONUT_PREORDER_CONFIG</code>—flip one switch when Mid-Jan US inventory lands.</li>
+              <li><strong>4. Centralized Pricing Config (Single Source of Truth)</strong>Free App Core vs. AI Care Standard (${stdPrice}/mo) &amp; Premium (${prePrice}/mo). ${PRICING_CONFIG.noteEn}</li>
+              <li><strong>5. Official 2026 Trust &amp; Compliance Proof</strong>40+ Countries &amp; Regions, 150,000+ Pet Families, 1B+ Pet Moments, Red Dot, ISO27001 / ISO27018 / GDPR, plus on-device human blur &amp; pet-only corner frames.</li>
             </ul>
           </div>
           <div>
-            <div class="drawer-section-title">Shopify Rollout Roadmap (Phase 1 → Phase 3)</div>
-            <div class="drawer-table-wrap">
+            <div class="drawer-section-title">Shopify Rollout Roadmap (Dec Pre-Order → Mid-Jan Launch)</div>
+            <div class="drawer-table-wrap" tabindex="0" role="region" aria-label="Shopify rollout roadmap table">
               <table class="drawer-table">
                 <thead><tr><th>Phase</th><th>URL / Scope</th><th>Core Deliverable</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Phase 1</strong><br>High ROI</td><td><code>/</code>, <code>/pages/ai-features</code>, <code>/pages/app-features</code>, Flagship PDPs</td><td>Launch Warm Tech 4+1 nav, this 6-section homepage, unified AI Care &amp; App pages, and “AI Care Unlocked” band on YUNO/Litter/O Sitter PDPs.</td></tr>
-                  <tr><td><strong>Phase 2</strong><br>SEO &amp; Ads</td><td>3 Scenario pages + DonutAI Entry + Compare + Trust</td><td>Launch 3 unified scenario landing pages (Litter / Feeding / Hydration), DonutAI Camera add-on launch slot, 5-device comparison table, and standalone Asteria + Privacy Trust Center.</td></tr>
-                  <tr><td><strong>Phase 3</strong><br>Conversion</td><td>Interactive Finder + Real Case Library</td><td>Add 3-step “Match My Pet” quiz and continuously sync regional pricing &amp; multi-month household records.</td></tr>
+                  <tr><td><strong>Phase 1 (Dec)</strong><br>Pre-Order + Core</td><td><code>/</code>, <code>/products/donutai</code>, <code>/pages/ai-features</code>, <code>/pages/app-features</code>, Flagship PDPs</td><td>Launch Warm Tech nav, this 6-section homepage, DonutAI Mid-Jan US pre-order landing page (1/2/3-pack early-bird waitlist/pre-order), and AI Care bands on flagship PDPs.</td></tr>
+                  <tr><td><strong>Phase 2 (Mid-Jan)</strong><br>In-Stock + SEO</td><td>DonutAI In-Stock Flip + 3 Scenario Pages + Compare + Trust</td><td>Switch DonutAI badges &amp; CTAs from Mid-Jan Pre-Order to US In-Stock; roll out Litter / Feeding / Hydration ad landing pages, 5-device compare matrix, and Asteria Privacy Center.</td></tr>
+                  <tr><td><strong>Phase 3</strong><br>Conversion</td><td>Interactive Finder + Real Case Library</td><td>Add 3-step setup recommender and continuously sync regional pricing &amp; multi-month household records.</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
         ` : `
-          <p class="drawer-lead">本原型已全面对齐 HHOLOVE 官方 <strong>Warm Tech 视觉规范</strong>（暖奶白 <code>#FAF7F3</code> + 活力橙 <code>#FF7600</code> + 蒂芙尼青 <code>#2DCCD3</code> + Asteria 生态蓝 + 暖夜黑巧 <code>#18100C</code> + 双色堆叠 SVG Logo），并完整保留 6 屏全站转化骨架。</p>
+          <p class="drawer-lead">本原型已全面对齐 HHOLOVE 官方 <strong>Warm Tech 视觉规范</strong>（暖奶白 <code>#FAF7F3</code> + 活力橙 <code>#FF7600</code> + 蒂芙尼青 <code>#2DCCD3</code> + Asteria 生态蓝 + 暖夜黑巧 <code>#18100C</code> + 双色堆叠 SVG Logo），并贯通 6 屏全站转化骨架与 <strong>DonutAI 1 月中旬美仓预购蓄水态</strong>。</p>
           <div>
             <div class="drawer-section-title">已内置落位的核心业务与品牌边界</div>
             <ul class="drawer-list">
-              <li><strong>1. 官方双色标 + 选购第 1 顺位</strong>顶栏采用 HHO（#2DCCD3）/ LOVE（#FF7600）双色堆叠 SVG 标，页脚用纯白反白版；4 主入口与右侧购物车稳保高意向转化。</li>
-              <li><strong>2. 三大核心生活场景（如厕 / 喂食 / 喂水）+ App 真实趋势图</strong>每个场景展开直出官方 App 真实趋势图卡，提供「立即购买 / 了解详情」双 CTA 与下方竖屏 App 样机联动。</li>
-              <li><strong>3. 定价集中配置对象（单一真源）</strong>所有位置统一读取 <code>PRICING_CONFIG</code>：Standard ${stdPrice}/月、Premium ${prePrice}/月。${PRICING_CONFIG.noteZh}</li>
-              <li><strong>4. 猫狗差异化选品 + DonutAI Camera 明确预留</strong>养猫主推全场景 Duo 套装与 3 型号猫砂盆；养狗及全部单品视图预留「不换现有设备也能开启 AI Care」的 DonutAI Camera 入口。</li>
+              <li><strong>1. 官方双色标 + 选购第 1 顺位（PETKIT 风格大菜单）</strong>左侧 8 项清爽品类列表（DonutAI 1月预购置顶）+ 右侧 3 张可配置单品实景大卡，兼顾转化与美学。</li>
+              <li><strong>2. 三大核心生活场景（如厕 / 喂食 / 喂水）+ App 真实趋势图</strong>每个场景展开直出官方 App 真实趋势图卡、现货双 CTA、App 样机联动及 DonutAI 免换旧设备轻装蓄水条。</li>
+              <li><strong>3. DonutAI 1 月中旬美仓预购 → 零重构无缝切现货</strong>公告条、第 4 屏默认首屏卡（内置 1/2/3 只装切换）与预购锁权抽屉统一读取 <code>DONUT_PREORDER_CONFIG</code>，1 月中旬入仓切开关即转现货。</li>
+              <li><strong>4. 定价集中配置对象（单一真源）</strong>所有位置统一读取 <code>PRICING_CONFIG</code>：Standard ${stdPrice}/月、Premium ${prePrice}/月。${PRICING_CONFIG.noteZh}</li>
               <li><strong>5. 官方 2026 四联背书 + ISO/GDPR + 端侧打码隐私视窗</strong>直观呈现 40+ 国家/150,000+ 家庭/1B+ 瞬间/Red Dot，暖夜黑巧隐私舱实景演示人像像素打码与仅宠物橙色四角框。</li>
             </ul>
           </div>
           <div>
-            <div class="drawer-section-title">Shopify 三阶段上线路线（低风险高 ROI）</div>
-            <div class="drawer-table-wrap">
+            <div class="drawer-section-title">Shopify 上线路线（12 月预购蓄水 → 1 月中旬现货放量）</div>
+            <div class="drawer-table-wrap" tabindex="0" role="region" aria-label="Shopify 上线路线排期表">
               <table class="drawer-table">
                 <thead><tr><th>阶段</th><th>复用 / 新增路由</th><th>落地交付内容</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Phase 1</strong><br>范式切换</td><td><code>/</code>、<code>/pages/ai-features</code>、<code>/pages/app-features</code>、主力 PDP</td><td>全复用现有 URL：上线 Warm Tech 导航、本 6 屏首页、AI Care 服务页、App 体验页；主力商详页补齐统一 AI Care 承接模块。</td></tr>
-                  <tr><td><strong>Phase 2</strong><br>SEO / 投放</td><td>3 场景专题页 + DonutAI 上新位 + 设备对比 + 信任中心</td><td>统一模板上线如厕、喂食、喂水 3 个核心场景落地页、承接 DonutAI Camera 轻装入口、升级 5 款设备对比表与独立 Asteria 隐私中心。</td></tr>
-                  <tr><td><strong>Phase 3</strong><br>转化深化</td><td>选品引导器 + 真实案例库</td><td>上线“按你家宠物选方案”问答器，并按美/欧/日各国家站同步最终价格真源与真实跨月数据。</td></tr>
+                  <tr><td><strong>Phase 1（12 月）</strong><br>蓄水 + 主站升级</td><td><code>/</code>、<code>/products/donutai</code>、<code>/pages/ai-features</code>、<code>/pages/app-features</code>、主力 PDP</td><td>上线 Warm Tech 导航、本 6 屏首页与 DonutAI 独立预购蓄水页（承接 Meta/TikTok 投放与老客 EDM），主力商详页复用 YUNO 红人流与 Cart 6 档联购。</td></tr>
+                  <tr><td><strong>Phase 2（1 月中旬）</strong><br>转现货 + SEO 投放</td><td>DonutAI 现货切换 + 3 场景专题页 + 设备对比 + 信任中心</td><td>美仓到货一键切现货态；按痛点上线如厕、喂食、喂水 3 个核心场景投放页、5 款设备对比表与独立 Asteria 隐私中心。</td></tr>
+                  <tr><td><strong>Phase 3</strong><br>转化深化</td><td>选品引导器 + 真实案例库</td><td>上线 3 步“按家庭现状挑方案”问答器，并按美/欧/日各国家站同步最终价格真源与真实跨月数据。</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1539,7 +1779,7 @@
         title: isEn ? 'Free App Core vs. AI Care Standard / Premium' : '免费 App 基础版 vs AI Care（Standard / Premium）权益对照',
         html: isEn ? `
           <p class="drawer-lead">Hardware control is free forever. Upgrade to AI Care anytime—either bundled with hardware at fixed-term checkout (no auto-renewal) or flexibly inside the HHOLOVE App.</p>
-          <div class="drawer-table-wrap">
+          <div class="drawer-table-wrap" tabindex="0" role="region" aria-label="AI Care plans comparison table">
             <table class="drawer-table">
               <thead><tr><th>Capability</th><th>App Core (Free)</th><th>AI Care Standard<br><small>From ${stdPrice}/mo</small></th><th>AI Care Premium<br><small>From ${prePrice}/mo</small></th></tr></thead>
               <tbody>
@@ -1556,7 +1796,7 @@
           <div class="drawer-callout"><strong>Pricing config note:</strong> ${PRICING_CONFIG.noteEn}</div>
         ` : `
           <p class="drawer-lead">硬件本身的所有物理功能随 App 基础版永久免费；AI Care 为可选持续照护服务，支持随设备固定期限联购（到期不自动扣费），也可在 App 内随时按需开启。</p>
-          <div class="drawer-table-wrap">
+          <div class="drawer-table-wrap" tabindex="0" role="region" aria-label="AI Care 权益对比表">
             <table class="drawer-table">
               <thead><tr><th>能力维度</th><th>App 基础版<br><small>随设备永久免费</small></th><th>AI Care Standard<br><small>${stdPrice}/月起</small></th><th>AI Care Premium<br><small>${prePrice}/月起</small></th></tr></thead>
               <tbody>
@@ -1574,39 +1814,154 @@
         `,
       },
 
-      'compare-devices': {
-        kicker: isEn ? 'DEVICE COMPARISON MATRIX' : '主力设备与新品入口横向对比',
-        title: isEn ? 'Compare HHOLOVE Devices & DonutAI Camera by AI Care' : '按 AI Care 能力横向对比主力设备与 DonutAI Camera',
-        html: isEn ? `
-          <p class="drawer-lead">Match hardware to your pets and existing setup. Drinking tracking is powered by vision devices (YUNO / O Sitter / DonutAI Camera) when a water bowl or fountain is placed in camera view.</p>
-          <div class="drawer-table-wrap">
-            <table class="drawer-table">
-              <thead><tr><th>Device</th><th>Pets</th><th>Daily Care &amp; Sensing</th><th>AI Care Scenarios Unlocked</th></tr></thead>
-              <tbody>
-                <tr><td><strong>YUNO AI Health Pet Feeder</strong></td><td>Cats &amp; Dogs</td><td>Scheduled portions + Asteria vision (meals, drinks, activity) + two-way voice</td><td>Feeding, Hydration (vision-tracked), Multi-Pet ID &amp; AI Diary</td></tr>
-                <tr><td><strong>HHOLOVE O Sitter</strong></td><td>Cats &amp; Small Dogs</td><td>Auto feeding + 360° 2K wide-angle view + interactive check-ins</td><td>Feeding, Hydration (vision-tracked) &amp; AI Diary clips</td></tr>
-                <tr><td><strong>Sense / L1 / Litter Box Pro</strong></td><td>Cats Only</td><td>Auto self-cleaning + infrared &amp; precision weight sensors</td><td>Litter &amp; Weight curves, Multi-Cat weighing, Visit duration drift alerts</td></tr>
-                <tr><td><strong>DonutAI Camera (Reserved)</strong></td><td>Cats &amp; Dogs</td><td>Keep existing bowls/litter boxes; mount 35–70cm away for vision capture</td><td>Low-friction entry to Litter, Feeding &amp; Hydration observation (1/2/3-pack options)</td></tr>
-                <tr><td><strong>Cat Water Fountain</strong></td><td>Cats &amp; Small Pets</td><td>Quiet circulating filtration (drinking logs captured via vision devices)</td><td>Hydration execution; pairs with YUNO / O Sitter / DonutAI for Drinking Trends</td></tr>
-              </tbody>
-            </table>
-          </div>
-        ` : `
-          <p class="drawer-lead">帮宠物主一眼分清“适用宠物、是否需要更换现有设备、感知方式以及解锁的 AI Care 场景”。</p>
-          <div class="drawer-table-wrap">
-            <table class="drawer-table">
-              <thead><tr><th>设备</th><th>适用宠物</th><th>日常照护与感知方式</th><th>解锁的 AI Care 体验</th></tr></thead>
-              <tbody>
-                <tr><td><strong>YUNO AI Health Pet Feeder</strong></td><td>猫 &amp; 狗</td><td>定时定量喂养 + Asteria 视觉感知吃喝/活动 + 双向语音</td><td>喂食、喂水（视觉识别）、多宠个体识别与 AI 日记</td></tr>
-                <tr><td><strong>HHOLOVE O Sitter</strong></td><td>猫 &amp; 小型犬</td><td>自动喂食 + 360° 2K 广角看护 + 远程互动</td><td>喂食、喂水（视觉识别）与日常高光回看</td></tr>
-                <tr><td><strong>Sense / L1 / Litter Box Pro</strong></td><td>猫咪专属</td><td>自动铲屎净味 + 红外与精准称重传感</td><td>如厕与体重趋势、多猫体重区分、异常时长提醒</td></tr>
-                <tr><td><strong>DonutAI Camera（预留入口）</strong></td><td>猫 &amp; 狗</td><td>无需更换现有食盆/水碗/猫砂盆，35–70cm 磁吸/立放看护</td><td>零门槛开启如厕、喂食、喂水观察与每日 AI 日记（支持 1/2/3 只装）</td></tr>
-                <tr><td><strong>Cat Water Fountain</strong></td><td>猫 &amp; 小型宠</td><td>静音循环过滤活水（饮水记录由视觉设备判断）</td><td>喂水核心执行；置于视觉设备视野内自动归档饮水趋势</td></tr>
-              </tbody>
-            </table>
-          </div>
-        `,
-      },
+      'compare-devices': (() => {
+        const donutUi = getDonutUi(lang);
+        return {
+          kicker: isEn ? 'DEVICE COMPARISON MATRIX' : '主力设备与新品横向对比',
+          title: isEn ? 'Compare HHOLOVE Devices & DonutAI Camera by AI Care' : '按 AI Care 能力横向对比主力设备与 DonutAI Camera',
+          html: isEn ? `
+            <p class="drawer-lead">Match hardware to your home setup and care goals. Drinking tracking is powered by vision devices (YUNO / O Sitter / DonutAI Camera) when a water bowl or fountain is placed in camera view.</p>
+            <div class="drawer-table-wrap" tabindex="0" role="region" aria-label="Device comparison matrix">
+              <table class="drawer-table">
+                <thead><tr><th>Device</th><th>Setup Style</th><th>Daily Care &amp; Sensing</th><th>AI Care Scenarios Unlocked</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>${escapeHtml(donutUi.compareName)}</strong></td><td>Keep Existing Gear</td><td>Mount or stand 35–70cm from existing bowls, fountain, or litter box</td><td>Low-friction entry to Litter, Feeding &amp; Hydration (1/2/3-pack options)</td></tr>
+                  <tr><td><strong>YUNO AI Health Pet Feeder</strong></td><td>All-in-One Feeder</td><td>Scheduled portions + Asteria vision (meals, drinks, activity) + two-way voice</td><td>Feeding, Hydration (vision-tracked), Multi-Pet ID &amp; AI Diary</td></tr>
+                  <tr><td><strong>HHOLOVE O Sitter</strong></td><td>360° Companion</td><td>Auto feeding + 360° 2K wide-angle view + interactive check-ins</td><td>Feeding, Hydration (vision-tracked) &amp; AI Diary clips</td></tr>
+                  <tr><td><strong>Sense / L1 / Litter Box Pro</strong></td><td>Auto-Clean Litter</td><td>Auto self-cleaning + infrared &amp; precision weight sensors</td><td>Litter &amp; Weight curves, Multi-Pet weighing, Visit duration drift alerts</td></tr>
+                  <tr><td><strong>HHOLOVE Water Fountain</strong></td><td>Circulating Water</td><td>Quiet circulating filtration (drinking logs captured via vision devices)</td><td>Hydration execution; pairs with DonutAI / YUNO / O Sitter for Drinking Trends</td></tr>
+                </tbody>
+              </table>
+            </div>
+          ` : `
+            <p class="drawer-lead">帮宠物主一眼分清“是否需要更换现有用品、感知方式以及解锁的 AI Care 场景”。</p>
+            <div class="drawer-table-wrap" tabindex="0" role="region" aria-label="设备能力对比表">
+              <table class="drawer-table">
+                <thead><tr><th>设备</th><th>适配方式</th><th>日常照护与感知方式</th><th>解锁的 AI Care 体验</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>${escapeHtml(donutUi.compareName)}</strong></td><td>免换旧碗/旧盆</td><td>无需更换现有食盆、水碗或猫砂盆，35–70cm 磁吸/立放看护</td><td>零门槛开启如厕、喂食、喂水观察与每日 AI 日记（支持 1/2/3 只装）</td></tr>
+                  <tr><td><strong>YUNO AI Health Pet Feeder</strong></td><td>一体式智能喂食</td><td>定时定量喂养 + Asteria 视觉感知吃喝/活动 + 双向语音</td><td>喂食、喂水（视觉识别）、多宠个体识别与 AI 日记</td></tr>
+                  <tr><td><strong>HHOLOVE O Sitter</strong></td><td>360° 广角陪伴</td><td>自动喂食 + 360° 2K 广角看护 + 远程互动</td><td>喂食、喂水（视觉识别）与日常高光回看</td></tr>
+                  <tr><td><strong>Sense / L1 / Litter Box Pro</strong></td><td>自动净味砂盆</td><td>自动铲屎净味 + 红外与精准称重传感</td><td>如厕与体重趋势、多宠体重区分、异常时长提醒</td></tr>
+                  <tr><td><strong>HHOLOVE 循环活水饮水机</strong></td><td>静音循环供水</td><td>静音循环过滤活水（饮水记录由视觉设备判断）</td><td>喂水核心执行；推荐搭配 DonutAI / YUNO 自动归档饮水趋势</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+        };
+      })(),
+
+      'pdp-donut': (() => {
+        const donutUi = getDonutUi(lang);
+        const packsMap = DONUT_PREORDER_CONFIG.packs[lang];
+        const activePack = packsMap[state.donutPack] || packsMap['2'];
+        const packCardsHtml = ['1', '2', '3'].map((k) => {
+          const p = packsMap[k];
+          const isActive = state.donutPack === k;
+          return `
+            <button type="button" class="donut-pack-card ${isActive ? 'is-active' : ''}"
+                    data-drawer-donut-pack="${k}" aria-pressed="${isActive}">
+              <div class="donut-pack-top">
+                <strong>${p.label}</strong>
+                <span class="donut-pack-tag">${p.tag}</span>
+              </div>
+              <small>${p.sceneSummary}</small>
+              <span class="donut-pack-perk">${escapeHtml(donutUi.packPerk(p))}</span>
+            </button>
+          `;
+        }).join('');
+
+        let statusHtml = '';
+        if (state.donutPreorderState) {
+          if (state.donutPreorderState.type === 'err') {
+            statusHtml = `<p class="donut-form-status is-error" id="donut-preorder-status" role="status" aria-live="polite">${
+              isEn ? 'Please enter a valid email address to continue.' : '请输入有效的常用电子邮箱。'
+            }</p>`;
+          } else {
+            const bookedPack = packsMap[state.donutPreorderState.pack] || activePack;
+            const safeEmail = escapeHtml(state.donutPreorderState.email);
+            const ownerNote = state.donutPreorderState.isOwner
+              ? (isEn ? ' Owner add-on perk tag attached.' : ' 已标记老客补盲区专属礼遇。')
+              : '';
+            statusHtml = `<p class="donut-form-status" id="donut-preorder-status" role="status" aria-live="polite">${
+              donutUi.isPreorder
+                ? (isEn
+                  ? `Reserved (${safeEmail}) for DonutAI ${bookedPack.label} — priority dispatch notice (${escapeHtml(donutUi.shipWindow)}) & early-bird offer locked.${ownerNote}`
+                  : `早鸟预购已锁定（${safeEmail} · DonutAI ${bookedPack.label}）— 将按「${escapeHtml(donutUi.shipWindow)}」优先通知并保留早鸟立减资格。${ownerNote}`)
+                : (isEn
+                  ? `Confirmed (${safeEmail}) for DonutAI ${bookedPack.label} — in-stock pack link & offer ready (${escapeHtml(donutUi.shipWindow)}).${ownerNote}`
+                  : `已登记（${safeEmail} · DonutAI ${bookedPack.label}）— 美仓现货套装优惠已就绪（${escapeHtml(donutUi.shipWindow)}）。${ownerNote}`)
+            }</p>`;
+          }
+        } else {
+          statusHtml = `<p class="donut-form-status" id="donut-preorder-status" role="status" aria-live="polite" hidden></p>`;
+        }
+
+        return {
+          kicker: donutUi.drawerKicker,
+          title: isEn ? 'DonutAI Camera — Unlock AI Care Without Swapping Gear' : 'DonutAI Camera — 不换现有设备开启 AI Care',
+          html: `
+            <div class="donut-preorder-hero">
+              <div class="donut-preorder-media">
+                <img src="./assets/donutai.png" alt="HHOLOVE DonutAI Camera" loading="eager">
+                <span class="donut-preorder-wire">DonutAI Camera</span>
+              </div>
+              <div class="donut-preorder-meta">
+                <span class="donut-ship-pill">${escapeHtml(donutUi.shipWindow)}</span>
+                <p>${isEn
+                  ? 'Place magnetically or free-standing 35–70cm from existing bowls, fountains, or litter boxes. Already own YUNO or a Smart Litter Box? Add one DonutAI to cover blind spots in the same pet profile.'
+                  : '35–70cm 磁吸或立放免打孔，无需换掉家里原有食盆、水碗或猫砂盆；老客已有 YUNO 或智能猫砂盆时，补一颗即可自动汇入同一只宠物档案。'}</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="drawer-section-title">${isEn ? '1. Pick Your Target Setup (1 / 2 / 3-Pack)' : '1. 选择意向套装（与首页第 4 屏实时同步）'}</div>
+              <div class="donut-pack-grid" role="group" aria-label="${isEn ? 'DonutAI pack options' : 'DonutAI 套装规格选择'}">
+                ${packCardsHtml}
+              </div>
+            </div>
+
+            <form class="donut-preorder-form" id="donut-preorder-form" novalidate>
+              <div class="drawer-section-title" style="margin:0;">${donutUi.isPreorder
+                ? (isEn
+                  ? `2. Lock Early-Bird Access (${activePack.label} Selected)`
+                  : `2. 锁定早鸟预购权益（当前已选：${activePack.label} · ${activePack.tag}）`)
+                : (isEn
+                  ? `2. Get Instant Pack Offer (${activePack.label} Selected)`
+                  : `2. 获取现货套装优惠（当前已选：${activePack.label} · ${activePack.tag}）`)}</div>
+              <div class="donut-form-row">
+                <label class="sr-only" for="donut-preorder-email">${isEn ? 'Email address' : '电子邮箱'}</label>
+                <input type="email" id="donut-preorder-email" name="email" autocomplete="email" maxlength="254"
+                       value="${escapeHtml(state.donutPreorderDraftEmail)}"
+                       placeholder="${escapeHtml(donutUi.drawerPlaceholder)}" required>
+                <button type="submit" class="btn btn-brand">${escapeHtml(donutUi.drawerSubmitBtn)}</button>
+              </div>
+              <label class="donut-owner-check">
+                <input type="checkbox" id="donut-owner-checkbox" ${state.donutPreorderOwner ? 'checked' : ''}>
+                <span>${isEn
+                  ? 'I already own an HHOLOVE YUNO / Smart Litter Box (unlock existing-owner add-on coupon)'
+                  : '我已是 HHOLOVE YUNO / 智能猫砂盆老客（同步领取老客补盲区专属礼遇）'}</span>
+              </label>
+              ${statusHtml}
+              <p class="donut-form-note">${escapeHtml(donutUi.drawerFormNote)}</p>
+            </form>
+
+            <div>
+              <div class="drawer-section-title">${isEn ? 'Why Choose DonutAI Camera' : '三大核心看点（直接承接广告与老客复购）'}</div>
+              <ul class="drawer-list">
+                <li><strong>${isEn ? '35–70cm Magnetic or Free-Standing Mount' : '35–70cm 磁吸 / 立放免打孔'}</strong>${isEn ? 'Installs beside litter boxes, food bowls, or water fountains in seconds without changing your home layout.' : '几秒即可固定在砂盆、食盆或饮水机旁，不改家装、不打扰宠物原有习惯。'}</li>
+                <li><strong>${isEn ? 'Save $300+ vs. Full Hardware Replacement' : '不换旧设备省 $300+'}</strong>${isEn ? 'Keep the bowls and litter box your pet already likes while unlocking Asteria multi-pet ID, 14-day baselines, and AI Diaries.' : '继续用家里顺手的旧碗旧盆，低门槛开启 Asteria 个体识别、14 天基线与 AI 日记。'}</li>
+                <li><strong>${isEn ? 'Seamless Multi-Device Profile Sync' : '老客补盲区自动合并档案'}</strong>${isEn ? 'Pairs directly with YUNO, O Sitter, and Smart Litter Boxes so hydration or secondary bowls merge into one timeline.' : '已有 YUNO 或智能猫砂盆的家庭补一颗放在饮水机旁，饮水曲线自动并入同一宠物时间线。'}</li>
+              </ul>
+            </div>
+
+            <div class="drawer-foot-cta">
+              <button type="button" class="btn btn-outline" data-drawer="compare-devices">${isEn ? 'Compare All Devices' : '横向对比全部硬件'}</button>
+              <button type="button" class="btn btn-outline" data-drawer="plans-matrix">${isEn ? 'Compare AI Care Plans' : '查看 AI Care 权益矩阵'}</button>
+            </div>
+          `,
+        };
+      })(),
 
       'asteria-privacy': {
         kicker: isEn ? 'TRUST CENTER & TECHNOLOGY' : '技术原理与隐私信任中心蓝图',
@@ -1614,8 +1969,8 @@
         html: isEn ? `
           <p class="drawer-lead">Built on 1M+ pet moments and verified against ISO27001, ISO27018, and GDPR standards to answer two core questions: “Can it genuinely tell my pets apart?” and “Is my family private?”</p>
           <ul class="drawer-list">
-            <li><strong>Four-Layer Division of Labor</strong>Hardware captures &amp; executes → Asteria identifies individual cats/dogs &amp; behaviors → AI Care builds 14/30-day baselines &amp; alerts → App presents pet-first profiles.</li>
-            <li><strong>1. Pet-Only Vision Modeling</strong>Asteria frames only cats and dogs (orange / cyan / violet CV boxes)—never building identity profiles of people.</li>
+            <li><strong>Four-Layer Division of Labor</strong>Hardware captures &amp; executes → Asteria identifies individual pets &amp; behaviors → AI Care builds 14/30-day baselines &amp; alerts → App presents pet-first profiles.</li>
+            <li><strong>1. Pet-Only Vision Modeling</strong>Asteria frames only pets (orange / cyan / violet CV boxes)—never building identity profiles of people.</li>
             <li><strong>2. On-Device Human Pixel Blur</strong>When family members walk through the camera view, human silhouettes are pixelated automatically at the edge.</li>
             <li><strong>3. Physical Privacy Shield</strong>One tap rotates the camera lens down inside the device body for visible physical closure.</li>
             <li><strong>4. Scheduled Home Sleep &amp; Compliance</strong>Auto-monitors while you are away and sleeps on schedule when you return home; aligned with ISO27001, ISO27018, and GDPR data controls.</li>
@@ -1624,7 +1979,7 @@
           <p class="drawer-lead">依托 1M+ 爱宠瞬间训练与 ISO27001 / ISO27018 / GDPR 合规体系，正面回应带摄像头智能宠物设备的两大核心疑虑：“真能认清我家每只宠物吗？”与“家人隐私安全吗？”。</p>
           <ul class="drawer-list">
             <li><strong>四层系统清晰分工</strong>智能硬件负责端侧感知与执行 → Asteria 引擎负责多宠个体与行为识别 → AI Care 负责 14/30 天基线分析与提醒 → App 以每只宠物为入口呈现并联动操作。</li>
-            <li><strong>隐私保障 ①：只识宠，不识人</strong>视觉模型仅对猫狗套识别框与建档，绝不对家人建立任何身份画像。</li>
+            <li><strong>隐私保障 ①：只识宠，不识人</strong>视觉模型仅对宠物套识别框与建档，绝不对家人建立任何身份画像。</li>
             <li><strong>隐私保障 ②：人像实时像素打码</strong>家人经过镜头视野时，端侧自动用马赛克模糊遮罩人体区域。</li>
             <li><strong>隐私保障 ③：物理遮蔽镜头</strong>支持一键将镜头向下旋转收入机身内部，肉眼可见完全物理闭合。</li>
             <li><strong>隐私保障 ④：在家定时休眠与国际认证</strong>离家自动看护、回家按计划休眠，全链路符合 ISO27001 / ISO27018 / GDPR 规范。</li>
@@ -1638,14 +1993,14 @@
         html: isEn ? `
           <p class="drawer-lead">Already shipped to US Live Theme (<code>172015845653</code>) and ready to serve as the proven conversion playbook across future AI hardware PDPs:</p>
           <ul class="drawer-list">
-            <li><strong>Screen-2 Creator Reels Filter</strong>33 real US creator Reels filtered by top pre-purchase objections: Multi-Cat ID, Away &amp; Work, App &amp; No-Sub, and Night 24/7 Care.</li>
+            <li><strong>Screen-2 Creator Reels Filter</strong>33 real US creator Reels filtered by top pre-purchase objections: Multi-Pet ID, Away &amp; Work, App &amp; No-Sub, and Night 24/7 Care.</li>
             <li><strong>Zero Attribution Leakage</strong>Organic visitors never see private influencer codes; creator-link arrivals get an auto-pinned top welcome bar and instant code copy.</li>
             <li><strong>One-Tap Hardware + AI Care Bundle &amp; Cart Switch</strong>Direct checkout adds YUNO + AI Care Standard 3M by default, while Cart Drawer supports live switching across all 6 AI Care tiers or removing AI Care freely.</li>
           </ul>
         ` : `
           <p class="drawer-lead">该转化机制已于 2026-11-24 完成开发验收并正式上线美区 Live Theme（<code>172015845653</code>），可直接复用于 Phase 1 升级的其余主力 AI 硬件 PDP：</p>
           <ul class="drawer-list">
-            <li><strong>第 2 屏红人 Reels 场景痛点筛选流</strong>收录 33 位美区真实红人实拍与原账号头像，按评论区四大高频疑虑（多猫识别 / 上班外出 / App 免订阅答疑 / 夜视看护）一键筛选消疑。</li>
+            <li><strong>第 2 屏红人 Reels 场景痛点筛选流</strong>收录 33 位美区真实红人实拍与原账号头像，按评论区四大高频疑虑（多宠识别 / 上班外出 / App 免订阅答疑 / 夜视看护）一键筛选消疑。</li>
             <li><strong>红人归因零落差 + 防串单</strong>自然流量 0 泄露私域折扣码；红人链接进站自动在顶部挂载欢迎条、白底橙框专属码胶囊并置顶对应达人。</li>
             <li><strong>直购联购 + 购物车 6 档自由切换</strong>播放弹窗直购默认加购 YUNO 主机 + AI Care Standard 3M；Cart Drawer 内支持 6 档 AI Care 套餐实时切换或一键移除重加。</li>
           </ul>
@@ -1680,7 +2035,7 @@
         kicker: isEn ? 'PHASE 1 ROUTE · /pages/app-features' : 'Phase 1 复用路由 · /pages/app-features',
         title: isEn ? 'HHOLOVE App Experience Page Blueprint' : 'HHOLOVE App 全景档案体验页蓝图',
         html: isEn ? `
-          <p class="drawer-lead">Aligned with the real HHOLOVE App UI (#F5F9F4 mint-ivory canvas, 3-color multi-cat CV badges, behavior-first cards, and clear alert semantics):</p>
+          <p class="drawer-lead">Aligned with the real HHOLOVE App UI (#F5F9F4 mint-ivory canvas, 3-color multi-pet CV badges, behavior-first cards, and clear alert semantics):</p>
           <ul class="drawer-list">
             <li><strong>1. Multi-Pet CV Avatar Bar</strong>Switch pets with official #FF7600 / #2DCCD3 / #5B6BFF individual color cues.</li>
             <li><strong>2. Behavior-First Today Timeline</strong>Unified feed across bowls, water, litter &amp; daily moments with green/orange/red status dots.</li>
@@ -1689,7 +2044,7 @@
             <li><strong>5. Daily AI Diary &amp; App Download</strong>Nightly highlight reel + iOS / Android download links.</li>
           </ul>
         ` : `
-          <p class="drawer-lead">直接复用现站 <code>/pages/app-features</code>，严格对齐官方真实 App UI（<code>#F5F9F4</code> 薄荷雾白底、多猫 CV 三色系与红/橙/绿分级语义）：</p>
+          <p class="drawer-lead">直接复用现站 <code>/pages/app-features</code>，严格对齐官方真实 App UI（<code>#F5F9F4</code> 薄荷雾白底、多宠 CV 三色系与红/橙/绿分级语义）：</p>
           <ul class="drawer-list">
             <li><strong>1. 多宠三色头像入口</strong>顶部用 #FF7600 / #2DCCD3 / #5B6BFF 三色区分同屋每只宠物，多设备记录自动归档。</li>
             <li><strong>2. 行为场景化今日时间线</strong>按进食、饮水、如厕称重与互动串联，并配红/橙/绿状态圆点。</li>
@@ -1705,29 +2060,26 @@
     if (!drawers[id]) {
       const map = {
         'scene-toileting': isEn
-          ? ['PHASE 2 SCENARIO PAGE · CATS ONLY', 'Litter Scenario Blueprint', 'Cats Only. Structure: Hidden urinary/digestive worries → Visit count, duration & weight curves → Cross-device sync with feeding & hydration → Vet perspective & cat family story → Compare & Shop Sense Open-Top / Open-Top L1 / Litter Box Pro.']
-          : ['Phase 2 场景专题页蓝图 · 猫咪专属', '如厕专题页（猫咪专属）', '标准高转化模板：猫咪隐匿泌尿信号痛点 → 如厕频次/停留时长/多猫体重曲线 → 与喂食、喂水记录跨设备汇入档案 → 兽医视角与真实猫主案例 → 对比选购 Sense Open-Top / Open-Top L1 / Litter Box Pro。'],
+          ? ['PHASE 2 SCENARIO PAGE', 'Litter Scenario Blueprint', 'Structure: Hidden urinary/digestive worries → Visit count, duration & weight curves → Cross-device sync with feeding & hydration → Vet perspective & family story → Compare & Shop Sense Open-Top / Open-Top L1 / Litter Box Pro or reserve DonutAI Camera.']
+          : ['Phase 2 场景专题页蓝图', '如厕专题页蓝图', '标准高转化模板：隐匿泌尿信号痛点 → 如厕频次/停留时长/多宠体重曲线 → 与喂食、喂水记录跨设备汇入档案 → 兽医视角与真实家庭案例 → 对比选购 Sense Open-Top / Open-Top L1 / Litter Box Pro 或早鸟预订 DonutAI Camera。'],
         'scene-feeding': isEn
-          ? ['PHASE 2 SCENARIO PAGE', 'Feeding Scenario Blueprint', 'Cats & Dogs · Scheduled feeding & vision meal tracking. Structure: Daily worry (who actually ate?) → Asteria multi-pet ID & AI Feed portions → App Eating Trends & 14-day baseline → Multi-cat & dog stories → Shop YUNO / O Sitter / DonutAI Camera.']
-          : ['Phase 2 场景专题页蓝图', '喂食专题页（猫 & 狗）', '标准高转化模板：宠主痛点（碗空了不知谁吃/挑食难察觉）→ Asteria 多宠个体识别与 AI Feed 科学定时出粮 → App 进食趋势实景 → 多猫与养狗真实案例 → 直购 YUNO / O Sitter / DonutAI Camera 与 AI Care。'],
+          ? ['PHASE 2 SCENARIO PAGE', 'Feeding Scenario Blueprint', 'Scheduled feeding & vision meal tracking. Structure: Daily worry (who actually ate?) → Asteria multi-pet ID & AI Feed portions → App Eating Trends & 14-day baseline → Multi-pet stories → Shop YUNO / O Sitter or reserve DonutAI Camera.']
+          : ['Phase 2 场景专题页蓝图', '喂食专题页蓝图', '标准高转化模板：宠主痛点（碗空了不知谁吃/挑食难察觉）→ Asteria 多宠个体识别与 AI Feed 科学定时出粮 → App 进食趋势实景 → 多宠真实案例 → 直购 YUNO / O Sitter 或早鸟预订 DonutAI Camera。'],
         'scene-drinking': isEn
-          ? ['PHASE 2 SCENARIO PAGE', 'Hydration Scenario Blueprint', 'Cats & Dogs · Fresh circulating water + vision drinking trends. Structure: Quiet dehydration risks → Circulating filtration + honest vision-based drinking detection via YUNO / O Sitter / DonutAI → App Drinking Trends & AI Guard drift alerts → Shop Cat Water Fountain & Starter Bundles.']
-          : ['Phase 2 场景专题页蓝图', '喂水专题页（猫 & 狗）', '标准高转化模板：宠主痛点（喝水少难察觉、易引发泌尿隐患）→ 静音循环活水过滤 + 搭配 YUNO / O Sitter / DonutAI 视觉识别饮水频次 → App 饮水趋势与 AI Guard 连续少饮预警 → 选购饮水机与滤芯耗材套装。'],
+          ? ['PHASE 2 SCENARIO PAGE', 'Hydration Scenario Blueprint', 'Fresh circulating water + vision drinking trends. Structure: Quiet dehydration risks → Circulating filtration + honest vision-based drinking detection via YUNO / O Sitter / DonutAI → App Drinking Trends & AI Guard drift alerts → Shop Water Fountain + DonutAI pairing.']
+          : ['Phase 2 场景专题页蓝图', '喂水专题页蓝图', '标准高转化模板：宠主痛点（喝水少难察觉、易引发泌尿隐患）→ 静音循环活水过滤 + 搭配 YUNO / O Sitter / DonutAI 视觉识别饮水频次 → App 饮水趋势与 AI Guard 连续少饮预警 → 选购循环活水饮水机与 DonutAI 监测组合。'],
         'pdp-yuno': isEn
           ? ['PHASE 1 FLAGSHIP PDP · /products/yuno', 'YUNO AI Health Pet Feeder PDP Blueprint', 'Screen 1 keeps high-converting Buy Box + AI Care selector; Screen 2 keeps live US Creator Reels filter; Screen 3 opens with “What YUNO helps you understand in App” before specs, dimensions & reviews.']
-          : ['Phase 1 主力商详页 · /products/yuno', 'YUNO AI Health Pet Feeder 商详页承接蓝图', '首屏保留高转化 Buy Box 与 AI Care 套餐选择；第 2 屏保留已上线美区 33 位红人实时 Reels 筛选流；详情前半屏先讲“帮你读懂猫狗什么日常 + App 看到什么”，再展开结构参数与售后。'],
+          : ['Phase 1 主力商详页 · /products/yuno', 'YUNO AI Health Pet Feeder 商详页承接蓝图', '首屏保留高转化 Buy Box 与 AI Care 套餐选择；第 2 屏保留已上线美区 33 位红人实时 Reels 筛选流；详情前半屏先讲“帮你读懂爱宠什么日常 + App 看到什么”，再展开结构参数与售后。'],
         'pdp-litter': isEn
-          ? ['PHASE 1 FLAGSHIP PDP', 'Smart Litter Box Lineup PDP Blueprint', 'Clearly highlights Cats Only scope, model differences (Sense Open-Top vs. Open-Top L1 vs. Litter Box Pro), multi-cat weight & duration trends, and cross-device sync with YUNO.']
-          : ['Phase 1 主力商详页', '智能猫砂盆系列商详页承接蓝图', '明确标注猫咪专属；详情前半屏清晰区分 Sense Open-Top / Open-Top L1 / Litter Box Pro 形态差异，并重点讲清如厕时长、多猫体重曲线及与 YUNO 跨设备合并档案价值。'],
+          ? ['PHASE 1 FLAGSHIP PDP', 'Smart Litter Box Lineup PDP Blueprint', 'Clearly highlights model differences (Sense Open-Top vs. Open-Top L1 vs. Litter Box Pro), multi-pet weight & duration trends, and cross-device sync with YUNO & DonutAI.']
+          : ['Phase 1 主力商详页', '智能猫砂盆系列商详页承接蓝图', '详情前半屏清晰区分 Sense Open-Top / Open-Top L1 / Litter Box Pro 形态差异，并重点讲清如厕时长、多宠体重曲线及与 YUNO / DonutAI 跨设备合并档案价值。'],
         'pdp-ositter': isEn
           ? ['PHASE 1 PDP', 'HHOLOVE O Sitter PDP Blueprint', 'Highlights 360° 2K wide-angle view, scheduled feeding, solo-time highlight clips, free core App control, and optional AI Care upgrade.']
           : ['Phase 1 主力商详页', 'HHOLOVE O Sitter 商详页承接蓝图', '突出 360° 2K 广角高清看护、定时出粮与独处高光抓拍，明确免费基础控制与可选 AI Care 升级边界。'],
-        'pdp-donut': isEn
-          ? ['UPCOMING ENTRY SLOT · DONUTAI CAMERA', 'DonutAI Camera — Unlock AI Care Without Swapping Gear', 'Built for pet parents who already own bowls, fountains, or litter boxes: place magnetically or free-standing 35–70cm from 3 core spots (litter, feeding, hydration) in 1/2/3-pack setups to join the unified HHOLOVE AI Care profile.']
-          : ['新品轻装入口预留 · DONUTAI CAMERA', 'DonutAI Camera — 不换现有设备也能开启 AI Care', '专为已有食盆、水碗或猫砂盆的宠物家庭打造：支持磁吸或立放自由固定在 35–70cm 视野内，覆盖如厕、喂食、喂水三大核心场景（支持 1/2/3 只装组合），与 YUNO、猫砂盆无缝共享同一宠物档案。'],
         'pdp-fountain': isEn
-          ? ['PHASE 1 PDP · TRANSPARENT SCOPE', 'Cat Water Fountain PDP Blueprint', 'Focuses on quiet filtered circulating water and easy cleaning; honestly explains that per-pet drinking logs are captured when paired in view of YUNO / O Sitter / DonutAI Camera.']
-          : ['Phase 1 商详页 · 诚实能力口径', 'HHOLOVE 饮水机商详页蓝图', '聚焦静音循环活水、多重滤芯净水与易拆洗维护；诚实标注“与 YUNO / O Sitter / DonutAI 等视觉设备搭配摆放时可自动记录个体饮水频次”，并承接滤芯复购。'],
+          ? ['PHASE 1 PDP · TRANSPARENT SCOPE', 'HHOLOVE Water Fountain PDP Blueprint', 'Focuses on quiet filtered circulating water and easy cleaning; honestly explains that per-pet drinking logs are captured when paired in view of DonutAI Camera / YUNO / O Sitter.']
+          : ['Phase 1 商详页 · 诚实能力口径', 'HHOLOVE 循环活水饮水机商详页蓝图', '聚焦静音循环活水、多重滤芯净水与易拆洗维护；诚实标注“与 DonutAI / YUNO / O Sitter 等视觉设备搭配摆放时可自动记录个体饮水频次”，并承接滤芯复购。'],
         'pdp-bundles': isEn
           ? ['HIGH-AOV STRATEGIC ENTRY', 'Household Care Bundles Blueprint', 'Repositions bundles from “discount packs” into “complete cross-device pet profile kits” (Smart Care Pro Duo, Everyday Care Duo, YUNO Double) with unified AI Care pairing.']
           : ['高客单战略入口', '全屋照护与多宠套装蓝图', '将 Bundles 从“凑单打折”升级为“一次配齐跨设备完整宠物档案方案”（Smart Care Pro Duo / Everyday Care Duo / YUNO Double），匹配对应 AI Care 联购优惠。'],
@@ -1739,19 +2091,12 @@
           : ['真实家庭故事详情页蓝图', '发现前 → AI Care 信号 → 主人行动', '单篇完整案例结构：宠物与家庭背景 → 原本的照护盲区 → App 真实连续趋势与片段证据 → 主人采取的行动与结果 → 所用设备与 AI Care 直购入口。'],
       };
       const fallback = map[id] || map['pdp-yuno'];
-      const footCtaHtml = id === 'pdp-donut'
-        ? `
-          <div class="drawer-foot-cta">
-            <button type="button" class="btn btn-brand" data-drawer-jump-newsletter>${isEn ? 'Get DonutAI Launch Alert →' : '前往订阅首发通知 →'}</button>
-            <button type="button" class="btn btn-outline" data-drawer="plans-matrix">${isEn ? 'Compare AI Care Plans' : '查看 AI Care 权益矩阵'}</button>
-          </div>
-        `
-        : `
-          <div class="drawer-foot-cta">
-            <button type="button" class="btn btn-brand" data-drawer="blueprint">${isEn ? 'View Full Site Blueprint' : '查看全站蓝图与三阶段排期'}</button>
-            <button type="button" class="btn btn-outline" data-drawer="plans-matrix">${isEn ? 'Compare AI Care Plans' : '查看 AI Care 权益矩阵'}</button>
-          </div>
-        `;
+      const footCtaHtml = `
+        <div class="drawer-foot-cta">
+          <button type="button" class="btn btn-brand" data-drawer="blueprint">${isEn ? 'View Full Site Blueprint' : '查看全站蓝图与三阶段排期'}</button>
+          <button type="button" class="btn btn-outline" data-drawer="plans-matrix">${isEn ? 'Compare AI Care Plans' : '查看 AI Care 权益矩阵'}</button>
+        </div>
+      `;
       return {
         kicker: fallback[0],
         title: fallback[1],
@@ -1811,6 +2156,15 @@
   /* ==================== 渲染函数 ==================== */
   function applyStaticI18n() {
     const dict = I18N[state.lang];
+    const donutUi = getDonutUi(state.lang);
+    const dynamicI18n = {
+      promo_text: donutUi.promoText,
+      promo_cta: donutUi.promoCta,
+      nl_title: donutUi.nlTitle,
+      nl_sub: donutUi.nlSub,
+      nl_btn: donutUi.nlBtn,
+      ft_c2_donut: donutUi.footerLabel,
+    };
     const isEn = state.lang === 'en';
     els.html.lang = isEn ? 'en' : 'zh-CN';
     els.html.dataset.lang = state.lang;
@@ -1821,7 +2175,8 @@
 
     document.querySelectorAll('[data-i18n]').forEach((node) => {
       const key = node.dataset.i18n;
-      if (dict[key] !== undefined) node.textContent = dict[key];
+      if (dynamicI18n[key] !== undefined) node.textContent = dynamicI18n[key];
+      else if (dict[key] !== undefined) node.textContent = dict[key];
     });
     document.querySelectorAll('[data-i18n-html]').forEach((node) => {
       const key = node.dataset.i18nHtml;
@@ -1840,14 +2195,14 @@
     const heroPhoto = document.querySelector('.hero-photo');
     if (heroPhoto) {
       heroPhoto.alt = isEn
-        ? 'Sunlit warm living room with real HHOLOVE YUNO smart feeder beside a golden retriever and ginger-and-white cat on a woven rug'
-        : '午后暖光现代客厅中，HHOLOVE YUNO 智能喂食器自然落地，金毛犬与橘白猫温馨依偎在编织地毯上';
+        ? 'Sunlit warm living room with real HHOLOVE YUNO smart feeder and two pets resting together on a woven rug'
+        : '午后暖光现代客厅中，HHOLOVE YUNO 智能喂食器自然落地，两只爱宠温馨依偎在编织地毯上';
     }
     const pvPhoto = document.querySelector('.pv-bg-photo');
     if (pvPhoto) {
       pvPhoto.alt = isEn
-        ? 'Privacy vision demo showing two cats beside a YUNO feeder with on-device human blur and pet-only tracking frames'
-        : '暖光客厅中两只猫咪在 YUNO 旁的隐私识别示意';
+        ? 'Privacy vision demo showing two pets beside a YUNO feeder with on-device human blur and pet-only tracking frames'
+        : '暖光客厅中两只爱宠在 YUNO 旁的隐私识别示意';
     }
 
     /* 全页双语无障碍标签同步 */
@@ -1941,10 +2296,17 @@
         ? 'Please enter a valid email address.'
         : '请输入正确的电子邮箱格式。';
     } else {
+      const donutUi = getDonutUi(state.lang);
+      const lockedPackKey = state.newsletterState.pack || state.donutPack;
+      const packLabel = DONUT_PREORDER_CONFIG.packs[state.lang][lockedPackKey]?.label || '';
       els.newsletterStatus.classList.remove('is-error');
-      els.newsletterStatus.textContent = isEn
-        ? `Subscribed (${state.newsletterState.email}) — we’ll notify you on DonutAI launch & owner bundles.`
-        : `订阅成功（${state.newsletterState.email}）— 将第一时间向你推送 DonutAI 首发与套装礼遇。`;
+      els.newsletterStatus.textContent = donutUi.isPreorder
+        ? (isEn
+          ? `Reserved (${state.newsletterState.email}${packLabel ? ' · ' + packLabel : ''}) — priority notice (${donutUi.shipWindow}) & owner offers locked.`
+          : `早鸟通知已锁定（${state.newsletterState.email}${packLabel ? ' · ' + packLabel : ''}）— 将按「${donutUi.shipWindow}」优先通知并保留早鸟与套装礼遇。`)
+        : (isEn
+          ? `Subscribed (${state.newsletterState.email}${packLabel ? ' · ' + packLabel : ''}) — in-stock pack & owner bundle offer unlocked.`
+          : `已登记（${state.newsletterState.email}${packLabel ? ' · ' + packLabel : ''}）— 现货套装与老客专属礼遇已就绪。`);
     }
   }
 
@@ -2002,6 +2364,7 @@
 
   function renderScenes() {
     const list = DATA.scenes[state.lang];
+    const donutUi = getDonutUi(state.lang);
     const isEn = state.lang === 'en';
     els.sceneTrack.innerHTML = list.map((sc, idx) => {
       const expanded = !isMobileSceneViewport() && state.expandedSceneId === sc.id;
@@ -2025,7 +2388,7 @@
                     <svg class="icon icon-xs" aria-hidden="true"><use href="#${sc.icon}"/></svg>
                     <span>${sc.name}</span>
                   </span>
-                  <span class="sc-pill ${sc.catOnly ? 'is-cat-only' : 'is-scope'}">${sc.scope}</span>
+                  <span class="sc-pill is-scope">${sc.scope}</span>
                 </div>
                 <button type="button" class="scene-toggle-btn" data-toggle-scene="${sc.id}" data-scene-idx="${idx}"
                         aria-expanded="${expanded}" aria-label="${ariaLabel}">
@@ -2050,6 +2413,11 @@
                       </button>
                       <button type="button" class="btn btn-scene-ghost" data-drawer="${sc.drawer}">${sc.ctaDetail}</button>
                     </div>
+                    <button type="button" class="scene-donut-nudge" data-open-donut-pack="${sc.donutPack}">
+                      <span class="scene-donut-dot" aria-hidden="true"></span>
+                      <span>${escapeHtml(donutUi.sceneNudge(sc.id))}</span>
+                      <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow"/></svg>
+                    </button>
                   </div>
                 </div>
 
@@ -2180,6 +2548,7 @@
   function renderMobileSceneDialog() {
     if (state.mobileSceneIdx === null) return;
     const list = DATA.scenes[state.lang];
+    const donutUi = getDonutUi(state.lang);
     const idx = Math.max(0, Math.min(list.length - 1, state.mobileSceneIdx));
     const sc = list[idx];
     const isEn = state.lang === 'en';
@@ -2193,7 +2562,7 @@
                 <svg class="icon icon-xs" aria-hidden="true"><use href="#${sc.icon}"/></svg>
                 <span>${sc.name}</span>
               </span>
-              <span class="sc-pill ${sc.catOnly ? 'is-cat-only' : 'is-scope'}">${sc.scope}</span>
+              <span class="sc-pill is-scope">${sc.scope}</span>
             </div>
             <button type="button" class="scene-toggle-btn" id="scene-dialog-close" data-close-scene-dialog
                     aria-label="${isEn ? `Close ${sc.name}` : `收起${sc.name}`}">
@@ -2209,6 +2578,13 @@
             ${sc.devices.map((d) => `<span class="sc-dev-chip">${d}</span>`).join('')}
           </div>
           ${renderFrostedMetricHtml(sc, true)}
+          <button type="button" class="scene-donut-nudge" data-dialog-donut-pack="${sc.donutPack}">
+            <span>
+              <span class="scene-donut-dot" aria-hidden="true"></span>
+              <span>${escapeHtml(donutUi.sceneNudge(sc.id))}</span>
+            </span>
+            <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
           <button type="button" class="btn btn-scene-ghost scene-dialog-secondary" data-dialog-drawer="${sc.drawer}">
             ${sc.ctaDetail}
           </button>
@@ -2529,7 +2905,7 @@
             <div>
               <div class="hw-card-top">
                 <span class="hw-badge is-neutral">${card.badge}</span>
-                <span class="hw-scope is-cat-only">${card.scope}</span>
+                <span class="hw-scope">${card.scope}</span>
               </div>
               <div class="hw-media" style="margin-top:14px;">
                 <img src="${activeLitter.img}" alt="${activeLitter.label}" loading="eager">
@@ -2560,12 +2936,24 @@
         `;
       }
 
-      if (card.type === 'donut-reserved') {
+      if (card.type === 'donut-preorder') {
+        const donutUi = getDonutUi(state.lang);
+        const packsMap = DONUT_PREORDER_CONFIG.packs[state.lang];
+        const activePack = packsMap[state.donutPack] || packsMap['2'];
+        const packBtns = ['1', '2', '3'].map((k) => {
+          const item = packsMap[k];
+          const isActive = k === state.donutPack;
+          return `
+            <button type="button" class="model-chip ${isActive ? 'is-active' : ''}"
+                    data-donut-pack="${k}" aria-pressed="${isActive}">${item.chipLabel || item.label}</button>
+          `;
+        }).join('');
+
         return `
           <article class="hw-card is-donut">
             <div>
               <div class="hw-card-top">
-                <span class="hw-badge is-cyan">${card.badge}</span>
+                <span class="hw-badge is-cyan">${escapeHtml(donutUi.shelfBadge)}</span>
                 <span class="hw-scope">${card.scope}</span>
               </div>
               <div class="hw-media is-donut-stage" style="margin-top:14px;">
@@ -2573,22 +2961,26 @@
                   <img class="donut-real-photo" src="./assets/donutai.png" alt="${card.name}" loading="eager">
                   <span class="donut-caption">${card.donutCaption}</span>
                 </div>
-                <span class="wire-prod-label">${card.wire}</span>
+                <span class="wire-prod-label">${escapeHtml(donutUi.wireLabel)}</span>
               </div>
-              <h3 style="margin-top:14px;">${card.name}</h3>
-              <p class="hw-pitch">${card.pitch}</p>
+              <div class="model-switcher" style="margin-top:14px;" role="group" aria-label="${state.lang === 'zh' ? 'DonutAI 套装规格切换' : 'DonutAI pack selector'}">
+                ${packBtns}
+              </div>
+              <h3 style="margin-top:10px;">${card.name}</h3>
+              <p class="donut-pack-meta">${activePack.sceneSummary}</p>
+              <p class="hw-pitch">${activePack.pitch}</p>
             </div>
             <div>
               <div class="hw-caps">
-                ${card.caps.map((c) => `<span class="hw-cap">${c}</span>`).join('')}
+                ${donutUi.packCaps(activePack).map((c) => `<span class="hw-cap">${escapeHtml(c)}</span>`).join('')}
               </div>
               <div class="hw-bottom" style="margin-top:16px;">
                 <div class="hw-price">
-                  <strong>${card.price}</strong>
-                  <small>${card.priceNote}</small>
+                  <strong>${escapeHtml(donutUi.packPrice(activePack))}</strong>
+                  <small>${escapeHtml(donutUi.shortShip)}</small>
                 </div>
-                <button type="button" class="btn btn-outline" data-drawer="${card.drawer}">
-                  <span>${card.cta}</span>
+                <button type="button" class="btn btn-brand" data-drawer="${card.drawer}">
+                  <span>${escapeHtml(donutUi.shelfCta)}</span>
                   <svg class="icon icon-xs"><use href="#i-arrow"/></svg>
                 </button>
               </div>
@@ -2616,7 +3008,7 @@
           <div>
             <div class="hw-card-top">
               <span class="hw-badge ${card.featured ? '' : 'is-neutral'}">${card.badge}</span>
-              <span class="hw-scope ${card.catOnly ? 'is-cat-only' : ''}">${card.scope}</span>
+              <span class="hw-scope">${card.scope}</span>
             </div>
             <div class="hw-media" style="margin-top:14px;">
               ${mediaInner}
@@ -2672,15 +3064,19 @@
 
   function renderFaqs() {
     const list = DATA.faqs[state.lang];
-    els.faqList.innerHTML = list.map((item, idx) => `
-      <details class="faq-item" ${idx === 0 ? 'open' : ''}>
-        <summary>
-          <span>${item.q}</span>
-          <svg class="icon icon-sm"><use href="#i-plus"/></svg>
-        </summary>
-        <div class="faq-answer">${item.a}</div>
-      </details>
-    `).join('');
+    const donutUi = getDonutUi(state.lang);
+    els.faqList.innerHTML = list.map((item, idx) => {
+      const answerText = idx === 1 ? donutUi.faqAnswer : item.a;
+      return `
+        <details class="faq-item" ${idx === 0 ? 'open' : ''}>
+          <summary>
+            <span>${item.q}</span>
+            <svg class="icon icon-sm"><use href="#i-plus"/></svg>
+          </summary>
+          <div class="faq-answer">${escapeHtml(answerText)}</div>
+        </details>
+      `;
+    }).join('');
   }
 
   /* ==================== Mega Menu & 移动端抽屉 ==================== */
@@ -2705,9 +3101,11 @@
     });
 
     if (menu.layout === 'petkit-showcase') {
+      const donutUi = getDonutUi(state.lang);
       const listHtml = menu.collections.map((it) => {
-        const badgeHtml = it.badge
-          ? `<span class="mega-item-badge is-${it.badgeTone || 'new'}">${it.badge}</span>`
+        const badgeText = it.drawer === 'pdp-donut' ? donutUi.megaBadge : it.badge;
+        const badgeHtml = badgeText
+          ? `<span class="mega-item-badge is-${it.badgeTone || 'new'}">${escapeHtml(badgeText)}</span>`
           : '';
         if (it.href) {
           return `<a class="mega-col-item" href="${it.href}"><span>${it.label}</span>${badgeHtml}</a>`;
@@ -2795,6 +3193,7 @@
         <a class="btn btn-brand" style="width:100%;" href="#devices" data-close-mobile>${I18N[state.lang].header_cta}</a>
       </div>
     `;
+    const donutUi = getDonutUi(state.lang);
     els.mobileBody.innerHTML = sections.map((sec) => {
       const m = megaData[sec.key];
       const allItems = m.layout === 'petkit-showcase'
@@ -2805,8 +3204,9 @@
           <h4>${sec.label}</h4>
           <div class="mobile-group-links">
             ${allItems.map((it) => {
-              const badgeHtml = it.badge
-                ? ` <span class="mega-item-badge is-${it.badgeTone || 'new'}">${it.badge}</span>`
+              const badgeText = it.drawer === 'pdp-donut' ? donutUi.megaBadge : it.badge;
+              const badgeHtml = badgeText
+                ? ` <span class="mega-item-badge is-${it.badgeTone || 'new'}">${escapeHtml(badgeText)}</span>`
                 : '';
               return it.href
                 ? `<a href="${it.href}" data-close-mobile>${it.label}${badgeHtml}</a>`
@@ -2850,7 +3250,15 @@
     closeMobileDrawer(false);
     const content = getDrawerContent(id, state.lang);
     state.activeDrawer = id;
-    if (!isFromInsideDrawer && restoreTarget) state.lastFocusEl = restoreTarget;
+    if (!isFromInsideDrawer && restoreTarget) {
+      state.lastFocusEl = restoreTarget;
+      /* 若触发器位于会因切档重渲染的 #hw-grid 内，记录稳定选择器确保关抽屉时仍能精准回焦 */
+      if (els.hwGrid && els.hwGrid.contains(restoreTarget) && restoreTarget.dataset.drawer) {
+        state.lastFocusSelector = `#hw-grid [data-drawer="${restoreTarget.dataset.drawer}"]`;
+      } else {
+        state.lastFocusSelector = null;
+      }
+    }
     els.drawerKicker.textContent = content.kicker;
     els.drawerTitle.textContent = content.title;
     els.drawerBody.innerHTML = content.html;
@@ -2860,6 +3268,8 @@
   }
 
   function closeDrawer(restoreFocus = true) {
+    const draftEl = document.getElementById('donut-preorder-email');
+    if (draftEl) state.donutPreorderDraftEmail = draftEl.value;
     state.activeDrawer = null;
     els.sideDrawer.hidden = true;
     els.drawerKicker.textContent = '';
@@ -2869,14 +3279,18 @@
       document.body.classList.remove('lock-scroll');
     }
     if (restoreFocus) {
-      const target = state.lastFocusEl && state.lastFocusEl.isConnected
+      const rebuiltTarget = state.lastFocusSelector ? document.querySelector(state.lastFocusSelector) : null;
+      const target = (state.lastFocusEl && state.lastFocusEl.isConnected)
         ? state.lastFocusEl
-        : (els.mobileToggle && els.mobileToggle.offsetParent !== null ? els.mobileToggle : document.querySelector('.site-header .wordmark'));
+        : (rebuiltTarget && rebuiltTarget.isConnected
+          ? rebuiltTarget
+          : (els.mobileToggle && els.mobileToggle.offsetParent !== null ? els.mobileToggle : document.querySelector('.site-header .wordmark')));
       if (target && typeof target.focus === 'function') {
         target.focus();
       }
     }
     state.lastFocusEl = null;
+    state.lastFocusSelector = null;
   }
 
   /* ==================== 全量刷新 ==================== */
@@ -3111,6 +3525,63 @@
       return;
     }
 
+    const donutOpenBtn = event.target.closest('[data-open-donut-pack]');
+    if (donutOpenBtn) {
+      const targetPack = donutOpenBtn.dataset.openDonutPack;
+      if (targetPack && DONUT_PREORDER_CONFIG.packs[state.lang][targetPack]) {
+        state.donutPack = targetPack;
+        renderHardware();
+      }
+      openDrawer('pdp-donut', donutOpenBtn);
+      return;
+    }
+
+    const dialogDonutBtn = event.target.closest('[data-dialog-donut-pack]');
+    if (dialogDonutBtn) {
+      const targetPack = dialogDonutBtn.dataset.dialogDonutPack;
+      const curIdx = state.mobileSceneIdx;
+      const restoreBtn = curIdx !== null
+        ? els.sceneTrack.querySelector(`.scene-toggle-btn[data-scene-idx="${curIdx}"]`)
+        : null;
+      if (targetPack && DONUT_PREORDER_CONFIG.packs[state.lang][targetPack]) {
+        state.donutPack = targetPack;
+        renderHardware();
+      }
+      closeSceneMobileDialog(false);
+      openDrawer('pdp-donut', restoreBtn);
+      return;
+    }
+
+    const drawerDonutPackBtn = event.target.closest('[data-drawer-donut-pack]');
+    if (drawerDonutPackBtn) {
+      const targetPack = drawerDonutPackBtn.dataset.drawerDonutPack;
+      if (targetPack && DONUT_PREORDER_CONFIG.packs[state.lang][targetPack]) {
+        const draftEl = document.getElementById('donut-preorder-email');
+        if (draftEl) state.donutPreorderDraftEmail = draftEl.value;
+        state.donutPack = targetPack;
+        renderHardware();
+        if (state.activeDrawer === 'pdp-donut') {
+          const content = getDrawerContent('pdp-donut', state.lang);
+          els.drawerKicker.textContent = content.kicker;
+          els.drawerTitle.textContent = content.title;
+          els.drawerBody.innerHTML = content.html;
+          els.drawerBody.querySelector(`[data-drawer-donut-pack="${targetPack}"]`)?.focus();
+        }
+      }
+      return;
+    }
+
+    const donutPackBtn = event.target.closest('[data-donut-pack]');
+    if (donutPackBtn) {
+      const targetPack = donutPackBtn.dataset.donutPack;
+      if (targetPack && DONUT_PREORDER_CONFIG.packs[state.lang][targetPack]) {
+        state.donutPack = targetPack;
+        renderHardware();
+        els.hwGrid?.querySelector(`[data-donut-pack="${state.donutPack}"]`)?.focus();
+      }
+      return;
+    }
+
     const litterBtn = event.target.closest('[data-litter-model]');
     if (litterBtn) {
       state.litterModel = litterBtn.dataset.litterModel;
@@ -3169,16 +3640,37 @@
       else if (state.expandedSceneId) {
         const closingId = state.expandedSceneId;
         const closingCard = els.sceneTrack?.querySelector(`.scene-card[data-scene-id="${closingId}"]`);
+        const closingIdx = closingCard ? Number(closingCard.dataset.sceneIdx) : -1;
         const focusWasInside = Boolean(closingCard && closingCard.contains(document.activeElement));
         state.expandedSceneId = null;
         syncSceneExpandedClasses();
+        const ensureHorizontalVisible = () => {
+          if (!els.sceneTrack || !closingCard) return;
+          const toggleBtn = closingCard.querySelector('.scene-toggle-btn');
+          if (closingIdx >= 0) {
+            const btnRect = (toggleBtn || closingCard).getBoundingClientRect();
+            if (btnRect.right > window.innerWidth - 16 || btnRect.left < 16) {
+              scrollTrackToSlide(closingIdx, false);
+            }
+          }
+          if (toggleBtn) {
+            const btnRect2 = toggleBtn.getBoundingClientRect();
+            if (btnRect2.right > window.innerWidth - 16) {
+              els.sceneTrack.scrollLeft += (btnRect2.right - (window.innerWidth - 24));
+            } else if (btnRect2.left < 16) {
+              els.sceneTrack.scrollLeft += (btnRect2.left - 24);
+            }
+          }
+          updateSceneSliderChrome();
+        };
         if (focusWasInside) {
           const toggleBtn = closingCard.querySelector('.scene-toggle-btn');
           if (toggleBtn) {
             toggleBtn.focus({ preventScroll: true });
-            /* 打断 Tab 聚焦遗留的 smooth 滚动动画，并确保焦点按钮露出吸顶导航下方 */
+            /* 打断 Tab 聚焦遗留的 smooth 滚动动画，并同步校准横向与纵向可视区域 */
             window.scrollTo({ top: window.scrollY, behavior: 'instant' });
             const ensureVisible = () => {
+              ensureHorizontalVisible();
               const headerH = document.getElementById('site-header')?.getBoundingClientRect().bottom || 72;
               const btnRect = toggleBtn.getBoundingClientRect();
               if (btnRect.top < headerH + 16) {
@@ -3189,9 +3681,13 @@
             };
             ensureVisible();
             window.requestAnimationFrame(ensureVisible);
+            window.setTimeout(ensureVisible, 540);
           }
         }
-        window.setTimeout(updateSceneSliderChrome, 520);
+        window.setTimeout(() => {
+          ensureHorizontalVisible();
+          updateSceneSliderChrome();
+        }, 560);
       }
     }
   });
@@ -3238,6 +3734,48 @@
     return /^[A-Za-z]{2,}$/.test(labels[labels.length - 1]);
   }
 
+  document.addEventListener('input', (event) => {
+    if (event.target && event.target.id === 'donut-preorder-email') {
+      state.donutPreorderDraftEmail = event.target.value;
+    }
+  });
+
+  document.addEventListener('change', (event) => {
+    if (event.target && event.target.id === 'donut-owner-checkbox') {
+      state.donutPreorderOwner = Boolean(event.target.checked);
+    }
+  });
+
+  document.addEventListener('submit', (event) => {
+    if (!event.target || event.target.id !== 'donut-preorder-form') return;
+    event.preventDefault();
+    const inputEl = document.getElementById('donut-preorder-email');
+    const raw = (inputEl?.value || '').trim();
+    state.donutPreorderDraftEmail = raw;
+    if (!isValidNewsletterEmail(raw)) {
+      state.donutPreorderState = { type: 'err' };
+      const content = getDrawerContent('pdp-donut', state.lang);
+      els.drawerBody.innerHTML = content.html;
+      const nextInput = document.getElementById('donut-preorder-email');
+      if (nextInput) {
+        nextInput.focus();
+      }
+      return;
+    }
+    state.donutPreorderState = {
+      type: 'ok',
+      email: raw,
+      pack: state.donutPack,
+      isOwner: state.donutPreorderOwner,
+    };
+    state.donutPreorderDraftEmail = '';
+    state.newsletterState = { type: 'ok', email: raw, pack: state.donutPack };
+    syncNewsletterUI();
+    const content = getDrawerContent('pdp-donut', state.lang);
+    els.drawerBody.innerHTML = content.html;
+    els.drawerBody.querySelector('#donut-preorder-form button[type="submit"]')?.focus();
+  });
+
   if (els.newsletterForm) {
     els.newsletterForm.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -3248,11 +3786,25 @@
         els.newsletterEmail?.focus();
         return;
       }
-      state.newsletterState = { type: 'ok', email: raw };
+      state.newsletterState = { type: 'ok', email: raw, pack: state.donutPack };
+      state.donutPreorderState = {
+        type: 'ok',
+        email: raw,
+        pack: state.donutPack,
+        isOwner: state.donutPreorderOwner,
+      };
       if (els.newsletterEmail) els.newsletterEmail.value = '';
       syncNewsletterUI();
+      if (state.activeDrawer === 'pdp-donut') {
+        const content = getDrawerContent('pdp-donut', state.lang);
+        els.drawerBody.innerHTML = content.html;
+      }
     });
   }
+
+  /* 暴露 DonutAI 状态真源与重渲染钩子，便于切换 preorder/instock 或发货窗后一键热生效 */
+  window.DONUT_PREORDER_CONFIG = DONUT_PREORDER_CONFIG;
+  window.HHOLOVE_RERENDER = renderAll;
 
   /* 首次渲染 */
   renderAll();
